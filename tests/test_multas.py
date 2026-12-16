@@ -123,3 +123,57 @@ def test_sem_arquivo_responde_404(tmp_path, monkeypatch):
     assert c.get("/multas/resumo").status_code == 404
     assert c.get("/multas/empresa/0").status_code == 404
     api.recarregar()
+
+
+# ---- ANAC, ANS e ANP (16/12/2026)
+
+def test_anac_valor_e_especie():
+    texto = ("Atualizado em: 2026-08-01\n"
+             '"Número do processo";"Número da notificação ou do auto de infração";"Concessionária";"Ementa";"Data de Decisão";"Espécie de penalidade aplicada";"Valor da penalidade aplicada"\n'
+             '"00065.1/2013";"271/2013";"SBBR - Inframerica Concessionária do Aeroporto de Brasília S/A";"x";"2016-03-15";"MULTADA";"R$ 10,608,000.00"\n'
+             '"00065.2/2013";"272/2013";"SBBR - Inframerica Concessionária do Aeroporto de Brasília S/A";"x";"2016-04-01";"ARQUIVADO";"N/A"\n')
+    r = mu.ler_anac(texto)
+    assert len(r) == 2
+    assert r[0]["valor"] == 10608000.0 and r[0]["especie"] == "MULTADA" and r[0]["data"] == "2016-03-15"
+    assert r[1]["valor"] is None                      # N/A vira "não informado", nunca zero
+
+
+def test_ans_cnpj_e_sem_pagamento():
+    texto = ("NR_PROCESSO;TIPO_PROCESSO;REGISTRO_OPERADORA;CNPJ;RAZAO_SOCIAL;STATUS_DEMANDA;DT_DECISAO_1A;VL_MULTA_FINAL_APLICADA;VL_PAGO_A_VISTA_ANS;VL_PARCELAS_ANS_PAGAS;TIPO_PENALIDADE\n"
+             "1;Consumidor;1;29.135.795/0001-27;Unimed Teste-Soc.Coop.Ltda.;Em Cobrança;31/05/2019;47520;;2247397;Multa Pecuniária\n"
+             "2;Consumidor;2;;Operadora Sem CNPJ;Arquivado;01/01/2020;;;;Multa Pecuniária\n")
+    r = mu.ler_ans(texto)
+    assert r[0]["cnpj"] == "29135795000127" and r[0]["valor"] == 47520.0 and r[0]["data"] == "2019-05-31"
+    assert "pago" not in r[0]                         # o campo de pagamento da ANS não é somado
+    assert r[1]["cnpj"] is None and r[1]["valor"] is None
+
+
+def test_anp_pula_cpf_e_le_cabecalho_depois_do_aviso():
+    texto = ("Aviso da ANP\nOutra linha\n"
+             "Status Processo;Superintendência;Número do Processo;Número do DUF;CNPJ/CPF;Razão Social;Vencimento;Valor da Multa;Valor Total Pago\n"
+             "Processo Pago;SFI-SP;1;2;12.345.678/0001-90;POSTO EXEMPLO LTDA;13/07/2016;7050000,00;1000,50\n"
+             "Processo Pago;SFI-SP;3;4;123.456.789-09;PESSOA FÍSICA;13/07/2016;100,00;\n")
+    r = mu.ler_anp(texto)
+    assert len(r) == 1                                # CPF fica de fora
+    assert r[0]["cnpj"] == "12345678000190" and r[0]["valor"] == 7050000.0 and r[0]["pago"] == 1000.5
+    assert r[0]["status"] == "Processo Pago" and r[0]["data"] == "2016-07-13"
+
+
+def test_montar_com_as_tres_fontes_novas():
+    anac = [{"nome": "AEROPORTO X S/A", "processo": "1", "auto": "2", "data": "2020-01-01", "especie": "MULTADA", "valor": 1000.0}]
+    ans = [{"nome": "OPERADORA Y", "cnpj": "12345678000190", "processo": "9", "tipo": "Consumidor", "data": "2019-05-31",
+            "penalidade": "Multa Pecuniária", "status": "Arquivado", "valor": 500.0},
+           {"nome": "OPERADORA Y", "cnpj": "12345678000190", "processo": "10", "tipo": "Consumidor", "data": "2019-06-01",
+            "penalidade": "Multa Pecuniária", "status": "Em Cobrança", "valor": 300.0}]
+    anp = [{"nome": "POSTO Z LTDA", "cnpj": "12345678000190", "processo": "5", "status": "Processo Pago", "superintendencia": "SFI-SP",
+            "data": "2016-07-13", "valor": 200.0, "pago": 50.0}]
+    d = mu.montar([], [], [], [], anac=anac, ans=ans, anp=anp, hoje="2026-12-16")
+    fontes = {e[2] for e in d["ents"]}
+    assert {"anac", "ans", "anp"} <= fontes
+    assert d["ans"]["resumo"]["valor"] == 300.0       # arquivado não entra no total
+    assert d["ans"]["resumo"]["valor_arquivados"] == 500.0
+    ent_ans = next(e for e in d["ents"] if e[2] == "ans")
+    assert ent_ans[5] == 300.0 and ent_ans[6] is None  # sem valor pago
+    assert d["anac"]["resumo"]["multadas"] == 1 and d["anac"]["linhas"][0][5] == 1000.0
+    assert d["anp"]["linhas"][0][6] == 50.0
+    assert d["ans"]["resumo"]["aviso"]                  # o aviso do pagamento vai junto do número

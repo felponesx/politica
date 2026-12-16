@@ -27,7 +27,7 @@ def gravar(pasta: Path) -> None:
     if base is None:
         raise SystemExit("Sem app/dados/multas.json. Rode: python -m scripts.multas")
     # Em colunas (um array por campo) o gzip acha muito mais repetição do que em linhas; o site refaz as linhas (mlBase).
-    for f in ("aneel", "ferro", "bcb"):
+    for f in ("aneel", "ferro", "bcb", "anac", "ans", "anp"):
         linhas = base[f].pop("linhas")
         base[f]["cols"] = [list(c) for c in zip(*linhas)]
     base.pop("rod", None)  # já vai no resumo

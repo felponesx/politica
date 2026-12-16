@@ -23,6 +23,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
@@ -302,6 +303,133 @@ def baixar_antt_rod() -> tuple[list[dict], list[str]]:
 
 
 # ------------------------------------------------------------------ agregação
+# ------------------------------------------------------------------ ANAC, ANS, ANP
+URL_ANAC = "https://sistemas.anac.gov.br/dadosabertos/fiscalizacao/Lista%20de%20processos%20administrativos%20sancionadores/ListaDeProcessosAdministrativosSancionadores.csv"
+URL_ANS = "https://dadosabertos.ans.gov.br/FTP/PDA/penalidades_aplicadas_a_operadoras/penalidades_aplicadas_a_operadoras.csv"
+URL_ANP = "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/mav/multas-aplicadas-{}.csv"
+ANP_ARQUIVOS = ["2016a2019", "2020", "2022", "2023", "2024", "2025"]
+
+
+def sem_acento(s) -> str:
+    return " ".join(unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower().split())
+
+
+def valor_anac(v) -> float | None:
+    """ANAC escreve 'R$ 10,608,000.00' (vírgula de milhar, ponto decimal) ou 'N/A'."""
+    s = str(v or "").replace("R$", "").strip()
+    if not s or s.upper() in ("N/A", "NA", "-"):
+        return None
+    try:
+        return float(s.replace(",", ""))
+    except ValueError:
+        return None
+
+
+def ler_anac(texto: str) -> list[dict]:
+    linhas = [l for l in texto.splitlines() if l.strip()]
+    if linhas and linhas[0].lower().startswith("atualizado"):
+        linhas = linhas[1:]
+    rows = list(csv.DictReader(io.StringIO("\n".join(linhas)), delimiter=";"))
+    out = []
+    for r in rows:
+        nome = nome_limpo(r.get("Concessionária"))
+        if not nome:
+            continue
+        out.append({
+            "nome": nome, "processo": limpa(r.get("Número do processo")), "auto": limpa(r.get("Número da notificação ou do auto de infração")),
+            "data": data_iso(r.get("Data de Decisão")), "especie": limpa(r.get("Espécie de penalidade aplicada")).upper() or None,
+            "valor": valor_anac(r.get("Valor da penalidade aplicada")),
+        })
+    return out
+
+
+def valor_ans(v) -> float | None:
+    s = str(v or "").strip()
+    return numero(s) if s else None
+
+
+def ler_ans(texto: str) -> list[dict]:
+    out = []
+    for r in csv.DictReader(io.StringIO(texto), delimiter=";"):
+        cnpj = cnpj_ok(r.get("CNPJ"))
+        nome = nome_limpo(r.get("RAZAO_SOCIAL"))
+        if not nome:
+            continue
+        out.append({
+            "nome": nome, "cnpj": cnpj, "processo": limpa(r.get("NR_PROCESSO")), "tipo": limpa(r.get("TIPO_PROCESSO")) or None,
+            "data": data_iso(r.get("DT_DECISAO_1A")), "penalidade": limpa(r.get("TIPO_PENALIDADE")) or None,
+            "status": limpa(r.get("STATUS_DEMANDA")) or None, "valor": valor_ans(r.get("VL_MULTA_FINAL_APLICADA")),
+            # Sem valor pago: os campos VL_PAGO_A_VISTA_ANS / VL_PARCELAS_ANS_PAGAS dão mais do que a multa
+            # aplicada em ~20 mil processos, então não são somados (ver AVISO_ANS).
+        })
+    return out
+
+
+AVISO_ANS = ("O campo de pagamento da ANS traz, em cerca de 20 mil processos, valor maior que a multa aplicada; por isso o BRASIL+ "
+             "não soma nem mostra quanto foi pago. A base baixada tem competência de março de 2025: o ano de 2025 vem incompleto. "
+             "Aparecer na lista não indica irregularidade.")
+
+
+def _coluna(cabecalho: list[str], *prefixos: str) -> int | None:
+    for i, c in enumerate(cabecalho):
+        n = sem_acento(c)
+        if any(n.startswith(p) for p in prefixos):
+            return i
+    return None
+
+
+def ler_anp(texto: str) -> list[dict]:
+    """Uma planilha anual da ANP. O cabeçalho vem depois de algumas linhas de aviso; o acento muda de um ano para outro."""
+    linhas = texto.splitlines()
+    i0 = next((i for i, l in enumerate(linhas) if sem_acento(l).startswith("status processo")), None)
+    if i0 is None:
+        raise ValueError("cabeçalho da ANP não encontrado")
+    cab = next(csv.reader([linhas[i0]], delimiter=";"))
+    c_status = _coluna(cab, "status processo")
+    c_cnpj = _coluna(cab, "cnpj")
+    c_nome = _coluna(cab, "razao social", "raz")
+    c_proc = _coluna(cab, "numero do processo", "n mero do processo", "n")
+    c_valor = _coluna(cab, "valor da multa")
+    c_pago = _coluna(cab, "valor total pago")
+    c_venc = _coluna(cab, "vencimento")
+    c_sup = _coluna(cab, "superintend")
+    if None in (c_status, c_cnpj, c_nome, c_valor):
+        raise ValueError("colunas da ANP não reconhecidas: " + "; ".join(cab))
+    out = []
+    for l in csv.reader(io.StringIO("\n".join(linhas[i0 + 1:])), delimiter=";"):
+        if len(l) <= max(c_status, c_cnpj, c_nome, c_valor):
+            continue
+        doc = so_digitos(l[c_cnpj])
+        if len(doc) == 11:
+            continue  # CPF: fica de fora
+        nome = nome_limpo(l[c_nome])
+        if not nome:
+            continue
+        out.append({
+            "nome": nome, "cnpj": cnpj_ok(doc), "processo": limpa(l[c_proc]) if c_proc is not None else "",
+            "status": limpa(l[c_status]) or None, "superintendencia": limpa(l[c_sup]) if c_sup is not None else None,
+            "data": data_iso(l[c_venc]) if c_venc is not None else None,
+            "valor": numero(l[c_valor]), "pago": numero(l[c_pago]) if c_pago is not None else None,
+        })
+    return out
+
+
+def baixar_anp() -> list[dict]:
+    todas = []
+    for arq in ANP_ARQUIVOS:
+        bruto = baixar(URL_ANP.format(arq))
+        try:
+            texto = bruto.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            # 2023 e 2025 vêm em cp850 (DOS): "SERVI\x80OS" é "SERVIÇOS"; cp1252 erra os acentos.
+            texto = bruto.decode("cp850", "replace")
+        linhas = ler_anp(texto)
+        log("  ANP", arq, len(linhas))
+        todas += linhas
+    return todas
+
+
+
 def soma(itens, chave) -> float | None:
     v = [chave(i) for i in itens if chave(i) is not None]
     return round(sum(v), 2) if v else None
@@ -321,7 +449,8 @@ def por_ano(itens, ano, valor, outros=None) -> list[list]:
     return [[a, d[a][0], round(d[a][1], 2), d[a][2]] for a in sorted(d)]
 
 
-def montar(aneel, ferro, bcb, rod, avisos=None, hoje=None) -> dict:
+def montar(aneel, ferro, bcb, rod, avisos=None, hoje=None, anac=None, ans=None, anp=None) -> dict:
+    anac, ans, anp = anac or [], ans or [], anp or []
     hoje = hoje or date.today().isoformat()
     ents: list[list] = []   # [nome, cnpj, fonte, n, valor_lancado, valor_final, pago, ano_min, ano_max]
     ent_id: dict = {}
@@ -392,6 +521,56 @@ def montar(aneel, ferro, bcb, rod, avisos=None, hoje=None) -> dict:
         s = sit_idx.setdefault(b["situacao"], len(sit_idx))
         rows_b.append([i, b["pas"], b["data"], b["t1"], b["v1"], 1 if b["recurso"] else 0, b["t2"], b["v2"], s, b["final"]])
 
+    # ---- ANAC (aeroportos: concessionárias sem CNPJ na fonte)
+    rows_c = []
+    sp_idx = {}
+    for c in anac:
+        i = entidade("anac", c["nome"])
+        e = ents[i]
+        e["n"] += 1
+        if c["valor"] is not None:
+            e["fin"] += c["valor"]
+            e["nfin"] += 1
+        an = ano_de(c["data"])
+        if an:
+            e["ano"] = [min(e["ano"][0], an), max(e["ano"][1], an)]
+        sp = sp_idx.setdefault(c["especie"] or "Não informada", len(sp_idx))
+        rows_c.append([i, c["data"], c["processo"], c["auto"], sp, c["valor"]])
+    # ---- ANS (operadoras de saúde: CNPJ quando a fonte traz)
+    rows_s = []
+    st_idx = {}
+    for o in ans:
+        i = entidade("ans", o["nome"], o["cnpj"])
+        e = ents[i]
+        e["n"] += 1
+        if o["valor"] is not None and o["status"] != "Arquivado":  # arquivado = multa sem efeito: não entra no total
+            e["fin"] += o["valor"]
+            e["nfin"] += 1
+        an = ano_de(o["data"])
+        if an:
+            e["ano"] = [min(e["ano"][0], an), max(e["ano"][1], an)]
+        st = st_idx.setdefault(o["status"] or "Não informado", len(st_idx))
+        rows_s.append([i, o["processo"], o["data"], o["tipo"], o["penalidade"], st, o["valor"]])
+    # ---- ANP (combustíveis: só CNPJ de 14 dígitos; CPF fica de fora na leitura)
+    rows_p = []
+    sp2_idx = {}
+    st_p = {}
+    for o in anp:
+        i = entidade("anp", o["nome"], o["cnpj"])
+        e = ents[i]
+        e["n"] += 1
+        if o["valor"] is not None:
+            e["lanc"] += o["valor"]
+        if o["pago"] is not None:
+            e["pago"] += o["pago"]
+            e["npago"] += 1
+        an = ano_de(o["data"])
+        if an:
+            e["ano"] = [min(e["ano"][0], an), max(e["ano"][1], an)]
+        sp = sp2_idx.setdefault(o["superintendencia"] or "Não informada", len(sp2_idx))
+        st = st_p.setdefault(o["status"] or "Não informado", len(st_p))
+        rows_p.append([i, o["processo"], o["data"], sp, st, o["valor"], o["pago"]])
+
     # entidades finais (nome mais frequente; ANEEL/ANTT em caixa normal)
     ents_out = []
     for e in ents:
@@ -454,6 +633,42 @@ def montar(aneel, ferro, bcb, rod, avisos=None, hoje=None) -> dict:
     res_r["por_escopo"] = {t: por_escopo[t].most_common(8) for t in ANTT_ROD}
     res_r["top_infracoes"] = {t: sorted(([d, sum(c.values())] for (tt, d), c in por_desc.items() if tt == t), key=lambda x: -x[1])[:15] for t in ANTT_ROD}
 
+    def por_ano_val(itens, ano_f, val_f):
+        acc = defaultdict(lambda: [0, 0.0])
+        for x in itens:
+            a = ano_de(ano_f(x))
+            if a:
+                acc[a][0] += 1
+                acc[a][1] += val_f(x) or 0
+        return [[a, n, round(v, 2)] for a, (n, v) in sorted(acc.items())]
+
+    res_c = {
+        "processos": len(anac), "concessionarias": sum(1 for e in ents if e["f"] == "anac"),
+        "multadas": conta(anac, lambda c: c["especie"] == "MULTADA"), "advertidas": conta(anac, lambda c: c["especie"] == "ADVERTIDA"),
+        "arquivadas": conta(anac, lambda c: c["especie"] == "ARQUIVADO"), "anuladas": conta(anac, lambda c: c["especie"] == "ANULADO"),
+        "valor": soma(anac, lambda c: c["valor"]), "com_valor": conta(anac, lambda c: c["valor"] is not None),
+        "por_especie": [[k, n] for k, n in Counter(c["especie"] or "Não informada" for c in anac).most_common()],
+        "por_ano": por_ano_val(anac, lambda c: c["data"], lambda c: c["valor"]),
+        "por_concessionaria": [[k, n, soma([c for c in anac if c["nome"] == k], lambda c: c["valor"])] for k, n in Counter(c["nome"] for c in anac).most_common(15)],
+    }
+    res_s = {
+        "processos": len(ans), "operadoras": sum(1 for e in ents if e["f"] == "ans"), "com_cnpj": conta(ans, lambda o: o["cnpj"]),
+        "valor": soma([o for o in ans if o["status"] != "Arquivado"], lambda o: o["valor"]),
+        "valor_arquivados": soma([o for o in ans if o["status"] == "Arquivado"], lambda o: o["valor"]),
+        "com_valor": conta(ans, lambda o: o["valor"] is not None),
+        "por_status": [[k, n, soma([o for o in ans if (o["status"] or "Não informado") == k], lambda o: o["valor"])] for k, n in Counter(o["status"] or "Não informado" for o in ans).most_common(8)],
+        "por_tipo": [[k, n] for k, n in Counter(o["penalidade"] or "Não informado" for o in ans).most_common(6)],
+        "por_ano": por_ano_val(ans, lambda o: o["data"], lambda o: o["valor"]),
+        "aviso": AVISO_ANS,
+    }
+    res_p = {
+        "processos": len(anp), "empresas": sum(1 for e in ents if e["f"] == "anp"),
+        "valor": soma(anp, lambda o: o["valor"]), "pago": soma(anp, lambda o: o["pago"]), "com_pago": conta(anp, lambda o: o["pago"] is not None),
+        "por_status": [[k, n, soma([o for o in anp if (o["status"] or "Não informado") == k], lambda o: o["valor"])] for k, n in Counter(o["status"] or "Não informado" for o in anp).most_common(8)],
+        "por_superintendencia": [[k, n, soma([o for o in anp if (o["superintendencia"] or "Não informada") == k], lambda o: o["valor"])] for k, n in Counter(o["superintendencia"] or "Não informada" for o in anp).most_common(10)],
+        "por_ano": por_ano_val(anp, lambda o: o["data"], lambda o: o["valor"]),
+    }
+
     return {
         "gerado": hoje,
         "avisos": avisos or [],
@@ -464,12 +679,18 @@ def montar(aneel, ferro, bcb, rod, avisos=None, hoje=None) -> dict:
         "ferro": {"colunas": COLS_FERRO, "linhas": rows_f, "resumo": res_f},
         "bcb": {"colunas": COLS_BCB, "linhas": rows_b, "resumo": res_b},
         "rod": res_r,
+        "anac": {"colunas": COLS_ANAC, "linhas": rows_c, "resumo": res_c, "naturezas": list(sp_idx)},
+        "ans": {"colunas": COLS_ANS, "linhas": rows_s, "resumo": res_s, "status": list(st_idx)},
+        "anp": {"colunas": COLS_ANP, "linhas": rows_p, "resumo": res_p, "status": list(st_p), "superintendencias": list(sp2_idx)},
     }
 
 
 COLS_ANEEL = ["ent", "data", "natureza", "tipo", "valor_lancado", "valor_apos_decisao", "instancia", "decisao", "agente", "auto"]
 COLS_FERRO = ["ent", "data", "trecho", "auto", "dispositivo", "decisao_1a", "valor_1a", "decisao_2a", "valor_2a", "pago", "situacao", "valor_final", "processo"]
 COLS_BCB = ["ent", "pas", "data", "tipo_1a", "valor_1a", "recurso", "tipo_2a", "valor_2a", "situacao", "valor_final"]
+COLS_ANAC = ["ent", "data", "processo", "auto", "especie", "valor"]
+COLS_ANS = ["ent", "processo", "data", "tipo_processo", "penalidade", "status", "valor"]
+COLS_ANP = ["ent", "processo", "data", "superintendencia", "status", "valor", "pago"]
 COLS_ENT = ["nome", "cnpj", "fonte", "autos", "valor_lancado", "valor_final", "pago", "ano_de", "ano_ate"]
 
 FONTES = [
@@ -489,6 +710,18 @@ FONTES = [
      "url": "https://dados.antt.gov.br/dataset/sifama-autos-de-infracao-passageiros", "valor": "só quantidade de autos (não há valor nem empresa)",
      "traz": "quantidade de autos por tipo de infração, estado e mês", "nao_traz": "empresa, valor, decisão",
      "aviso": "São contagens de autos lavrados, não de multas confirmadas nem pagas."},
+    {"id": "anac", "nome": "ANAC — Processos sancionadores de aeroportos", "setor": "Aeroportos (concessionárias)", "quem": "Agência Nacional de Aviação Civil (ANAC)",
+     "url": URL_ANAC, "valor": "valor da penalidade aplicada, na decisão (só quando a espécie é multa)",
+     "traz": "concessionária, número do processo e do auto, data da decisão, espécie (multada, advertida, arquivada, anulada) e valor", "nao_traz": "CNPJ da concessionária e se a multa foi paga",
+     "aviso": "Só concessionárias aeroportuárias. Advertência e arquivamento não têm multa; 'arquivado' e 'anulado' não são punição. Não há valor pago na base."},
+    {"id": "ans", "nome": "ANS — Penalidades aplicadas a operadoras de saúde", "setor": "Planos de saúde (operadoras)", "quem": "Agência Nacional de Saúde Suplementar (ANS)",
+     "url": URL_ANS, "valor": "valor final da multa aplicada (VL_MULTA_FINAL_APLICADA)",
+     "traz": "operadora, CNPJ, número do processo, tipo (consumidor etc.), data da decisão de 1ª instância, tipo de penalidade e situação do processo", "nao_traz": "valor pago (ver aviso)",
+     "aviso": AVISO_ANS},
+    {"id": "anp", "nome": "ANP — Multas aplicadas (combustíveis)", "setor": "Combustíveis e derivados (postos, distribuidoras, refinarias)", "quem": "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)",
+     "url": URL_ANP.format("2025"), "valor": "valor da multa aplicada e valor total pago informado pela ANP",
+     "traz": "razão social, CNPJ, superintendência, situação do processo, vencimento, valor da multa e valor pago", "nao_traz": "CPF (fora de propósito) e a decisão de cada recurso",
+     "aviso": "Só pessoas jurídicas (CNPJ). Multa aplicada não é multa paga: a situação mostra se ela foi quitada, parcelada, enviada à dívida ativa ou ainda está em recurso."},
 ]
 
 
@@ -509,7 +742,16 @@ def main(so_resumo=False):
     rod, av = baixar_antt_rod()
     avisos += av
     log("  linhas:", len(rod))
-    doc = montar(aneel, ferro, bcb, rod, avisos)
+    log("ANAC")
+    anac = ler_anac(baixar(URL_ANAC).decode("utf-8-sig", "replace"))
+    log("  processos:", len(anac))
+    log("ANS")
+    ans = ler_ans(baixar(URL_ANS).decode("latin-1"))
+    log("  processos:", len(ans))
+    log("ANP")
+    anp = baixar_anp()
+    log("  multas PJ:", len(anp))
+    doc = montar(aneel, ferro, bcb, rod, avisos, anac=anac, ans=ans, anp=anp)
     if so_resumo:
         print(json.dumps({k: doc[k]["resumo"] if isinstance(doc[k], dict) and "resumo" in doc[k] else None for k in ("aneel", "ferro", "bcb")}, ensure_ascii=False, indent=1)[:6000])
         return

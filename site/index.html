@@ -6264,13 +6264,13 @@ P.reforma=(aba)=>{aba=RF_ABAS.some(a=>a[0]===aba)?aba:"visao";
 // ===== Multas e penalidades (16/12/2026): multas que agências aplicam a empresas reguladas. Tudo vem de GET /multas/resumo e /multas/base (app/multas.py, scripts/multas.py:
 // ANEEL, ANTT ferrovias, Banco Central e ANTT rodoviária). Só empresas (CNPJ). Valor é do tipo que a fonte diz (lançado, depois da decisão, pago) e NUNCA se soma entre fontes.
 // Multa aplicada não é multa paga. Dado ausente = "não informado".
-const ML_ABAS=[["visao","Visão geral"],["energia","Energia"],["ferrovias","Ferrovias"],["financeiro","Mercado financeiro"],["rodovias","Rodovias"],["pesquisar","Pesquisar empresa"],["fontes","Fontes e limites"]];
-const ML_SETOR={aneel:"Energia elétrica",ferro:"Ferrovias (concessões)",bcb:"Mercado financeiro"};
-const ML_ABA_DE={aneel:"energia",ferro:"ferrovias",bcb:"financeiro"};
+const ML_ABAS=[["visao","Visão geral"],["energia","Energia"],["ferrovias","Ferrovias"],["financeiro","Mercado financeiro"],["rodovias","Rodovias"],["aeroportos","Aeroportos"],["saude","Planos de saúde"],["combustiveis","Combustíveis"],["pesquisar","Pesquisar empresa"],["fontes","Fontes e limites"]];
+const ML_SETOR={aneel:"Energia elétrica",ferro:"Ferrovias (concessões)",bcb:"Mercado financeiro",anac:"Aeroportos (concessionárias)",ans:"Planos de saúde (operadoras)",anp:"Combustíveis (postos e distribuidoras)"};
+const ML_ABA_DE={aneel:"energia",ferro:"ferrovias",bcb:"financeiro",anac:"aeroportos",ans:"saude",anp:"combustiveis"};
 let ML_R=null,ML_B=null;
 const mlResumo=()=>ML_R||(ML_R=apiGet("/multas/resumo").catch(e=>{ML_R=null;throw e}));
 function mlBase(){if(!ML_B)ML_B=apiGet("/multas/base").then(B=>B&&B.__gz?pqDescomprime(B.__gz):B).then(B=>{
-  for(const f of["aneel","ferro","bcb"]){const x=B[f];if(x.cols){x.linhas=x.cols[0].map((_,i)=>x.cols.map(c=>c[i]));delete x.cols}x.L=x.linhas.map(r=>{const o={};x.colunas.forEach((c,i)=>o[c]=r[i]);return o})}
+  for(const f of["aneel","ferro","bcb","anac","ans","anp"]){const x=B[f];if(x.cols){x.linhas=x.cols[0].map((_,i)=>x.cols.map(c=>c[i]));delete x.cols}x.L=x.linhas.map(r=>{const o={};x.colunas.forEach((c,i)=>o[c]=r[i]);return o})}
   B.E=B.ents.map((e,i)=>({i,nome:e[0],cnpj:e[1],f:e[2],n:e[3],lanc:e[4],fin:e[5],pago:e[6],a0:e[7],a1:e[8],bq:null}));return B}).catch(e=>{ML_B=null;throw e});return ML_B}
 const mlV=v=>v==null?"não informado":brl(v);
 const mlVC=v=>v==null?"não informado":brlC(v);
@@ -6358,6 +6358,44 @@ function mlRodovias(el,D){const R=D.rod;let tipo="passageiros";
    <div><h2 style="font-size:16px;margin:0 0 8px">Tipo de fiscalização</h2>${hbars(esc_.map(x=>[x[0],x[1]]),{fmt:nf})}<h2 style="font-size:16px;margin:16px 0 8px">Infrações mais autuadas</h2>${table([["Infração",r=>esc(r[0])],["Autos",r=>nf(r[1]),"r"]],R.top_infracoes[tipo])}</div></div>`;if(typeof pilulas==="function")pilulas()};
  $("#mlRT").onchange=e=>{tipo=e.target.value;pinta()};if(typeof pilulas==="function")pilulas();pinta()}
 
+// ---- Aeroportos, planos de saúde e combustíveis (16/12/2026): mesmas regras das abas acima. Valor aplicado não é valor pago;
+// as listas guardam o índice do texto (espécie, status, superintendência) e o nome vem do próprio arquivo (B.anac.naturezas, B.ans.status, B.anp.status...).
+function mlSetor(el,B,f,c){const R=B[f].resumo,L=B[f].L;
+ const maiores=L.filter(a=>a.valor!=null&&(!c.ok||c.ok(a,B))).sort((a,b)=>b.valor-a.valor).slice(0,15);
+ el.innerHTML=`<div class="kpis kpis-c">${c.kpis(R).join("")}</div>
+  <div class="grid g2 mt"><div class="panel"><h2>${c.graf[0]} <small>${c.graf[1]}</small></h2>${mlAnoGraf(R.por_ano,c.graf[2])}</div>
+  <div class="panel"><h2>${c.quadro[0]} <small>${c.quadro[1]}</small></h2>${c.quadroHtml(R)}</div></div>
+  <div class="panel mt"><h2>${c.maiores[0]} <small>${c.maiores[1]}</small></h2>${table(c.colunas(B),maiores)}</div>
+  <div id="mlEmp"></div>${(typeof c.aviso==="function"?c.aviso(R):c.aviso)?`<p class="small muted" style="margin:10px 0 0">${esc(typeof c.aviso==="function"?c.aviso(R):c.aviso)}</p>`:""}${ML_AVISO}`;
+ mlBuscaEmp($("#mlEmp"),B,f,c.titEmp)}
+function mlAeroportos(el,B){mlSetor(el,B,"anac",{
+ kpis:R=>[mlKpi("Processos",nf(R.processos),`${nf(R.concessionarias)} concessionárias`),mlKpi("Multadas",nf(R.multadas),`${nf(R.advertidas)} advertidas · ${nf(R.arquivadas)} arquivadas`),mlKpi("Valor das multas",mlV(R.valor),`em ${nf(R.com_valor)} processos com valor`)],
+ graf:["Valor aplicado por ano","pela data da decisão","Valor aplicado"],
+ quadro:["Espécie da decisão","nº de processos"],
+ quadroHtml:R=>hbars(R.por_especie.map(x=>[mlCap(x[0]),x[1]]),{fmt:nf}),
+ maiores:["Maiores multas","valor aplicado na decisão"],
+ colunas:B=>[["Concessionária",r=>mlLinkE(B.E[r.ent])],["Data",r=>mlData(r.data),"c"],["Processo",r=>esc(r.processo||"—")],["Espécie",r=>esc(mlCap(B.anac.naturezas[r.especie]||"—")),"c"],["Valor aplicado",r=>mlV(r.valor),"r"]],
+ titEmp:"Concessionárias",
+ aviso:"Só concessionárias aeroportuárias de processos sancionadores. Advertência e arquivamento não têm multa. A base não traz o valor pago nem o CNPJ. Aparecer aqui não indica irregularidade atual."});}
+function mlSaude(el,B){mlSetor(el,B,"ans",{
+ kpis:R=>[mlKpi("Processos",nf(R.processos),`${nf(R.operadoras)} operadoras`),mlKpi("Valor aplicado",mlV(R.valor),"sem os processos arquivados"),mlKpi("Arquivados",nf((R.por_status.find(x=>x[0]==="Arquivado")||[0,0])[1]),"multas sem efeito, fora do total")],
+ graf:["Valor aplicado por ano","pela data da decisão de 1ª instância","Valor aplicado"],
+ quadro:["Situação do processo","nº de processos"],
+ quadroHtml:R=>hbars(R.por_status.map(x=>[x[0],x[1]]),{fmt:nf}),
+ maiores:["Maiores multas","valor aplicado, sem os arquivados"],
+ ok:(a,B)=>B.ans.status[a.status]!=="Arquivado",
+ colunas:B=>[["Operadora",r=>mlLinkE(B.E[r.ent])],["Data",r=>mlData(r.data),"c"],["Processo",r=>esc(r.processo||"—")],["Tipo",r=>esc(r.tipo_processo||"—")],["Situação",r=>esc(B.ans.status[r.status]||"—"),"c"],["Valor aplicado",r=>mlV(r.valor),"r"]],
+ titEmp:"Operadoras",
+ aviso:R=>R.aviso+" Arquivado = multa sem efeito, fora do total."});}
+function mlCombustiveis(el,B){mlSetor(el,B,"anp",{
+ kpis:R=>[mlKpi("Multas",nf(R.processos),`${nf(R.empresas)} empresas (com CNPJ)`),mlKpi("Valor das multas",mlV(R.valor),"valor da multa aplicada"),mlKpi("Pago (informado pela ANP)",mlV(R.pago),`em ${nf(R.com_pago)} processos`)],
+ graf:["Valor da multa por ano","pelo vencimento do processo, como a ANP informa","Valor da multa"],
+ quadro:["Situação do processo","nº de processos"],
+ quadroHtml:R=>hbars(R.por_status.map(x=>[x[0],x[1]]),{fmt:nf}),
+ maiores:["Maiores multas","valor da multa aplicada"],
+ colunas:B=>[["Empresa",r=>mlLinkE(B.E[r.ent])],["Vencimento",r=>mlData(r.data),"c"],["Processo",r=>esc(r.processo||"—")],["Superintendência",r=>esc(B.anp.superintendencias[r.superintendencia]||"—"),"c"],["Situação",r=>esc(B.anp.status[r.status]||"—")],["Valor da multa",r=>mlV(r.valor),"r"],["Pago",r=>r.pago==null?"—":mlV(r.pago),"r"]],
+ titEmp:"Empresas",
+ aviso:"Só pessoas jurídicas (CNPJ); CPF fica de fora. Multa aplicada não é multa paga: a situação mostra se ela foi quitada, parcelada, enviada à dívida ativa ou ainda está em recurso."});}
 function mlPesquisar(el,B){const f={q:"",s:"",o:"valor"};
  el.innerHTML=`<div class="panel"><div class="filters" style="flex-wrap:wrap"><input id="mpQ" type="search" placeholder="Pesquisar por nome ou CNPJ da empresa" style="flex:1;min-width:220px" autocomplete="off">
   <select id="mpS" data-pill="Setor" data-titulo="Setor"><option value="">Todos os setores</option>${Object.entries(ML_SETOR).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
@@ -6375,17 +6413,17 @@ function mlFontes(el,D){el.innerHTML=`<div class="grid g2">${D.fontes.map(f=>`<d
 P.multas=(aba)=>{aba=ML_ABAS.some(a=>a[0]===aba)?aba:"visao";
  return{html:`<div class="ph"><div><h1>Multas e penalidades</h1><p>Multas que as agências aplicam a empresas reguladas (concessões de energia e ferrovias, mercado financeiro, transporte rodoviário): quanto foi lançado, o que mudou depois do recurso e o que se sabe do pagamento.</p></div></div><div class="tabs" id="mlTabs" style="margin-top:0">${ML_ABAS.map(a=>`<a class="tabl ${a[0]===aba?"on":""}" href="#/multas/${a[0]}">${a[1]}</a>`).join("")}</div><div id="mlV">${API.on?rload():ML_SEM_API}</div>`,
   mount(){if(!API.on)return;const leve=aba==="visao"||aba==="rodovias"||aba==="fontes";
-   (leve?mlResumo():mlBase()).then(D=>{const v=$("#mlV");if(!v)return;({visao:mlVisao,energia:mlEnergia,ferrovias:mlFerrovias,financeiro:mlFinanceiro,rodovias:mlRodovias,pesquisar:mlPesquisar,fontes:mlFontes})[aba](v,D);if(typeof pilulas==="function")pilulas()}).catch(e=>{const v=$("#mlV");if(v)v.innerHTML=e.status===404?ML_VAZIO:rerro(e)})}}};
+   (leve?mlResumo():mlBase()).then(D=>{const v=$("#mlV");if(!v)return;({visao:mlVisao,energia:mlEnergia,ferrovias:mlFerrovias,financeiro:mlFinanceiro,rodovias:mlRodovias,aeroportos:mlAeroportos,saude:mlSaude,combustiveis:mlCombustiveis,pesquisar:mlPesquisar,fontes:mlFontes})[aba](v,D);if(typeof pilulas==="function")pilulas()}).catch(e=>{const v=$("#mlV");if(v)v.innerHTML=e.status===404?ML_VAZIO:rerro(e)})}}};
 
 const mlLinhasEmp=(B,e)=>B[e.f].L.filter(l=>l.ent===e.i);
 P.multaempresa=(id)=>({html:`<div id="mlDet">${rload()}</div>`,mount(){mlBase().then(B=>{const box=$("#mlDet");if(!box)return;const e=B.E[+id];if(!e){box.innerHTML=rvazio("Empresa não encontrada.");return}
-  const L=mlLinhasEmp(B,e),f=B.fontes.find(x=>x.id===e.f)||{},rot={aneel:["Valor lançado","Depois da decisão"],ferro:["Multa 1ª instância","Depois do recurso"],bcb:["Multa 1ª instância","Valor final"]}[e.f];
+  const L=mlLinhasEmp(B,e),f=B.fontes.find(x=>x.id===e.f)||{},rot={aneel:["Valor lançado","Depois da decisão"],ferro:["Multa 1ª instância","Depois do recurso"],bcb:["Multa 1ª instância","Valor final"],anac:[null,"Valor aplicado"],ans:[null,"Valor aplicado (sem arquivados)"],anp:["Valor da multa",null]}[e.f];
   const colunas={aneel:[["Data",r=>mlData(r.data),"c"],["Natureza",r=>esc((B.naturezas[r.natureza]||"").replace(/^\d\.\d\d\.\d\d - /,""))],["Penalidade",r=>esc(r.tipo||"—")],["Valor lançado",r=>mlV(r.valor_lancado),"r"],["Depois da decisão",r=>r.valor_apos==null?"—":mlV(r.valor_apos),"r"],["Decisão",r=>esc(B.decisoes[r.decisao]||(r.instancia?"decidido":"sem decisão"))],["Quem aplicou",r=>esc(r.agente||"—"),"c"]],
    ferro:[["Data",r=>mlData(r.data),"c"],["Trecho",r=>esc(r.trecho||"—")],["Contrato infringido",r=>esc(r.dispositivo||"não informado")],["1ª instância",r=>`${esc(mlCap(r.decisao_1a))}${r.valor_1a!=null?"<br>"+mlV(r.valor_1a):""}`,"r"],["2ª instância",r=>`${esc(mlCap(r.decisao_2a))}${r.valor_2a!=null?"<br>"+mlV(r.valor_2a):""}`,"r"],["Pago",r=>r.pago==null?"—":mlV(r.pago),"r"],["Situação",r=>esc(mlCap(r.situacao))]],
-   bcb:[["Decisão",r=>mlData(r.data),"c"],["Penalidade (1ª)",r=>esc(mlCap(r.tipo_1a))],["1ª instância",r=>mlV(r.valor_1a),"r"],["Recurso",r=>r.recurso?"Sim":"Não","c"],["2ª instância",r=>r.valor_2a==null?"—":mlV(r.valor_2a),"r"],["Valor final",r=>mlV(r.valor_final),"r"],["Situação",r=>esc(mlSitFmt(B.situacoes_bcb[r.situacao]))]]}[e.f];
+   bcb:[["Decisão",r=>mlData(r.data),"c"],["Penalidade (1ª)",r=>esc(mlCap(r.tipo_1a))],["1ª instância",r=>mlV(r.valor_1a),"r"],["Recurso",r=>r.recurso?"Sim":"Não","c"],["2ª instância",r=>r.valor_2a==null?"—":mlV(r.valor_2a),"r"],["Valor final",r=>mlV(r.valor_final),"r"],["Situação",r=>esc(mlSitFmt(B.situacoes_bcb[r.situacao]))]],anac:[["Data",r=>mlData(r.data),"c"],["Processo",r=>esc(r.processo||"—")],["Notificação / auto",r=>esc(r.auto||"—")],["Espécie",r=>esc(mlCap(B.anac.naturezas[r.especie]||"—")),"c"],["Valor aplicado",r=>mlV(r.valor),"r"]],ans:[["Data",r=>mlData(r.data),"c"],["Processo",r=>esc(r.processo||"—")],["Tipo de processo",r=>esc(r.tipo_processo||"—")],["Penalidade",r=>esc(r.penalidade||"—")],["Situação",r=>esc(B.ans.status[r.status]||"—"),"c"],["Valor aplicado",r=>mlV(r.valor),"r"]],anp:[["Vencimento",r=>mlData(r.data),"c"],["Processo",r=>esc(r.processo||"—")],["Superintendência",r=>esc(B.anp.superintendencias[r.superintendencia]||"—"),"c"],["Situação",r=>esc(B.anp.status[r.status]||"—")],["Valor da multa",r=>mlV(r.valor),"r"],["Pago",r=>r.pago==null?"—":mlV(r.pago),"r"]]}[e.f];
   const ordem=L.slice().sort((a,b)=>String(b.data||"").localeCompare(String(a.data||"")));
-  box.innerHTML=`<h1 style="font-size:22px;line-height:1.25;margin:0 0 8px">${esc(e.nome)}</h1><div class="chips" style="margin:0 0 12px"><span class="chip on">${esc(ML_SETOR[e.f])}</span>${e.cnpj?`<span class="chip">CNPJ ${mlCnpj(e.cnpj)}</span>`:`<span class="chip">Identificada pela sigla da ANTT</span>`}<span class="chip">${esc(mlPeriodo(e))}</span></div>
-   <div class="kpis kpis-c">${mlKpi("Autos / processos",nf(e.n),"nesta fonte")}${mlKpi(rot[0],mlV(e.lanc),"somado, como a fonte informa")}${mlKpi(rot[1],mlV(e.fin),"só onde a fonte informa")}${e.pago!=null?mlKpi("Pago",mlV(e.pago),e.f==="bcb"?"multas com situação 'paga'":"valor de pagamento registrado"):""}</div>
+  box.innerHTML=`<h1 style="font-size:22px;line-height:1.25;margin:0 0 8px">${esc(e.nome)}</h1><div class="chips" style="margin:0 0 12px"><span class="chip on">${esc(ML_SETOR[e.f])}</span>${e.cnpj?`<span class="chip">CNPJ ${mlCnpj(e.cnpj)}</span>`:`<span class="chip">${e.f==="ferro"?"Identificada pela sigla da ANTT":"Sem CNPJ na fonte"}</span>`}<span class="chip">${esc(mlPeriodo(e))}</span></div>
+   <div class="kpis kpis-c">${mlKpi("Autos / processos",nf(e.n),"nesta fonte")}${rot[0]?mlKpi(rot[0],mlV(e.lanc),"somado, como a fonte informa"):""}${rot[1]?mlKpi(rot[1],mlV(e.fin),"só onde a fonte informa"):""}${e.pago!=null?mlKpi("Pago",mlV(e.pago),e.f==="bcb"?"multas com situação 'paga'":"valor de pagamento registrado"):""}</div>
    <div class="panel mt"><h2>Autos e processos <small>do mais recente ao mais antigo</small></h2>${table(colunas,ordem)}</div>
    ${ML_AVISO}<p class="small muted" style="margin:6px 0 10px">Fonte: ${esc(f.nome||"")}. ${esc(f.aviso||"")}</p><a class="btn" href="${esc(f.url||"#")}" target="_blank" rel="noopener">Abrir a fonte oficial</a> <a class="btn" href="#/multas/${ML_ABA_DE[e.f]}">Ver o setor</a>`}).catch(e=>{const b=$("#mlDet");if(b)b.innerHTML=rerro(e)})}});
 

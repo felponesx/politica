@@ -14,14 +14,13 @@ from pathlib import Path
 
 ARQ = Path(__file__).resolve().parent / "dados" / "multas.json"
 
-AVISO = ("Multas e penalidades que agências reguladoras (ANEEL, ANTT, Banco Central) aplicaram a empresas, como cada uma publica em dados abertos. "
+AVISO = ("Multas e penalidades que agências reguladoras (ANEEL, ANTT, Banco Central, ANAC, ANS, ANP) aplicaram a empresas, como cada uma publica em dados abertos. "
          "Valor lançado ou aplicado não é valor pago: a multa pode ser reduzida, cancelada ou estar na Justiça, e cada fonte informa o pagamento de um jeito (ou não informa). "
          "Os valores de fontes diferentes não se somam. Aparecer aqui não indica, sozinho, irregularidade atual da empresa.")
 
 FONTES_FALTANDO = [
-    {"nome": "ANAC — processos sancionadores de concessões aeroportuárias", "motivo": "O site da ANAC não respondeu à coleta automática; vale tentar pelo robô do GitHub."},
     {"nome": "Anatel — multas (PADO)", "motivo": "Não achamos arquivo aberto com empresa e valor; só painéis e processos no SEI."},
-    {"nome": "ANS, ANP, ANTAQ, ANA", "motivo": "Ainda não investigadas uma a uma; ficam para uma próxima etapa."},
+    {"nome": "ANTAQ, ANA, CVM", "motivo": "Ainda não integradas: a CVM publica processo sancionador sem valor de multa; ANTAQ e ANA não foram investigadas."},
     {"nome": "Multas contratuais por atraso de obra", "motivo": "O PNCP e o ObrasGov não publicam multas contratuais; o atraso das obras federais aparece em Obras."},
     {"nome": "Multas de trânsito", "motivo": "São de pessoas, não de empresas reguladas, e não entram."},
 ]
@@ -58,7 +57,9 @@ def resumo() -> dict | None:
     return {
         "gerado": d["gerado"], "avisos": d["avisos"], "fontes": d["fontes"], "aviso": AVISO, "faltando": FONTES_FALTANDO,
         "aneel": d["aneel"]["resumo"], "ferro": d["ferro"]["resumo"], "bcb": d["bcb"]["resumo"], "rod": d["rod"],
-        "top": {"aneel": _top(d, "aneel", 4), "ferro": _top(d, "ferro", 4), "bcb": _top(d, "bcb", 5)},
+        "anac": d["anac"]["resumo"], "ans": d["ans"]["resumo"], "anp": d["anp"]["resumo"],
+        "top": {"aneel": _top(d, "aneel", 4), "ferro": _top(d, "ferro", 4), "bcb": _top(d, "bcb", 5),
+                "anac": _top(d, "anac", 5), "ans": _top(d, "ans", 5), "anp": _top(d, "anp", 4)},
     }
 
 
