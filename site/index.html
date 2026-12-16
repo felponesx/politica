@@ -6362,12 +6362,13 @@ function mlRodovias(el,D){const R=D.rod;let tipo="passageiros";
 // as listas guardam o índice do texto (espécie, status, superintendência) e o nome vem do próprio arquivo (B.anac.naturezas, B.ans.status, B.anp.status...).
 function mlSetor(el,B,f,c){const R=B[f].resumo,L=B[f].L;
  const maiores=L.filter(a=>a.valor!=null&&(!c.ok||c.ok(a,B))).sort((a,b)=>b.valor-a.valor).slice(0,15);
+ const semLista=!L.length?`<p class="small muted">A lista de processos desta fonte não está nesta cópia. Com o servidor do BRASIL+ no ar, aparecem todos os processos e as empresas.</p>`:"";
  el.innerHTML=`<div class="kpis kpis-c">${c.kpis(R).join("")}</div>
   <div class="grid g2 mt"><div class="panel"><h2>${c.graf[0]} <small>${c.graf[1]}</small></h2>${mlAnoGraf(R.por_ano,c.graf[2])}</div>
   <div class="panel"><h2>${c.quadro[0]} <small>${c.quadro[1]}</small></h2>${c.quadroHtml(R)}</div></div>
-  <div class="panel mt"><h2>${c.maiores[0]} <small>${c.maiores[1]}</small></h2>${table(c.colunas(B),maiores)}</div>
+  <div class="panel mt"><h2>${c.maiores[0]} <small>${c.maiores[1]}</small></h2>${L.length?table(c.colunas(B),maiores):semLista}</div>
   <div id="mlEmp"></div>${(typeof c.aviso==="function"?c.aviso(R):c.aviso)?`<p class="small muted" style="margin:10px 0 0">${esc(typeof c.aviso==="function"?c.aviso(R):c.aviso)}</p>`:""}${ML_AVISO}`;
- mlBuscaEmp($("#mlEmp"),B,f,c.titEmp)}
+ if(B.E.some(e=>e.f===f))mlBuscaEmp($("#mlEmp"),B,f,c.titEmp);else $("#mlEmp").innerHTML=`<div class="panel mt"><h2>${c.titEmp}</h2><p class="small muted">A lista de empresas desta fonte não está nesta cópia. Com o servidor do BRASIL+ no ar, aparece a lista completa.</p></div>`}
 function mlAeroportos(el,B){mlSetor(el,B,"anac",{
  kpis:R=>[mlKpi("Processos",nf(R.processos),`${nf(R.concessionarias)} concessionárias`),mlKpi("Multadas",nf(R.multadas),`${nf(R.advertidas)} advertidas · ${nf(R.arquivadas)} arquivadas`),mlKpi("Valor das multas",mlV(R.valor),`em ${nf(R.com_valor)} processos com valor`)],
  graf:["Valor aplicado por ano","pela data da decisão","Valor aplicado"],
@@ -6424,7 +6425,7 @@ P.multaempresa=(id)=>({html:`<div id="mlDet">${rload()}</div>`,mount(){mlBase().
   const ordem=L.slice().sort((a,b)=>String(b.data||"").localeCompare(String(a.data||"")));
   box.innerHTML=`<h1 style="font-size:22px;line-height:1.25;margin:0 0 8px">${esc(e.nome)}</h1><div class="chips" style="margin:0 0 12px"><span class="chip on">${esc(ML_SETOR[e.f])}</span>${e.cnpj?`<span class="chip">CNPJ ${mlCnpj(e.cnpj)}</span>`:`<span class="chip">${e.f==="ferro"?"Identificada pela sigla da ANTT":"Sem CNPJ na fonte"}</span>`}<span class="chip">${esc(mlPeriodo(e))}</span></div>
    <div class="kpis kpis-c">${mlKpi("Autos / processos",nf(e.n),"nesta fonte")}${rot[0]?mlKpi(rot[0],mlV(e.lanc),"somado, como a fonte informa"):""}${rot[1]?mlKpi(rot[1],mlV(e.fin),"só onde a fonte informa"):""}${e.pago!=null?mlKpi("Pago",mlV(e.pago),e.f==="bcb"?"multas com situação 'paga'":"valor de pagamento registrado"):""}</div>
-   <div class="panel mt"><h2>Autos e processos <small>do mais recente ao mais antigo</small></h2>${table(colunas,ordem)}</div>
+   <div class="panel mt"><h2>Autos e processos <small>do mais recente ao mais antigo</small></h2>${ordem.length?table(colunas,ordem):`<p class="small muted">A lista de processos desta fonte não está nesta cópia. Com o servidor do BRASIL+ no ar, aparecem todos os processos.</p>`}</div>
    ${ML_AVISO}<p class="small muted" style="margin:6px 0 10px">Fonte: ${esc(f.nome||"")}. ${esc(f.aviso||"")}</p><a class="btn" href="${esc(f.url||"#")}" target="_blank" rel="noopener">Abrir a fonte oficial</a> <a class="btn" href="#/multas/${ML_ABA_DE[e.f]}">Ver o setor</a>`}).catch(e=>{const b=$("#mlDet");if(b)b.innerHTML=rerro(e)})}});
 
 // ===== Artistas e famosos (25/11/2026): pessoas brasileiras por profissão. Tudo vem de GET /famosos/base (app/famosos.py, scripts/famosos.py: Wikidata + Deezer) e é filtrado no navegador.
