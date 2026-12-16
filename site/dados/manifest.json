@@ -562,6 +562,16 @@
     "famosos",
     "famoso"
    ]
+  },
+  "p/multas.json": {
+   "chaves": [
+    "/multas/base",
+    "/multas/resumo"
+   ],
+   "telas": [
+    "multas",
+    "multaempresa"
+   ]
   }
  }
 }
