@@ -21,7 +21,7 @@ from app.routers import (populacao as populacao_rotas, dados, eleicoes, legislac
                          publicacoes as publicacoes_rotas, profissoes as profissoes_rotas, empresas_tipo as empresas_tipo_rotas,
                          catastrofes as catastrofes_rotas, painel_contas as painel_contas_rotas, painel_dados as painel_dados_rotas,
                          pesquisas as pesquisas_rotas, famosos as famosos_rotas, multas as multas_rotas,
-                         reforma_tributaria as reforma_tributaria_rotas)
+                         reforma_tributaria as reforma_tributaria_rotas, roubos as roubos_rotas)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -90,6 +90,7 @@ app.include_router(ligacoes.router)
 app.include_router(v02.router)
 app.include_router(v03.router)
 app.include_router(oportunidades_rotas.router)
+app.include_router(roubos_rotas.router)
 app.include_router(oportunidades_cadastro_rotas.router)
 app.include_router(organizador_rotas.router)
 app.include_router(painel_contas_rotas.router)

@@ -573,6 +573,15 @@
     "multas",
     "multaempresa"
    ]
+  },
+  "p/roubos.json": {
+   "chaves": [
+    "/roubos/base",
+    "/roubos/resumo"
+   ],
+   "telas": [
+    "roubos"
+   ]
   }
  }
 }
