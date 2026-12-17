@@ -5529,7 +5529,6 @@ const compEmp=(l,v)=>l.length?`<div class="fl-lista">${l.map(e=>`<div class="fl-
 function telaEmpresasDiv(D){const box=$("#dvE");if(!box)return;apiGet("/dividas/empresas").then(E=>{const P=E.por_porte||{},T=E.todas||{},ps=Object.keys(P);
  const pc=(a,b)=>b?a/b*100:0,kp=(t,v,e="")=>`<div class="kpi"><span>${t}</span><strong>${v}</strong>${e?`<em>${e}</em>`:""}</div>`;
  const mais=(E.maiores_devedoras||[]).slice(0,10),grandes=(E.maiores_empresas||[]).slice().sort((a,b)=>(a.divida_uniao||0)-(b.divida_uniao||0)||(b.capital_social||0)-(a.capital_social||0)).slice(0,10);
- const linhaP=[...ps.map(p=>[p,P[p]]),["Todas as empresas",T]];
  const rjn=D.rj?D.rj.ativas:T.recuperacao_judicial,fan=D.fa?D.fa.ativas:T.falidas,inad=D.s&&D.s.inadimplencia_pj;
  box.innerHTML=`<div class="panel dvres"><h2>Resumo</h2><p>Das <b>${nf(T.total)}</b> empresas ativas do país, <b>${pct(pc(T.com_divida,T.total))}</b> devem à União (<b>${brl(T.divida_total)}</b> no total, ${esc(E.pgfn_referencia||"")}). <b>${nf(rjn)}</b> estão em recuperação judicial e <b>${nf(fan)}</b> em falência.${inad?` Nos bancos, <b>${pctF(inad.ultimo.valor)}</b> dos empréstimos às empresas estão atrasados há mais de 90 dias (${mesAno(inad.ultimo.data)}).`:""}</p><p class="small muted" style="margin:0">Recuperação judicial: a Justiça dá prazo para a empresa renegociar as dívidas e seguir funcionando (não é irregularidade). Falência: a empresa não consegue pagar e seus bens são vendidos para quitar os credores.</p></div>
  <div class="kpis3 mt">${kp("Devem à União",pct(pc(T.com_divida,T.total)),nf(T.com_divida)+" empresas")}${kp("Em recuperação",nf(rjn))}${kp("Em falência",nf(fan))}</div>
@@ -6273,7 +6272,6 @@ function mlBase(){if(!ML_B)ML_B=apiGet("/multas/base").then(B=>B&&B.__gz?pqDesco
   for(const f of["aneel","ferro","bcb","anac","ans","anp"]){const x=B[f];if(x.cols){x.linhas=x.cols[0].map((_,i)=>x.cols.map(c=>c[i]));delete x.cols}x.L=x.linhas.map(r=>{const o={};x.colunas.forEach((c,i)=>o[c]=r[i]);return o})}
   B.E=B.ents.map((e,i)=>({i,nome:e[0],cnpj:e[1],f:e[2],n:e[3],lanc:e[4],fin:e[5],pago:e[6],a0:e[7],a1:e[8],bq:null}));return B}).catch(e=>{ML_B=null;throw e});return ML_B}
 const mlV=v=>v==null?"não informado":brl(v);
-const mlVC=v=>v==null?"não informado":brlC(v);
 const mlData=d=>d?String(d).slice(0,10).split("-").reverse().join("/"):"não informada";
 const mlCnpj=c=>c?c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,"$1.$2.$3/$4-$5"):"";
 const mlPct=(a,b)=>a!=null&&b>0?Math.round(a/b*1000)/10:null;
@@ -6561,8 +6559,6 @@ function fmMetrica(p,ord){
  if(ord==="dz"&&p.dz)return{v:p.dz[0],rot:`fãs no Deezer · ${fmData(p.dz[1])}`};
  if(FM_REDE[ord]&&p.rs&&p.rs[ord])return{v:p.rs[ord][0],rot:`${FM_REDE[ord][1]} no ${FM_REDE[ord][0]} · ${fmData(p.rs[ord][1])}`};
  return null}
-function fmMetricaBase(p,ord){const m=fmMetrica(p,ord);if(m)return m;
- for(const r of ["dz","ig","yt","tt","x","sp","fb"]){const x=fmMetrica(p,r);if(x)return x}return null}
 const fmOrdena=(l,ord)=>{const k=ord==="s"?p=>p.s:ord==="jov"?p=>p.a||0:p=>{const m=fmMetrica(p,ord);return m?m.v:-1};
  if(ord==="az")return l.slice().sort((a,b)=>a.n.localeCompare(b.n,"pt"));
  return l.slice().sort((a,b)=>k(b)-k(a)||b.s-a.s)};
@@ -6611,8 +6607,6 @@ function fmTela(el,D,aba){
  const base=()=>ehProf?D.P.filter(p=>p.g.includes(f.pr)):D.P.filter(p=>p.g.includes(FM_GRUPO[aba]));
  const op=(l,v,s)=>`<option value="${esc(v)}"${String(v)===String(s)?" selected":""}>${esc(l)}</option>`;
  const B0=base(),ehMus=aba==="musicos";
- const generos=ehMus?Object.entries(fmContaPor(B0,p=>p.ge)).sort((a,b)=>b[1]-a[1]).slice(0,40):[];
- const ocs=Object.entries(fmContaPor(B0,p=>p.oc)).sort((a,b)=>b[1]-a[1]).slice(0,30);
  const ufs=[...new Set(D.P.map(p=>p.u).filter(Boolean))].sort();
  el.innerHTML=`<div id="fmKp"></div><div class="grid g2 mt"><div class="panel"><h2 id="fmRankT">Ranking</h2><div id="fmRank"></div></div><div class="panel"><h2 id="fmCompT"></h2><div id="fmComp"></div></div></div>
   <div class="grid g2 mt"><div class="panel"><h2>De onde vêm <small>estado de nascimento, como registrado no Wikidata</small></h2><div id="fmMapa"></div></div><div class="panel"><h2>Como ler</h2><ul class="small" style="margin:0;padding-left:18px;line-height:1.6">
@@ -7132,13 +7126,15 @@ function evPatro(D){const p=$("#evP");if(!p)return;const pj=D.projetos||[];
  opLista($("#evPL"),pj,x=>`<div class="oc-card"><div class="oc-top"><span class="tag">${esc(x.segmento||"Música")}</span>${x.inicio?`<span class="small muted">${opData(x.inicio)} a ${opData(x.fim)}</span>`:""}</div><h3>${esc(x.nome)}</h3>
   <div class="small muted pt-loc">${x.uf&&UF[x.uf]?bandeiraImg(x.uf,"flag flag-sm"):""}<span>${esc(x.municipio||"")}/${esc(x.uf||"")} · proponente: ${esc(x.proponente||"")}</span></div><div class="oc-facts pt-facts"><div><span>Captado</span><b><span class="pt-cap">${brlC(x.captado)}</span></b></div><div><span>Aprovado</span><b><span class="pt-apr">${brlC(x.aprovado)}</span></b></div>${evDifHtml(x)}</div>
   ${(x.patrocinadores||[]).length?`<div class="small oc-cargos"><b>Patrocinadores:</b> ${x.patrocinadores.map(s=>`<span class="oc-sp"><span class="emp-slot" data-c8="${esc(cn8(s.cnpj))}" data-n="${esc(s.nome)}"></span>${esc(s.nome)} (${brlC(s.valor)})</span>`).join(" · ")}</div>`:""}<a class="oc-link" href="${esc(x.url)}" target="_blank" rel="noopener">Ver no VerSalic ›</a></div>`,10,b=>empLogosFill(b))}
+/* imagem do título: caminho em midia/ (servidor) ou data URI embutido na resposta /premios (cópia publicada, scripts/enxugar_artefato.py) */
+const prmSrc=f=>/^data:/.test(f)?f:"midia/"+f;
 P.premio=chave=>({html:`<div id="prmD">${rload()}</div>`,mount(){apiGet("/premios").then(d=>{const box=$("#prmD");if(!box)return;let C,G,E;
   for(const c of d.categorias)for(const g of c.grupos){const e=g.brasil.find(x=>x.chave===chave);if(e){C=c;G=g;E=e}}
   if(!E){box.innerHTML=rvazio("Título não encontrado.");return}
   const cor=/^(campe|ouro)/i.test(E.resultado)?"#F5A524":/^(vice|prata)/i.test(E.resultado)?"#8A94A6":/^bronze/i.test(E.resultado)?"#C47A3A":"#2F6FED",h=E.historia;
   const trilha=G.brasil.slice().sort((a,b)=>a.ano-b.ano);
   box.innerHTML=`<div class="prm-dh">${prmIco(C.slug,30)}<div><h1 style="margin:0">${esc(G.nome)} ${esc(E.ano)}</h1><div class="small muted">${esc(C.nome)}</div></div><span class="prm-r" style="--c:${cor};margin-left:auto">${esc(E.resultado)}</span></div>
-  ${h&&h.imagem?`<img class="prm-img" src="midia/${esc(h.imagem)}" alt="${esc(h.titulo)}" loading="lazy" onerror="this.remove()">`:""}
+  ${h&&h.imagem?`<img class="prm-img" src="${esc(prmSrc(h.imagem))}" alt="${esc(h.titulo)}" loading="lazy" onerror="this.remove()">`:""}
   <div class="kpis3 mt"><div class="kpi"><span>Ano</span><strong>${esc(E.ano)}</strong></div><div class="kpi"><span>Resultado</span><strong style="font-size:17px">${esc(E.resultado)}</strong></div><div class="kpi"><span>Quem / onde</span><strong style="font-size:15px">${esc(E.detalhe||"—")}</strong></div></div>
   <h3 class="seg-h">A história</h3>${h?`<p style="line-height:1.55;margin:0 0 8px">${esc(h.texto)}</p><p class="small muted" style="margin:0">Texto: Wikipédia, verbete <a href="${esu(h.pagina)}" target="_blank" rel="noopener">${esc(h.titulo)}</a> (CC BY-SA).</p>`:`<p class="small muted" style="margin:0">Ainda não há texto de história coletado para este título.</p>`}
   <h3 class="seg-h">Trajetória do Brasil: ${esc(G.nome)}</h3><div class="prm-trilha">${trilha.map(x=>`<a href="#/premio/${x.chave}" class="${x.chave===chave?"on":""}"><b>${esc(x.ano)}</b><span>${esc(x.resultado)}</span></a>`).join("")}</div>
@@ -7149,7 +7145,7 @@ P.premios=slug=>{let D=null;
   const resCor=r=>/^(campe|ouro)/i.test(r)?"#F5A524":/^(vice|prata)/i.test(r)?"#8A94A6":/^bronze/i.test(r)?"#C47A3A":"#2F6FED";
   const cards=`<div class="panel"><div class="filters"><select id="prmSel" data-titulo="Esporte" data-pill="Esporte" data-sembusca><option value="">Todos os esportes</option>${cats.map(c=>`<option value="${c.slug}"${cur&&cur.slug===c.slug?" selected":""}>${esc(c.nome)}</option>`).join("")}</select></div></div>`;
   const partes=(t,n)=>{const fr=(t||"").split(/(?<=[.!?])\s+/).filter(Boolean),o=[],k=Math.ceil(fr.length/n)||1;for(let i=0;i<n;i++)o.push(fr.slice(i*k,(i+1)*k).join(" "));return o};
-  const imgs=(h,E,n)=>{const l=[h&&h.imagem,...(E.imagens||[])].filter(Boolean).slice(0,n);return l.length?`<div class="prm-imgs n${l.length}">${l.map(f=>`<img src="midia/${esc(f)}" alt="${esc(h?h.titulo:"")}" loading="lazy" onerror="this.remove()">`).join("")}</div>`:""};
+  const imgs=(h,E,n)=>{const l=[h&&h.imagem,...(E.imagens||[])].filter(Boolean).slice(0,n);return l.length?`<div class="prm-imgs n${l.length}">${l.map(f=>`<img src="${esc(prmSrc(f))}" alt="${esc(h?h.titulo:"")}" loading="lazy" onerror="this.remove()">`).join("")}</div>`:""};
   const pre=(E,G)=>`<div class="prm-pre"><span class="prm-r" style="--c:${resCor(E.resultado)}">${esc(E.resultado)}</span><span>${esc(E.ano)}${E.detalhe?" · "+esc(E.detalhe):""} · ${esc(G.nome)}</span></div>`;
   const rp=(t)=>t?`<p class="prm-p">${esc(t)}</p>`:"";
   const jog=E=>E.jogadores&&E.jogadores.length?`<h4 class="prm-sh">Jogadores</h4><div class="prm-jog">${E.jogadores.map(j=>`<span><b>${esc(j.nome)}</b>${j.funcao?`<small>${esc(j.funcao)}</small>`:""}</span>`).join("")}</div>${E.jogadores_fonte?`<p class="small muted" style="margin:6px 0 0">Fonte: <a href="${esc(E.jogadores_fonte)}" target="_blank" rel="noopener">${esc(E.jogadores_fonte.replace(/^https?:\/\//,"").split("/")[0])}</a></p>`:""}`:"";
@@ -7507,7 +7503,6 @@ P.profissoes=()=>({html:`<style>.prf-filtros{display:flex;gap:10px;flex-wrap:wra
 /* ----- Meio ambiente ----- */
 const AMB_G=[["Desmatamento (PRODES, ano fechado)","km2","total"]];
 const acumuladoSerie=s=>{let t=0,o={};Object.keys(s||{}).sort().forEach(a=>{t+=s[a]||0;o[a]=Math.round(t*100)/100});return o};
-const deterMensal=e=>e.deter&&e.deter.mensal?Object.fromEntries(Object.entries(e.deter.mensal).map(([m,v])=>[m,Math.round(((v&&v.desmatamento)||0)*100)/100])):null;
 const ambM=(u,ini)=>({km2:["Desmatamento por ano (km²)",e=>e.km2,lacKm,`Área de floresta e vegetação nativa desmatada por corte raso em ${u}, o último ano fechado por todos os biomas (PRODES), somando os biomas do estado. No mapa, cada município tem a cor do seu próprio desmatamento (soma dos polígonos do PRODES dentro dele); sem esse dado, aparece na cor do estado.`,e=>e.serie,SCALE_VERM,a=>a,"#E5484D"],
  total:["Desmatamento acumulado (km²)",e=>e.total_desde_inicio,lacKm,`Soma do desmatamento por corte raso de ${ini} a ${u}, os anos seguidos em que todos os biomas têm dado (antes disso falta o mapa de algum bioma). No mapa, cada município tem a cor do seu próprio total (soma dos polígonos do PRODES dentro dele); sem esse dado, aparece na cor do estado.`,e=>acumuladoSerie(e.serie),SCALE_VERM,a=>a,"#E5484D"]});
 // ano que só alguns biomas fecharam (o Cerrado fecha antes) fica fora dos totais, e só valem os anos SEGUIDOS em que todos os biomas têm dado
@@ -7736,7 +7731,6 @@ P.ambiente=a=>{const x=a?String(a).toLowerCase():"";
    const anos=m==="total"?an:[u],o={};Object.entries(J.municipios).forEach(([c,por])=>{let t=0;anos.forEach(a=>{t+=por[a]||0});if(t>0)o[c]=t});return Object.keys(o).length?o:null};
   lacPainel(v,{E,M:ambM(u,an[0]),G:AMB_G,mun:true,munVal:munDes,rota:"ambiente",kpis:kp,kpiCls:"kpis-3",antes:pb+`<div class="grid g2 amb-par" style="margin-top:14px">${graf}${bmapa}</div>`,depois:'<div id="maT"></div>'});maCarregar($("#maT"),D);const bm=$("#bioMapa");if(bm)bioMapaIniciar(bm,dom,contaBio,u)},uf);if(!uf)r.html=r.html.replace('<div id="lcV">',ambAbas("desmatamento")+'<div id="lcV">');return r};
 /* ----- Mata Atlântica: taxa oficial do PRODES (INPE, km² por ano) ----- */
-const lacKm2=v=>v==null?"—":(v/100<10?lacD(v/100,2):lacN(v/100))+" km²";
 function maCarregar(el,A){if(!el)return;const B=(A&&A.biomas)||{};const ks=Object.keys(B).filter(k=>B[k]&&B[k].total&&Object.keys(B[k].total).length);
  if(!ks.length){el.innerHTML=`<div class="panel mt">${rvazio("Taxa do PRODES dos biomas ainda não coletada.")}</div>`;return}
  ks.sort((a,b)=>((B[b].total[B[b].ultimo_ano]||0)-(B[a].total[B[a].ultimo_ano]||0)));

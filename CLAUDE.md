@@ -787,7 +787,7 @@ Não rodados: Portal da Transparência (chave), PGFN, Defesa Civil.
 - Limites: é a área do INPE, não a área do município; município sem polígono no ano é "sem corte raso mapeado" (não prova ausência de desmatamento fora das áreas que o PRODES monitora); polígono na divisa vai inteiro para um só município.
 
 ## Alertas do MapBiomas em km² (18/11/2026)
-- O MapBiomas publica em hectares; o site mostra em km² (100 ha = 1 km², a mesma unidade do PRODES, só para dar escala). A função é `lacKm2` (recebe hectares). Continua proibido somar ou comparar com o PRODES no mesmo número.
+- O MapBiomas publica em hectares; o site mostra em km² (100 ha = 1 km², a mesma unidade do PRODES, só para dar escala). Continua proibido somar ou comparar com o PRODES no mesmo número.
 - Painel do MapBiomas: aviso curto único (não é a taxa oficial do PRODES; nenhuma propriedade rural nem pessoa), "Por bioma" dentro do painel principal e sem o KPI "Estados com alertas" (o mapa já mostra). Mata Atlântica: um só cabeçalho explicando que as duas medidas não se somam.
 - Meio ambiente, topo da tela: os três cartões (desmatamento de 2025, biomas monitorados, alertas em 12 meses) ficam numa linha só (`kpiCls:"kpis-3"` no `lacPainel`; no celular a regra de último cartão ímpar em linha cheia, de 520 px, é desligada para eles).
 - Painel do MapBiomas: sem totais de área e de alertas no topo nem no título de "Por bioma" (a lista por bioma já mostra cada total). Na Mata Atlântica, sem a frase de contagem: só o gráfico e o cartão do PRODES.
@@ -913,3 +913,10 @@ Não rodados: Portal da Transparência (chave), PGFN, Defesa Civil.
 - Horário: só ~4% dos boletins de roubo de veículo em SP trazem o horário. A tela diz isso.
 - Temporada (índice por mês, média dos anos completos): SP roubo de veículo fica +16% acima da média do ano em dezembro; Brasil +5% em dezembro; RJ roubo de celular −5% em dezembro. Não há "+30% no fim do ano" nessas bases.
 - Regras: UF sem os 12 meses do ano fica "não informado" (nunca soma parcial); município com menos de 100 registros fica fora dos rankings de taxa; taxas por 100 mil usam a população do Censo 2022.
+
+## Artefato mais leve (17/12/2026)
+- `python3 -I scripts/enxugar_artefato.py <pasta_baixada> [--midia <pasta>] [--aplicar]` limpa uma cópia BAIXADA do Artifact (não a do repositório): tira das partes s<N> as chaves que já estão em pacote sem `telas`
+  (o site lê o pacote primeiro), apaga as respostas que nenhuma tela pede (`NAO_USADAS`: /ocorrencias, /caged, /acidentes-rodovias, /escandalos-fila, /fidelidade, /doadores, /diarios-oficiais, /empresas-setores) e os `g/` só delas,
+  embute as imagens de `midia/premios/*.webp` na resposta `/premios` (data URI; o site usa `prmSrc`) e tira do manifest os campos que o site não lê (contagem, consultas, bytes). Grava `enxugar_relatorio.json`.
+- Rodada de 17/12 (v463/v464): −2,2 MB de dados, 36 arquivos a menos (511 → 476 com o pacote `p/roubos.json`); 37 telas comparadas antes/depois no navegador com o mesmo texto e as mesmas imagens. Código morto tirado do site (`fmMetricaBase`, `deterMensal`, `lacKm2`, `mlVC`).
+- O resto do peso está em uso: eleições (~35 MB nas partes + pacotes `el-*`), fotos (~44 MB) e parlamentares (~19 MB). Os JSON já são compactos.
