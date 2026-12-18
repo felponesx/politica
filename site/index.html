@@ -2411,6 +2411,10 @@ html.tema-troca :is(body,.app,.top,.side,.nav a,.bnav,.page,.panel,.kpi,.kpis,.f
 .ct-f input{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:9px 10px;font:inherit;font-size:15px;width:100%;box-sizing:border-box}
 .ct-f input:focus{outline:2px solid var(--blue);outline-offset:0}
 .ct-busca{position:relative}
+.ct-top{margin-bottom:6px}
+.ct-auto{margin:6px 0 8px;color:var(--ink2)}
+.ct-adv{margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
+.ct-adv>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue);margin-bottom:10px}
 .ct-sug{position:absolute;z-index:30;left:0;right:0;top:calc(100% - 0px);margin:2px 0 0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(29,41,57,.16);max-height:340px;overflow:auto}
 .ct-sug li{padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;gap:2px;font-size:14px}
 .ct-sug li small{font-size:11.5px;color:var(--muted)}
@@ -6423,21 +6427,25 @@ function ctLinhaTempo(D){const hoje=new Date().toISOString().slice(0,10);
  <h3 style="margin:16px 0 6px">Ainda sem data oficial</h3><div class="imp-lista">${D.sem_data.map(x=>rfLinha(esc(x.titulo),esc(x.texto),x.fonte,`<span class="ct-tag ct-sem">sem data</span>`)).join("")}</div></div>`}
 function rfCalculadora(el,D){
  const anoHoje=new Date().getFullYear(),anoPad=String(Math.max(+D.ano_padrao,anoHoje));
- let st={perfil:"simples",ativ:"construcao_mat",fat:55000,compras:0,folha:0,ano:ctAno(D,anoPad),uf:"SP",iss:5,icms:ICMS_UF.SP[0],sm:D.salario_minimo["2026"].valor,inssPlano:"20"};
+ let st={auto:true,perfil:"simples",ativ:"construcao_mat",fat:55000,compras:0,folha:0,ano:ctAno(D,anoPad),uf:"SP",iss:5,icms:ICMS_UF.SP[0],sm:D.salario_minimo["2026"].valor,inssPlano:"20"};
  try{const s=JSON.parse(localStorage.getItem("ct_st")||"null");if(s&&D.atividades.some(a=>a.id===s.ativ))st=Object.assign(st,s,{ocup:s.ocup&&D.atividades.some(a=>a.id===s.ocup.a)?s.ocup:null,ano:ctAno(D,Math.max(+s.ano||0,+anoPad))})}catch(_){}
  const opt=(v,t,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?" selected":""}>${esc(t)}</option>`;
  const anoOpt=D.anos.filter(a=>+a>=anoHoje).map(a=>{const q=ctQuando(a+"-01-01");return opt(a,`${a}${+a===anoHoje?" (este ano)":` · entra ${q.t}`}`,st.ano)}).join("");
  el.innerHTML=`<div class="panel"><h2>Calculadora de impostos <small>quanto sai por mês, imposto por imposto</small></h2>
  <p class="small muted" style="margin:0 0 12px">${esc(D.aviso)}</p>
- <div class="ct-perfis" role="radiogroup" aria-label="Tipo de contribuinte">${D.perfis.map(p=>`<button type="button" class="ct-pf${p.id===st.perfil?" on":""}" data-ctpf="${p.id}" role="radio" aria-checked="${p.id===st.perfil}"><b>${esc(p.nome)}</b><small>${esc(p.curto)}${p.desde?` · desde ${rfData(p.desde)}`:""}</small></button>`).join("")}</div>
- <p class="small" id="ctPfTxt" style="margin:10px 0 14px"></p>
- <div class="ct-form">
+ <div class="ct-form ct-top">
   <div class="ct-f ct-f2 ct-busca"><span>Escreva a sua profissão ou o que a empresa faz</span>
    <input id="ctBusca" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ctSug" placeholder="ex.: costureira, pedreiro, engenheiro civil, lava rápido, food truck…" value="">
    <ul id="ctSug" class="ct-sug" role="listbox" hidden></ul><div id="ctOcup" class="ct-ocup" aria-live="polite"></div></div>
+  <label class="ct-f"><span>Faturamento médio por mês (R$)</span><input id="ctFat" inputmode="decimal" value="${ctFmtIn(st.fat)}" placeholder="ex.: 55.000"></label>
+ </div>
+ <div id="ctAuto" class="small ct-auto" aria-live="polite"></div>
+ <details class="ct-adv" id="ctAdv"><summary>Ajustar detalhes <small class="muted">(tipo de empresa, ano, estado, compras, folha…)</small></summary>
+ <div class="ct-perfis" role="radiogroup" aria-label="Tipo de contribuinte">${D.perfis.map(p=>`<button type="button" class="ct-pf${p.id===st.perfil?" on":""}" data-ctpf="${p.id}" role="radio" aria-checked="${p.id===st.perfil}"><b>${esc(p.nome)}</b><small>${esc(p.curto)}${p.desde?` · desde ${rfData(p.desde)}`:""}</small></button>`).join("")}</div>
+ <p class="small" id="ctPfTxt" style="margin:10px 0 14px"></p>
+ <div class="ct-form">
   <label class="ct-f ct-f2"><span>Ramo de atividade <small class="muted">(muda sozinho quando você escolhe a profissão; ou escolha aqui)</small></span><select id="ctAtiv" data-titulo="Atividade">${D.atividades.map(a=>opt(a.id,a.nome,st.ativ)).join("")}</select></label>
   <label class="ct-f"><span>Ano das regras</span><select id="ctAno" data-titulo="Ano">${anoOpt}</select></label>
-  <label class="ct-f"><span>Faturamento médio por mês (R$)</span><input id="ctFat" inputmode="decimal" value="${ctFmtIn(st.fat)}" placeholder="ex.: 55.000"></label>
   <label class="ct-f"><span>Compras e despesas do mês (R$)</span><input id="ctCompras" inputmode="decimal" value="${ctFmtIn(st.compras)}" placeholder="0"><em>dão crédito de ICMS, CBS e IBS; para o CPF, livro-caixa</em></label>
   <label class="ct-f" data-ctso="simples presumido"><span>Folha de pagamento por mês (R$)</span><input id="ctFolha" inputmode="decimal" value="${ctFmtIn(st.folha)}" placeholder="0"><em>salários e pró-labore</em></label>
   <label class="ct-f" data-ctso="simples presumido"><span>Estado (ICMS)</span><select id="ctUF" data-titulo="Estado">${UFS.slice().sort((x,y)=>x.nome.localeCompare(y.nome)).map(u=>opt(u.uf,`${u.nome} · ${ctPct(ICMS_UF[u.uf][0])}`,st.uf)).join("")}</select></label>
@@ -6445,7 +6453,7 @@ function rfCalculadora(el,D){
   <label class="ct-f" data-ctso="simples presumido"><span>ISS do município (%)</span><input id="ctIss" inputmode="decimal" value="${ctFmtIn(st.iss)}"><em>de 2% a 5%; confira a sua cidade</em></label>
   <label class="ct-f" data-ctso="nano pfae"><span>INSS do autônomo</span><select id="ctInss" data-titulo="INSS">${opt("20","20% do que recebe (até o teto)",st.inssPlano)}${opt("11","11% do salário mínimo (plano simplificado)",st.inssPlano)}</select></label>
   <label class="ct-f" data-ctso="mei nano pfae"><span>Salário mínimo (R$)</span><input id="ctSm" inputmode="decimal" value="${ctFmtIn(st.sm)}"><em>2027 ainda sem decreto: troque quando sair</em></label>
- </div></div>
+ </div></details></div>
  <div id="ctRes" data-nocount></div><div id="ctComp" data-nocount></div>${ctLinhaTempo(D)}
  <div class="panel mt"><h2>De onde vêm as regras</h2><ul class="small" style="margin:0;padding-left:18px;line-height:1.7">
   <li>Simples Nacional: tabelas oficiais de 2026 (LC 123) e de 2027 a 2033 (Anexos XVIII a XXII da LC 214, que já trazem a CBS e o IBS dentro do DAS) ${rfFonte(D.simples_anexos.fontes["2027+"],"LC 214")} · ${rfFonte(D.simples_anexos.fontes["2026"],"LC 123")}</li>
@@ -6463,6 +6471,17 @@ function rfCalculadora(el,D){
   el.querySelectorAll("[data-ctpf]").forEach(b=>{const on=b.dataset.ctpf===st.perfil;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});
   el.querySelectorAll("[data-ctso]").forEach(f=>f.style.display=f.dataset.ctso.split(" ").includes(st.perfil)?"":"none");
   const pf=D.perfis.find(p=>p.id===st.perfil);$c("ctPfTxt").innerHTML=`${esc(pf.texto)} ${rfFonte(pf.fonte,"fonte")}`;
+  const pronto=!!(st.ocup||st.ramoManual);
+  if(st.auto&&pronto){ // enquadramento automático: o de menor imposto entre os possíveis (fora do limite ou não permitido sai)
+   const poss=D.perfis.map(p=>({p,R:ctCalcular(D,Object.assign({},st,{perfil:p.id}))})).filter(x=>!x.R.erro&&!x.R.fora&&!(x.p.id==="pfae"&&+x.R.ano<2027));
+   poss.sort((a,b)=>(a.R.incompleto-b.R.incompleto)||(a.R.total-b.R.total));
+   if(poss.length)st.perfil=poss[0].p.id}
+  el.querySelectorAll("[data-ctpf]").forEach(b=>{const on=b.dataset.ctpf===st.perfil;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});
+  el.querySelectorAll("[data-ctso]").forEach(f=>f.style.display=f.dataset.ctso.split(" ").includes(st.perfil)?"":"none");
+  const pf2=D.perfis.find(p=>p.id===st.perfil);$c("ctPfTxt").innerHTML=`${esc(pf2.texto)} ${rfFonte(pf2.fonte,"fonte")}`;
+  $c("ctAuto").innerHTML=!pronto?"":st.auto?`Enquadramento escolhido sozinho: <b>${esc(pf2.nome)}</b>, o de menor imposto entre os possíveis para este faturamento. Quer outro? Abra "Ajustar detalhes".`:`Você escolheu <b>${esc(pf2.nome)}</b>. <a href="#" id="ctAutoOn">Voltar ao automático</a>`;
+  const aOn=$c("ctAutoOn");if(aOn)aOn.onclick=e=>{e.preventDefault();st.auto=true;pinta()};
+  if(!pronto){$c("ctRes").innerHTML=`<div class="panel mt"><p class="muted" style="margin:0">Escreva acima a sua profissão (ex.: "motorista de Uber", "costureira", "pedreiro") e quanto você ganha por mês. O resto é preenchido sozinho.</p></div>`;$c("ctComp").innerHTML="";return}
   const R=ctCalcular(D,st),q=ctQuando(R.ano+"-01-01"),futuro=+R.ano>anoHoje;
   const linhas=R.L.map(x=>`<tr><td><b>${esc(x.n)}</b><br><small class="muted">${esc(x.nota||"")}</small></td><td class="r">${x.p==null?(x.fixo?"—":"a fixar"):ctPct(x.p)}</td><td class="r"><b>${x.v==null?(x.fixo?"—":"a fixar"):ctR(x.v)}</b></td></tr>`).join("");
   const barras=R.L.filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
@@ -6484,9 +6503,9 @@ function rfCalculadora(el,D){
    <p class="small muted" style="margin:8px 0 0">Só aparecem os tipos possíveis para este faturamento e esta atividade (fora do limite do MEI ou do nanoempreendedor, eles saem da lista). * Total incompleto (há tributo ainda a fixar). Mudar de tipo tem outros custos e regras (contador, obrigações, limite de empregados).</p></div>`:"";
   const rb=$c("ctRfBtn");if(rb)rb.onclick=()=>ctReceita(D,st,R,$c("ctRfOut"));
  };
- el.addEventListener("click",ev=>{const b=ev.target.closest("[data-ctpf]");if(!b)return;ev.preventDefault();st.perfil=b.dataset.ctpf;try{localStorage.setItem("ct_st",JSON.stringify(st))}catch(_){}pinta();if(b.tagName==="A")$c("ctRes").scrollIntoView({behavior:"smooth",block:"start"})});
+ el.addEventListener("click",ev=>{const b=ev.target.closest("[data-ctpf]");if(!b)return;ev.preventDefault();st.perfil=b.dataset.ctpf;st.auto=false;try{localStorage.setItem("ct_st",JSON.stringify(st))}catch(_){}pinta();if(b.tagName==="A")$c("ctRes").scrollIntoView({behavior:"smooth",block:"start"})});
  el.addEventListener("input",ev=>{if(ev.target.id==="ctBusca")return;if(ev.target.matches("input")){ler();pinta()}});
- el.addEventListener("change",ev=>{if(ev.target.id==="ctUF"){$c("ctIcms").value=ctFmtIn(ICMS_UF[ev.target.value][0])}if(ev.target.id==="ctBusca")return;if(ev.target.id==="ctAtiv"&&st.ocup){st.ocup=null;ocupPinta()}if(ev.target.matches("select,input")){ler();pinta()}});
+ el.addEventListener("change",ev=>{if(ev.target.id==="ctUF"){$c("ctIcms").value=ctFmtIn(ICMS_UF[ev.target.value][0])}if(ev.target.id==="ctBusca")return;if(ev.target.id==="ctAtiv"){st.ramoManual=true;if(st.ocup){st.ocup=null;ocupPinta()}}if(ev.target.matches("select,input")){ler();pinta()}});
  // busca por profissão
  const sug=$c("ctSug"),busca=$c("ctBusca");let achados=[],ativo=-1,B=null;
  const rotMei=m=>({c:"MEI: comércio",s:"MEI: serviço",a:"MEI: comércio e serviço",k:"MEI caminhoneiro"}[m]||"");

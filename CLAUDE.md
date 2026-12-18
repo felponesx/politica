@@ -943,4 +943,5 @@ Não rodados: Portal da Transparência (chave), PGFN, Defesa Civil.
 - A atividade da calculadora vem da divisão da CNAE (`atividade_da`): é aproximação do anexo do Simples (a tela avisa para confirmar com o contador). Duas atividades novas: `limpeza_vigilancia` (Anexo IV) e `profissional` (Anexo V/III). Escolher a profissão troca o ramo; mexer no ramo solta a profissão (`st.ocup`). MEI "ambos" paga ICMS e ISS fixos.
 - Corrigido junto: `ctNum` lia "55.000" como 55 (ponto de milhar sem vírgula).
 - Para refazer: baixe o CNAE (`python -m scripts.ocupacoes_calc`) e rode `python -m scripts.reforma_copia site/dados`. Testes: `tests/test_calculadora_tributos.py` (15).
+- Modo simples (18/12/2026): a tela abre só com o campo da profissão e o faturamento; o tipo de contribuinte é escolhido sozinho (`st.auto`: entre os possíveis, o de menor imposto; MEI fora do limite ou não permitido sai) e o resto (tipo, ramo, ano, compras, folha, estado, ISS, salário mínimo) fica em "Ajustar detalhes" (`#ctAdv`). Só calcula depois de escolher profissão ou ramo (`st.ocup`/`st.ramoManual`); clicar num tipo desliga o automático ("Voltar ao automático").
 
