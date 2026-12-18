@@ -46,7 +46,9 @@ def test_nenhuma_rota_de_escrita_alem_das_conhecidas():
                        # acesso ao painel: só por sessão de administrador (tests/test_painel_contas.py)
                        ("POST", "/painel/contas/{conta_id}"),
                        # correção do coletor: aprovar/rejeitar/desfazer, só por sessão com permissão (tests/test_painel_dados.py)
-                       ("POST", "/coletor/decidir"), ("POST", "/coletor/desfazer")}
+                       ("POST", "/coletor/decidir"), ("POST", "/coletor/desfazer"),
+                       # calculadora da Receita: só repassa o cálculo (nada é guardado), com o limite das rotas pesadas
+                       ("POST", "/tributos/receita/regime-geral")}
 
 
 def test_cors_nao_aceita_escrita_de_outra_origem():

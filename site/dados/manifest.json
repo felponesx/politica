@@ -482,7 +482,8 @@
     "/premios",
     "/profissoes",
     "/reforma-tributaria",
-    "/seguranca"
+    "/seguranca",
+    "/tributos/calculadora"
    ]
   },
   "p/fauna.json": {

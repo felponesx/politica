@@ -18,7 +18,7 @@ CSP_SITE = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://accou
             "font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://accounts.google.com; frame-src https://accounts.google.com https://www.youtube-nocookie.com https://player.vimeo.com; frame-ancestors 'none'; "
             "base-uri 'self'; form-action 'self'; object-src 'none'")
 METODOS = {"GET", "HEAD", "OPTIONS", "POST"}  # a API só lê; POST é das coletas (com token) e das rotas de IA
-PESADAS = ("/busca", "/exportar", "/ia/", "/obras-gestao/lista")  # consultas caras: limite próprio, mais baixo
+PESADAS = ("/busca", "/exportar", "/ia/", "/obras-gestao/lista", "/tributos/receita/")  # consultas caras: limite próprio, mais baixo
 SEM_LIMITE = ("/saude", "/pronto")
 
 

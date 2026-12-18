@@ -83,6 +83,8 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-3.5-flash-lite"
     http_timeout: float = 60.0
     http_retries: int = 4
+    # Calculadora oficial da CBS e do IBS (Receita Federal, código aberto). Padrão: versão on-line de testes; com o programa da Receita no PC: http://127.0.0.1:8080/api/calculadora
+    receita_calc_url: str = "https://piloto-cbs.tributos.gov.br/servico/calculadora-consumo/api/calculadora"
 
 
 settings = Settings()

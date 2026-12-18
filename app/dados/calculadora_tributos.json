@@ -1,0 +1,3916 @@
+{
+ "conferido_em": "2026-12-18",
+ "anos": [
+  "2026",
+  "2027",
+  "2028",
+  "2029",
+  "2030",
+  "2031",
+  "2032",
+  "2033"
+ ],
+ "ano_padrao": "2027",
+ "aviso": "Estimativa para ter uma ideia do peso dos impostos. Não substitui o contador: ICMS e ISS dependem do estado, do município e dos créditos de cada compra; o lucro real não é calculado; valores \"a fixar\" ainda não foram definidos em lei e ficam fora do total.",
+ "perfis": [
+  {
+   "id": "nano",
+   "nome": "Pessoa física sem CNPJ",
+   "curto": "CPF (autônomo pequeno)",
+   "texto": "Autônomo que trabalha só com o CPF. A partir de 2027, com receita abaixo de metade do limite do MEI no ano, é nanoempreendedor: não paga CBS nem IBS e não precisa de CNPJ.",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+  },
+  {
+   "id": "pfae",
+   "nome": "CPF com CNPJ (\"CNPJ técnico\")",
+   "curto": "CNPJ da pessoa física",
+   "texto": "É o CNPJ da Pessoa Física com Atividade Econômica (PFAE). Obrigatório a partir de 1º/1/2027 para a pessoa física que é contribuinte da CBS e do IBS (autônomo e profissional liberal acima do limite do nanoempreendedor, quem aluga ou vende imóveis como contribuinte, cartórios). Não vira empresa: continua pagando o imposto de renda e o INSS como pessoa física, e passa a pagar CBS e IBS sobre o que fatura.",
+   "fonte": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica",
+   "desde": "2027-01-01"
+  },
+  {
+   "id": "mei",
+   "nome": "MEI",
+   "curto": "Microempreendedor individual",
+   "texto": "Paga um valor fixo por mês (DAS), qualquer que seja o faturamento, até o limite do ano.",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+  },
+  {
+   "id": "simples",
+   "nome": "Pequena empresa (Simples Nacional)",
+   "curto": "ME ou EPP no Simples",
+   "texto": "Um boleto só (DAS) com a alíquota da tabela do anexo da atividade, que cresce com o faturamento dos últimos 12 meses. Limite de R$ 4,8 milhões por ano.",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+  },
+  {
+   "id": "presumido",
+   "nome": "Empresa no lucro presumido",
+   "curto": "Empresa média ou grande",
+   "texto": "Imposto de renda e CSLL sobre um lucro presumido (percentual fixo do faturamento), mais os tributos sobre o faturamento e os encargos da folha. Pode optar quem fatura até R$ 78 milhões por ano. O lucro real (obrigatório acima disso) depende do lucro de verdade e não é calculado aqui.",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"
+  }
+ ],
+ "atividades": [
+  {
+   "id": "comercio",
+   "nome": "Comércio (loja, mercado, venda de produtos)",
+   "anexo": "I",
+   "mei": "comercio",
+   "irpj": 8,
+   "csll": 12,
+   "local": "icms",
+   "red_cbs": 0
+  },
+  {
+   "id": "industria",
+   "nome": "Indústria (fabricação)",
+   "anexo": "II",
+   "mei": "comercio",
+   "irpj": 8,
+   "csll": 12,
+   "local": "icms",
+   "red_cbs": 0,
+   "nota": "O IPI de cada produto (tabela TIPI) não entra na conta; a partir de 2027 fica zerado para quase todos os produtos (fora da Zona Franca de Manaus)."
+  },
+  {
+   "id": "construcao_mat",
+   "nome": "Construção civil (obra com material incluído)",
+   "anexo": "IV",
+   "mei": "servicos",
+   "irpj": 8,
+   "csll": 12,
+   "local": "iss",
+   "red_cbs": 0,
+   "nota": "No Simples, a construção civil fica no Anexo IV: o INSS da empresa (20% da folha e o RAT) é pago fora do DAS. No lucro presumido, a presunção de 8% vale só para empreitada com todos os materiais."
+  },
+  {
+   "id": "construcao_mo",
+   "nome": "Construção civil (só mão de obra)",
+   "anexo": "IV",
+   "mei": "servicos",
+   "irpj": 32,
+   "csll": 32,
+   "local": "iss",
+   "red_cbs": 0,
+   "nota": "No Simples, a construção civil fica no Anexo IV: o INSS da empresa (20% da folha e o RAT) é pago fora do DAS."
+  },
+  {
+   "id": "servicos",
+   "nome": "Serviços em geral (salão, conserto, manutenção, limpeza)",
+   "anexo": "III",
+   "mei": "servicos",
+   "irpj": 32,
+   "csll": 32,
+   "local": "iss",
+   "red_cbs": 0
+  },
+  {
+   "id": "restaurante",
+   "nome": "Restaurante, bar e lanchonete",
+   "anexo": "I",
+   "mei": "comercio",
+   "irpj": 8,
+   "csll": 12,
+   "local": "icms",
+   "red_cbs": 40,
+   "nota": "Bares e restaurantes têm regime específico de CBS e IBS (LC 214, arts. 273 a 276): alíquotas 40% menores e o cliente empresa não aproveita crédito."
+  },
+  {
+   "id": "transporte_carga",
+   "nome": "Transporte de cargas",
+   "anexo": "III",
+   "mei": "caminhoneiro",
+   "irpj": 8,
+   "csll": 12,
+   "local": "icms",
+   "red_cbs": 0,
+   "nota": "No Simples, o transporte de cargas entre cidades fica no Anexo III, mas paga ICMS no lugar do ISS."
+  },
+  {
+   "id": "ti",
+   "nome": "Tecnologia, programação e consultoria",
+   "anexo": "V/III",
+   "mei": null,
+   "irpj": 32,
+   "csll": 32,
+   "local": "iss",
+   "red_cbs": 0
+  },
+  {
+   "id": "engenharia",
+   "nome": "Engenharia e arquitetura (projetos)",
+   "anexo": "V/III",
+   "mei": null,
+   "irpj": 32,
+   "csll": 32,
+   "local": "iss",
+   "red_cbs": 30
+  },
+  {
+   "id": "saude",
+   "nome": "Médico, dentista, fisioterapeuta e outros da saúde",
+   "anexo": "V/III",
+   "mei": null,
+   "irpj": 32,
+   "csll": 32,
+   "local": "iss",
+   "red_cbs": 60
+  },
+  {
+   "id": "advocacia",
+   "nome": "Advocacia",
+   "anexo": "IV",
+   "mei": null,
+   "irpj": 32,
+   "csll": 32,
+   "local": "iss",
+   "red_cbs": 30,
+   "nota": "No Simples, a advocacia fica no Anexo IV: o INSS da empresa é pago fora do DAS."
+  },
+  {
+   "id": "contabilidade",
+   "nome": "Contabilidade",
+   "anexo": "III",
+   "mei": null,
+   "irpj": 32,
+   "csll": 32,
+   "local": "iss",
+   "red_cbs": 30
+  },
+  {
+   "id": "educacao",
+   "nome": "Escola, curso e ensino",
+   "anexo": "III",
+   "mei": "servicos",
+   "irpj": 32,
+   "csll": 32,
+   "local": "iss",
+   "red_cbs": 60
+  }
+ ],
+ "mei": {
+  "2026": {
+   "limite": 81000,
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+  },
+  "2027": {
+   "limite": 110000,
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm",
+   "nota": "LC 238/2026: limite de R$ 110 mil em 2027 e até 2 empregados. Quem faturou até R$ 97.200 em 2026 continua MEI; entre R$ 97.200 e R$ 110 mil pode pedir de novo em janeiro de 2027 (Resolução CGSN 198/2026)."
+  },
+  "2028": {
+   "limite": 140000,
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm",
+   "nota": "LC 238/2026: limite de R$ 140 mil a partir de 1º/1/2028."
+  }
+ },
+ "mei_caminhoneiro": {
+  "limite": 251600,
+  "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+  "nota": "Transportador autônomo de cargas inscrito como MEI (LC 123, art. 18-F): limite de R$ 251.600 e INSS de 12% do salário mínimo."
+ },
+ "mei_das": {
+  "inss": 5,
+  "inss_caminhoneiro": 12,
+  "icms": 1,
+  "iss": 5,
+  "fonte": "https://www8.receita.fazenda.gov.br/simplesnacional/noticias/NoticiaCompleta.aspx?id=c3b2044c-ff97-432a-b33c-ecf2a3df6dc3",
+  "texto": "DAS do MEI: INSS de 5% do salário mínimo (12% para o caminhoneiro), mais R$ 1 de ICMS (comércio e indústria) e R$ 5 de ISS (serviços)."
+ },
+ "salario_minimo": {
+  "2026": {
+   "valor": 1621.0,
+   "fonte": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm",
+   "oficial": true
+  },
+  "nota": "O salário mínimo de 2027 ainda não foi fixado em decreto. A calculadora usa o de 2026 (R$ 1.621); troque pelo novo quando sair."
+ },
+ "simples": {
+  "limite": 4800000,
+  "sublimite": 3600000,
+  "fator_r": 28,
+  "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"
+ },
+ "simples_anexos": {
+  "fontes": {
+   "2026": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+   "2027+": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm#anexo18"
+  },
+  "anos": {
+   "2026": {
+    "I": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.3,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 9.5,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 10.7,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.3,
+       "deduzir": 87300.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 19.0,
+       "deduzir": 378000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "COFINS": 12.74,
+       "PIS/Pasep": 2.76,
+       "CPP": 41.5,
+       "ICMS": 34.0
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "COFINS": 12.74,
+       "PIS/Pasep": 2.76,
+       "CPP": 41.5,
+       "ICMS": 34.0
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "COFINS": 12.74,
+       "PIS/Pasep": 2.76,
+       "CPP": 42.0,
+       "ICMS": 33.5
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "COFINS": 12.74,
+       "PIS/Pasep": 2.76,
+       "CPP": 42.0,
+       "ICMS": 33.5
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "COFINS": 12.74,
+       "PIS/Pasep": 2.76,
+       "CPP": 42.0,
+       "ICMS": 33.5
+      },
+      {
+       "IRPJ": 13.5,
+       "CSLL": 10.0,
+       "COFINS": 28.27,
+       "PIS/Pasep": 6.13,
+       "CPP": 42.1
+      }
+     ],
+     "iss_max": null
+    },
+    "II": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.8,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.0,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 11.2,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.7,
+       "deduzir": 85500.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 30.0,
+       "deduzir": 720000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "COFINS": 11.51,
+       "PIS/Pasep": 2.49,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "COFINS": 11.51,
+       "PIS/Pasep": 2.49,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "COFINS": 11.51,
+       "PIS/Pasep": 2.49,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "COFINS": 11.51,
+       "PIS/Pasep": 2.49,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "COFINS": 11.51,
+       "PIS/Pasep": 2.49,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0
+      },
+      {
+       "IRPJ": 8.5,
+       "CSLL": 7.5,
+       "COFINS": 20.96,
+       "PIS/Pasep": 4.54,
+       "CPP": 23.5,
+       "IPI": 35.0
+      }
+     ],
+     "iss_max": null
+    },
+    "III": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 6.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 11.2,
+       "deduzir": 9360.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 13.5,
+       "deduzir": 17640.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 16.0,
+       "deduzir": 35640.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 21.0,
+       "deduzir": 125640.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 33.0,
+       "deduzir": 648000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "COFINS": 12.82,
+       "PIS/Pasep": 2.78,
+       "CPP": 43.4,
+       "ISS": 33.5
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "COFINS": 14.05,
+       "PIS/Pasep": 3.05,
+       "CPP": 43.4,
+       "ISS": 32.0
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "COFINS": 13.64,
+       "PIS/Pasep": 2.96,
+       "CPP": 43.4,
+       "ISS": 32.5
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "COFINS": 13.64,
+       "PIS/Pasep": 2.96,
+       "CPP": 43.4,
+       "ISS": 32.5
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "COFINS": 12.82,
+       "PIS/Pasep": 2.78,
+       "CPP": 43.4,
+       "ISS": 33.5
+      },
+      {
+       "IRPJ": 35.0,
+       "CSLL": 15.0,
+       "COFINS": 16.03,
+       "PIS/Pasep": 3.47,
+       "CPP": 30.5
+      }
+     ],
+     "iss_max": 5.0
+    },
+    "IV": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 9.0,
+       "deduzir": 8100.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.2,
+       "deduzir": 12420.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 14.0,
+       "deduzir": 39780.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 22.0,
+       "deduzir": 183780.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 33.0,
+       "deduzir": 828000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 18.8,
+       "CSLL": 15.2,
+       "COFINS": 17.67,
+       "PIS/Pasep": 3.83,
+       "ISS": 44.5
+      },
+      {
+       "IRPJ": 19.8,
+       "CSLL": 15.2,
+       "COFINS": 20.55,
+       "PIS/Pasep": 4.45,
+       "ISS": 40.0
+      },
+      {
+       "IRPJ": 20.8,
+       "CSLL": 15.2,
+       "COFINS": 19.73,
+       "PIS/Pasep": 4.27,
+       "ISS": 40.0
+      },
+      {
+       "IRPJ": 17.8,
+       "CSLL": 19.2,
+       "COFINS": 18.9,
+       "PIS/Pasep": 4.1,
+       "ISS": 40.0
+      },
+      {
+       "IRPJ": 18.8,
+       "CSLL": 19.2,
+       "COFINS": 18.08,
+       "PIS/Pasep": 3.92,
+       "ISS": 40.0
+      },
+      {
+       "IRPJ": 53.5,
+       "CSLL": 21.5,
+       "COFINS": 20.55,
+       "PIS/Pasep": 4.45
+      }
+     ],
+     "iss_max": 5.0
+    },
+    "V": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 15.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 18.0,
+       "deduzir": 4500.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 19.5,
+       "deduzir": 9900.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 20.5,
+       "deduzir": 17100.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 23.0,
+       "deduzir": 62100.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 30.5,
+       "deduzir": 540000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 25.0,
+       "CSLL": 15.0,
+       "COFINS": 14.1,
+       "PIS/Pasep": 3.05,
+       "CPP": 28.85,
+       "ISS": 14.0
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 15.0,
+       "COFINS": 14.1,
+       "PIS/Pasep": 3.05,
+       "CPP": 27.85,
+       "ISS": 17.0
+      },
+      {
+       "IRPJ": 24.0,
+       "CSLL": 15.0,
+       "COFINS": 14.92,
+       "PIS/Pasep": 3.23,
+       "CPP": 23.85,
+       "ISS": 19.0
+      },
+      {
+       "IRPJ": 21.0,
+       "CSLL": 15.0,
+       "COFINS": 15.74,
+       "PIS/Pasep": 3.41,
+       "CPP": 23.85,
+       "ISS": 21.0
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 12.5,
+       "COFINS": 14.1,
+       "PIS/Pasep": 3.05,
+       "CPP": 23.85,
+       "ISS": 23.5
+      },
+      {
+       "IRPJ": 35.0,
+       "CSLL": 15.5,
+       "COFINS": 16.44,
+       "PIS/Pasep": 3.56,
+       "CPP": 29.5
+      }
+     ],
+     "iss_max": null
+    }
+   },
+   "2027": {
+    "I": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.3,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 9.5,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 10.7,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.3,
+       "deduzir": 87300.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 18.9,
+       "deduzir": 378000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.33,
+       "CPP": 41.5,
+       "ICMS": 34.0,
+       "IBS": 0.17
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.33,
+       "CPP": 41.5,
+       "ICMS": 34.0,
+       "IBS": 0.17
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.33,
+       "CPP": 42.0,
+       "ICMS": 33.5,
+       "IBS": 0.17
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.33,
+       "CPP": 42.0,
+       "ICMS": 33.5,
+       "IBS": 0.17
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.33,
+       "CPP": 42.0,
+       "ICMS": 33.5,
+       "IBS": 0.17
+      },
+      {
+       "IRPJ": 13.58,
+       "CSLL": 10.06,
+       "CBS": 34.02,
+       "CPP": 42.34
+      }
+     ],
+     "iss_max": null
+    },
+    "II": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.8,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.0,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 11.2,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.7,
+       "deduzir": 85500.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 29.9,
+       "deduzir": 720000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 13.85,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0,
+       "IBS": 0.15
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 13.85,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0,
+       "IBS": 0.15
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 13.85,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0,
+       "IBS": 0.15
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 13.85,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0,
+       "IBS": 0.15
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 13.85,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0,
+       "IBS": 0.15
+      },
+      {
+       "IRPJ": 8.53,
+       "CSLL": 7.53,
+       "CBS": 25.22,
+       "CPP": 23.59,
+       "IPI": 35.13
+      }
+     ],
+     "iss_max": null
+    },
+    "III": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 6.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 11.2,
+       "deduzir": 9360.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 13.5,
+       "deduzir": 17640.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 16.0,
+       "deduzir": 35640.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 21.0,
+       "deduzir": 125640.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 32.9,
+       "deduzir": 648000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 15.43,
+       "CPP": 43.4,
+       "ISS": 33.5,
+       "IBS": 0.17
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.91,
+       "CPP": 43.4,
+       "ISS": 32.0,
+       "IBS": 0.19
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.41,
+       "CPP": 43.4,
+       "ISS": 32.5,
+       "IBS": 0.19
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.41,
+       "CPP": 43.4,
+       "ISS": 32.5,
+       "IBS": 0.19
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 15.43,
+       "CPP": 43.4,
+       "ISS": 33.5,
+       "IBS": 0.17
+      },
+      {
+       "IRPJ": 35.09,
+       "CSLL": 15.04,
+       "CBS": 19.29,
+       "CPP": 30.58
+      }
+     ],
+     "iss_max": 5.0
+    },
+    "IV": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 9.0,
+       "deduzir": 8100.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.2,
+       "deduzir": 12420.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 14.0,
+       "deduzir": 39780.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 22.0,
+       "deduzir": 183780.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 32.9,
+       "deduzir": 828000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 18.8,
+       "CSLL": 15.2,
+       "CBS": 21.26,
+       "ISS": 44.5,
+       "IBS": 0.24
+      },
+      {
+       "IRPJ": 19.8,
+       "CSLL": 15.2,
+       "CBS": 24.73,
+       "ISS": 40.0,
+       "IBS": 0.27
+      },
+      {
+       "IRPJ": 20.8,
+       "CSLL": 15.2,
+       "CBS": 23.74,
+       "ISS": 40.0,
+       "IBS": 0.26
+      },
+      {
+       "IRPJ": 17.8,
+       "CSLL": 19.2,
+       "CBS": 22.75,
+       "ISS": 40.0,
+       "IBS": 0.25
+      },
+      {
+       "IRPJ": 18.8,
+       "CSLL": 19.2,
+       "CBS": 21.76,
+       "ISS": 40.0,
+       "IBS": 0.24
+      },
+      {
+       "IRPJ": 53.71,
+       "CSLL": 21.59,
+       "CBS": 24.7
+      }
+     ],
+     "iss_max": 5.0
+    },
+    "V": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 15.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 18.0,
+       "deduzir": 4500.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 19.5,
+       "deduzir": 9900.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 20.5,
+       "deduzir": 17100.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 23.0,
+       "deduzir": 62100.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 30.4,
+       "deduzir": 540000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 25.0,
+       "CSLL": 15.0,
+       "CBS": 16.96,
+       "CPP": 28.85,
+       "ISS": 14.0,
+       "IBS": 0.19
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 15.0,
+       "CBS": 16.96,
+       "CPP": 27.85,
+       "ISS": 17.0,
+       "IBS": 0.19
+      },
+      {
+       "IRPJ": 24.0,
+       "CSLL": 15.0,
+       "CBS": 17.95,
+       "CPP": 23.85,
+       "ISS": 19.0,
+       "IBS": 0.2
+      },
+      {
+       "IRPJ": 21.0,
+       "CSLL": 15.0,
+       "CBS": 18.94,
+       "CPP": 23.85,
+       "ISS": 21.0,
+       "IBS": 0.21
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 12.5,
+       "CBS": 16.96,
+       "CPP": 23.85,
+       "ISS": 23.5,
+       "IBS": 0.19
+      },
+      {
+       "IRPJ": 35.1,
+       "CSLL": 15.54,
+       "CBS": 19.78,
+       "CPP": 29.58
+      }
+     ],
+     "iss_max": null
+    }
+   },
+   "2028": {
+    "I": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.3,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 9.5,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 10.7,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.3,
+       "deduzir": 87300.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 18.9,
+       "deduzir": 378000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.33,
+       "CPP": 41.5,
+       "ICMS": 34.0,
+       "IBS": 0.17
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.33,
+       "CPP": 41.5,
+       "ICMS": 34.0,
+       "IBS": 0.17
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.33,
+       "CPP": 42.0,
+       "ICMS": 33.5,
+       "IBS": 0.17
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.33,
+       "CPP": 42.0,
+       "ICMS": 33.5,
+       "IBS": 0.17
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.33,
+       "CPP": 42.0,
+       "ICMS": 33.5,
+       "IBS": 0.17
+      },
+      {
+       "IRPJ": 13.58,
+       "CSLL": 10.06,
+       "CBS": 34.02,
+       "CPP": 42.34
+      }
+     ],
+     "iss_max": null
+    },
+    "II": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.8,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.0,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 11.2,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.7,
+       "deduzir": 85500.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 29.9,
+       "deduzir": 720000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 13.85,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0,
+       "IBS": 0.15
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 13.85,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0,
+       "IBS": 0.15
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 13.85,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0,
+       "IBS": 0.15
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 13.85,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0,
+       "IBS": 0.15
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 13.85,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 32.0,
+       "IBS": 0.15
+      },
+      {
+       "IRPJ": 8.53,
+       "CSLL": 7.53,
+       "CBS": 25.22,
+       "CPP": 23.59,
+       "IPI": 35.13
+      }
+     ],
+     "iss_max": null
+    },
+    "III": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 6.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 11.2,
+       "deduzir": 9360.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 13.5,
+       "deduzir": 17640.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 16.0,
+       "deduzir": 35640.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 21.0,
+       "deduzir": 125640.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 32.9,
+       "deduzir": 648000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 15.43,
+       "CPP": 43.4,
+       "ISS": 33.5,
+       "IBS": 0.17
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.91,
+       "CPP": 43.4,
+       "ISS": 32.0,
+       "IBS": 0.19
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.41,
+       "CPP": 43.4,
+       "ISS": 32.5,
+       "IBS": 0.19
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.41,
+       "CPP": 43.4,
+       "ISS": 32.5,
+       "IBS": 0.19
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 15.43,
+       "CPP": 43.4,
+       "ISS": 33.5,
+       "IBS": 0.17
+      },
+      {
+       "IRPJ": 35.09,
+       "CSLL": 15.04,
+       "CBS": 19.29,
+       "CPP": 30.58
+      }
+     ],
+     "iss_max": 5.0
+    },
+    "IV": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 9.0,
+       "deduzir": 8100.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.2,
+       "deduzir": 12420.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 14.0,
+       "deduzir": 39780.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 22.0,
+       "deduzir": 183780.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 32.9,
+       "deduzir": 828000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 18.8,
+       "CSLL": 15.2,
+       "CBS": 21.26,
+       "ISS": 44.5,
+       "IBS": 0.24
+      },
+      {
+       "IRPJ": 19.8,
+       "CSLL": 15.2,
+       "CBS": 24.73,
+       "ISS": 40.0,
+       "IBS": 0.27
+      },
+      {
+       "IRPJ": 20.8,
+       "CSLL": 15.2,
+       "CBS": 23.74,
+       "ISS": 40.0,
+       "IBS": 0.26
+      },
+      {
+       "IRPJ": 17.8,
+       "CSLL": 19.2,
+       "CBS": 22.75,
+       "ISS": 40.0,
+       "IBS": 0.25
+      },
+      {
+       "IRPJ": 18.8,
+       "CSLL": 19.2,
+       "CBS": 21.76,
+       "ISS": 40.0,
+       "IBS": 0.24
+      },
+      {
+       "IRPJ": 53.71,
+       "CSLL": 21.59,
+       "CBS": 24.7
+      }
+     ],
+     "iss_max": 5.0
+    },
+    "V": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 15.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 18.0,
+       "deduzir": 4500.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 19.5,
+       "deduzir": 9900.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 20.5,
+       "deduzir": 17100.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 23.0,
+       "deduzir": 62100.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 30.4,
+       "deduzir": 540000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 25.0,
+       "CSLL": 15.0,
+       "CBS": 16.96,
+       "CPP": 28.85,
+       "ISS": 14.0,
+       "IBS": 0.19
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 15.0,
+       "CBS": 16.96,
+       "CPP": 27.85,
+       "ISS": 17.0,
+       "IBS": 0.19
+      },
+      {
+       "IRPJ": 24.0,
+       "CSLL": 15.0,
+       "CBS": 17.95,
+       "CPP": 23.85,
+       "ISS": 19.0,
+       "IBS": 0.2
+      },
+      {
+       "IRPJ": 21.0,
+       "CSLL": 15.0,
+       "CBS": 18.94,
+       "CPP": 23.85,
+       "ISS": 21.0,
+       "IBS": 0.21
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 12.5,
+       "CBS": 16.96,
+       "CPP": 23.85,
+       "ISS": 23.5,
+       "IBS": 0.19
+      },
+      {
+       "IRPJ": 35.1,
+       "CSLL": 15.54,
+       "CBS": 19.78,
+       "CPP": 29.58
+      }
+     ],
+     "iss_max": null
+    }
+   },
+   "2029": {
+    "I": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.3,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 9.5,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 10.7,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.3,
+       "deduzir": 87300.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 19.0,
+       "deduzir": 378000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 41.5,
+       "ICMS": 30.6,
+       "IBS": 3.4
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 41.5,
+       "ICMS": 30.6,
+       "IBS": 3.4
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "ICMS": 30.15,
+       "IBS": 3.35
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "ICMS": 30.15,
+       "IBS": 3.35
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "ICMS": 30.15,
+       "IBS": 3.35
+      },
+      {
+       "IRPJ": 13.5,
+       "CSLL": 10.0,
+       "CBS": 34.4,
+       "CPP": 42.1
+      }
+     ],
+     "iss_max": null
+    },
+    "II": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.8,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.0,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 11.2,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.7,
+       "deduzir": 85500.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 30.0,
+       "deduzir": 720000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 28.8,
+       "IBS": 3.2
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 28.8,
+       "IBS": 3.2
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 28.8,
+       "IBS": 3.2
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 28.8,
+       "IBS": 3.2
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 28.8,
+       "IBS": 3.2
+      },
+      {
+       "IRPJ": 8.5,
+       "CSLL": 7.5,
+       "CBS": 25.5,
+       "CPP": 23.5,
+       "IPI": 35.0
+      }
+     ],
+     "iss_max": null
+    },
+    "III": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 6.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 11.2,
+       "deduzir": 9360.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 13.5,
+       "deduzir": 17640.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 16.0,
+       "deduzir": 35640.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 21.0,
+       "deduzir": 125640.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 33.0,
+       "deduzir": 648000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 15.6,
+       "CPP": 43.4,
+       "ISS": 30.15,
+       "IBS": 3.35
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 17.1,
+       "CPP": 43.4,
+       "ISS": 28.8,
+       "IBS": 3.2
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.6,
+       "CPP": 43.4,
+       "ISS": 29.25,
+       "IBS": 3.25
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.6,
+       "CPP": 43.4,
+       "ISS": 29.25,
+       "IBS": 3.25
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 15.6,
+       "CPP": 43.4,
+       "ISS": 30.15,
+       "IBS": 3.35
+      },
+      {
+       "IRPJ": 35.0,
+       "CSLL": 15.0,
+       "CBS": 19.5,
+       "CPP": 30.5
+      }
+     ],
+     "iss_max": 4.5
+    },
+    "IV": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 9.0,
+       "deduzir": 8100.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.2,
+       "deduzir": 12420.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 14.0,
+       "deduzir": 39780.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 22.0,
+       "deduzir": 183780.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 33.0,
+       "deduzir": 828000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 18.8,
+       "CSLL": 15.2,
+       "CBS": 21.5,
+       "ISS": 40.05,
+       "IBS": 4.45
+      },
+      {
+       "IRPJ": 19.8,
+       "CSLL": 15.2,
+       "CBS": 25.0,
+       "ISS": 36.0,
+       "IBS": 4.0
+      },
+      {
+       "IRPJ": 20.8,
+       "CSLL": 15.2,
+       "CBS": 24.0,
+       "ISS": 36.0,
+       "IBS": 4.0
+      },
+      {
+       "IRPJ": 17.8,
+       "CSLL": 19.2,
+       "CBS": 23.0,
+       "ISS": 36.0,
+       "IBS": 4.0
+      },
+      {
+       "IRPJ": 18.8,
+       "CSLL": 19.2,
+       "CBS": 22.0,
+       "ISS": 36.0,
+       "IBS": 4.0
+      },
+      {
+       "IRPJ": 53.5,
+       "CSLL": 21.5,
+       "CBS": 25.0
+      }
+     ],
+     "iss_max": 4.5
+    },
+    "V": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 15.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 18.0,
+       "deduzir": 4500.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 19.5,
+       "deduzir": 9900.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 20.5,
+       "deduzir": 17100.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 23.0,
+       "deduzir": 62100.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 30.5,
+       "deduzir": 540000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 25.0,
+       "CSLL": 15.0,
+       "CBS": 17.15,
+       "CPP": 28.85,
+       "ISS": 12.6,
+       "IBS": 1.4
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 15.0,
+       "CBS": 17.15,
+       "CPP": 27.85,
+       "ISS": 15.3,
+       "IBS": 1.7
+      },
+      {
+       "IRPJ": 24.0,
+       "CSLL": 15.0,
+       "CBS": 18.15,
+       "CPP": 23.85,
+       "ISS": 17.1,
+       "IBS": 1.9
+      },
+      {
+       "IRPJ": 21.0,
+       "CSLL": 15.0,
+       "CBS": 19.15,
+       "CPP": 23.85,
+       "ISS": 18.9,
+       "IBS": 2.1
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 12.5,
+       "CBS": 17.15,
+       "CPP": 23.85,
+       "ISS": 21.15,
+       "IBS": 2.35
+      },
+      {
+       "IRPJ": 35.0,
+       "CSLL": 15.5,
+       "CBS": 20.0,
+       "CPP": 29.5
+      }
+     ],
+     "iss_max": null
+    }
+   },
+   "2030": {
+    "I": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.3,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 9.5,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 10.7,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.3,
+       "deduzir": 87300.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 19.0,
+       "deduzir": 378000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 41.5,
+       "ICMS": 27.2,
+       "IBS": 6.8
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 41.5,
+       "ICMS": 27.2,
+       "IBS": 6.8
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "ICMS": 26.8,
+       "IBS": 6.7
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "ICMS": 26.8,
+       "IBS": 6.7
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "ICMS": 26.8,
+       "IBS": 6.7
+      },
+      {
+       "IRPJ": 13.5,
+       "CSLL": 10.0,
+       "CBS": 34.4,
+       "CPP": 42.1
+      }
+     ],
+     "iss_max": null
+    },
+    "II": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.8,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.0,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 11.2,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.7,
+       "deduzir": 85500.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 30.0,
+       "deduzir": 720000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 25.6,
+       "IBS": 6.4
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 25.6,
+       "IBS": 6.4
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 25.6,
+       "IBS": 6.4
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 25.6,
+       "IBS": 6.4
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 25.6,
+       "IBS": 6.4
+      },
+      {
+       "IRPJ": 8.5,
+       "CSLL": 7.5,
+       "CBS": 25.5,
+       "CPP": 23.5,
+       "IPI": 35.0
+      }
+     ],
+     "iss_max": null
+    },
+    "III": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 6.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 11.2,
+       "deduzir": 9360.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 13.5,
+       "deduzir": 17640.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 16.0,
+       "deduzir": 35640.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 21.0,
+       "deduzir": 125640.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 33.0,
+       "deduzir": 648000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 15.6,
+       "CPP": 43.4,
+       "ISS": 26.8,
+       "IBS": 6.7
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 17.1,
+       "CPP": 43.4,
+       "ISS": 25.6,
+       "IBS": 6.4
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.6,
+       "CPP": 43.4,
+       "ISS": 26.0,
+       "IBS": 6.5
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.6,
+       "CPP": 43.4,
+       "ISS": 26.0,
+       "IBS": 6.5
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 15.6,
+       "CPP": 43.4,
+       "ISS": 26.8,
+       "IBS": 6.7
+      },
+      {
+       "IRPJ": 35.0,
+       "CSLL": 15.0,
+       "CBS": 19.5,
+       "CPP": 30.5
+      }
+     ],
+     "iss_max": 4.0
+    },
+    "IV": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 9.0,
+       "deduzir": 8100.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.2,
+       "deduzir": 12420.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 14.0,
+       "deduzir": 39780.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 22.0,
+       "deduzir": 183780.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 33.0,
+       "deduzir": 828000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 18.8,
+       "CSLL": 15.2,
+       "CBS": 21.5,
+       "ISS": 35.6,
+       "IBS": 8.9
+      },
+      {
+       "IRPJ": 19.8,
+       "CSLL": 15.2,
+       "CBS": 25.0,
+       "ISS": 32.0,
+       "IBS": 8.0
+      },
+      {
+       "IRPJ": 20.8,
+       "CSLL": 15.2,
+       "CBS": 24.0,
+       "ISS": 32.0,
+       "IBS": 8.0
+      },
+      {
+       "IRPJ": 17.8,
+       "CSLL": 19.2,
+       "CBS": 23.0,
+       "ISS": 32.0,
+       "IBS": 8.0
+      },
+      {
+       "IRPJ": 18.8,
+       "CSLL": 19.2,
+       "CBS": 22.0,
+       "ISS": 32.0,
+       "IBS": 8.0
+      },
+      {
+       "IRPJ": 53.5,
+       "CSLL": 21.5,
+       "CBS": 25.0
+      }
+     ],
+     "iss_max": 4.0
+    },
+    "V": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 15.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 18.0,
+       "deduzir": 4500.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 19.5,
+       "deduzir": 9900.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 20.5,
+       "deduzir": 17100.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 23.0,
+       "deduzir": 62100.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 30.5,
+       "deduzir": 540000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 25.0,
+       "CSLL": 15.0,
+       "CBS": 17.15,
+       "CPP": 28.85,
+       "ISS": 11.2,
+       "IBS": 2.8
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 15.0,
+       "CBS": 17.15,
+       "CPP": 27.85,
+       "ISS": 13.6,
+       "IBS": 3.4
+      },
+      {
+       "IRPJ": 24.0,
+       "CSLL": 15.0,
+       "CBS": 18.15,
+       "CPP": 23.85,
+       "ISS": 15.2,
+       "IBS": 3.8
+      },
+      {
+       "IRPJ": 21.0,
+       "CSLL": 15.0,
+       "CBS": 19.15,
+       "CPP": 23.85,
+       "ISS": 16.8,
+       "IBS": 4.2
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 12.5,
+       "CBS": 17.15,
+       "CPP": 23.85,
+       "ISS": 18.8,
+       "IBS": 4.7
+      },
+      {
+       "IRPJ": 35.0,
+       "CSLL": 15.5,
+       "CBS": 20.0,
+       "CPP": 29.5
+      }
+     ],
+     "iss_max": null
+    }
+   },
+   "2031": {
+    "I": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.3,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 9.5,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 10.7,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.3,
+       "deduzir": 87300.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 19.0,
+       "deduzir": 378000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 41.5,
+       "ICMS": 23.8,
+       "IBS": 10.2
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 41.5,
+       "ICMS": 23.8,
+       "IBS": 10.2
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "ICMS": 23.45,
+       "IBS": 10.05
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "ICMS": 23.45,
+       "IBS": 10.05
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "ICMS": 23.45,
+       "IBS": 10.05
+      },
+      {
+       "IRPJ": 13.5,
+       "CSLL": 10.0,
+       "CBS": 34.4,
+       "CPP": 42.1
+      }
+     ],
+     "iss_max": null
+    },
+    "II": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.8,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.0,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 11.2,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.7,
+       "deduzir": 85500.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 30.0,
+       "deduzir": 720000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 22.4,
+       "IBS": 9.6
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 22.4,
+       "IBS": 9.6
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 22.4,
+       "IBS": 9.6
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 22.4,
+       "IBS": 9.6
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 22.4,
+       "IBS": 9.6
+      },
+      {
+       "IRPJ": 8.5,
+       "CSLL": 7.5,
+       "CBS": 25.5,
+       "CPP": 23.5,
+       "IPI": 35.0
+      }
+     ],
+     "iss_max": null
+    },
+    "III": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 6.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 11.2,
+       "deduzir": 9360.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 13.5,
+       "deduzir": 17640.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 16.0,
+       "deduzir": 35640.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 21.0,
+       "deduzir": 125640.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 33.0,
+       "deduzir": 648000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 15.6,
+       "CPP": 43.4,
+       "ISS": 23.45,
+       "IBS": 10.05
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 17.1,
+       "CPP": 43.4,
+       "ISS": 22.4,
+       "IBS": 9.6
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.6,
+       "CPP": 43.4,
+       "ISS": 22.75,
+       "IBS": 9.75
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.6,
+       "CPP": 43.4,
+       "ISS": 22.75,
+       "IBS": 9.75
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 15.6,
+       "CPP": 43.4,
+       "ISS": 23.45,
+       "IBS": 10.05
+      },
+      {
+       "IRPJ": 35.0,
+       "CSLL": 15.0,
+       "CBS": 19.5,
+       "CPP": 30.5
+      }
+     ],
+     "iss_max": 3.5
+    },
+    "IV": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 9.0,
+       "deduzir": 8100.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.2,
+       "deduzir": 12420.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 14.0,
+       "deduzir": 39780.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 22.0,
+       "deduzir": 183780.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 33.0,
+       "deduzir": 828000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 18.8,
+       "CSLL": 15.2,
+       "CBS": 21.5,
+       "ISS": 31.15,
+       "IBS": 13.35
+      },
+      {
+       "IRPJ": 19.8,
+       "CSLL": 15.2,
+       "CBS": 25.0,
+       "ISS": 28.0,
+       "IBS": 12.0
+      },
+      {
+       "IRPJ": 20.8,
+       "CSLL": 15.2,
+       "CBS": 24.0,
+       "ISS": 28.0,
+       "IBS": 12.0
+      },
+      {
+       "IRPJ": 17.8,
+       "CSLL": 19.2,
+       "CBS": 23.0,
+       "ISS": 28.0,
+       "IBS": 12.0
+      },
+      {
+       "IRPJ": 18.8,
+       "CSLL": 19.2,
+       "CBS": 22.0,
+       "ISS": 28.0,
+       "IBS": 12.0
+      },
+      {
+       "IRPJ": 53.5,
+       "CSLL": 21.5,
+       "CBS": 25.0
+      }
+     ],
+     "iss_max": 3.5
+    },
+    "V": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 15.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 18.0,
+       "deduzir": 4500.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 19.5,
+       "deduzir": 9900.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 20.5,
+       "deduzir": 17100.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 23.0,
+       "deduzir": 62100.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 30.5,
+       "deduzir": 540000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 25.0,
+       "CSLL": 15.0,
+       "CBS": 17.15,
+       "CPP": 28.85,
+       "ISS": 9.8,
+       "IBS": 4.2
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 15.0,
+       "CBS": 17.15,
+       "CPP": 27.85,
+       "ISS": 11.9,
+       "IBS": 5.1
+      },
+      {
+       "IRPJ": 24.0,
+       "CSLL": 15.0,
+       "CBS": 18.15,
+       "CPP": 23.85,
+       "ISS": 13.3,
+       "IBS": 5.7
+      },
+      {
+       "IRPJ": 21.0,
+       "CSLL": 15.0,
+       "CBS": 19.15,
+       "CPP": 23.85,
+       "ISS": 14.7,
+       "IBS": 6.3
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 12.5,
+       "CBS": 17.15,
+       "CPP": 23.85,
+       "ISS": 16.45,
+       "IBS": 7.05
+      },
+      {
+       "IRPJ": 35.0,
+       "CSLL": 15.5,
+       "CBS": 20.0,
+       "CPP": 29.5
+      }
+     ],
+     "iss_max": null
+    }
+   },
+   "2032": {
+    "I": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.3,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 9.5,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 10.7,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.3,
+       "deduzir": 87300.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 19.0,
+       "deduzir": 378000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 41.5,
+       "ICMS": 20.4,
+       "IBS": 13.6
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 41.5,
+       "ICMS": 20.4,
+       "IBS": 13.6
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "ICMS": 20.1,
+       "IBS": 13.4
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "ICMS": 20.1,
+       "IBS": 13.4
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "ICMS": 20.1,
+       "IBS": 13.4
+      },
+      {
+       "IRPJ": 13.5,
+       "CSLL": 10.0,
+       "CBS": 34.4,
+       "CPP": 42.1
+      }
+     ],
+     "iss_max": null
+    },
+    "II": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.8,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.0,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 11.2,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.7,
+       "deduzir": 85500.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 30.0,
+       "deduzir": 720000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 19.2,
+       "IBS": 12.8
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 19.2,
+       "IBS": 12.8
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 19.2,
+       "IBS": 12.8
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 19.2,
+       "IBS": 12.8
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "ICMS": 19.2,
+       "IBS": 12.8
+      },
+      {
+       "IRPJ": 8.5,
+       "CSLL": 7.5,
+       "CBS": 25.5,
+       "CPP": 23.5,
+       "IPI": 35.0
+      }
+     ],
+     "iss_max": null
+    },
+    "III": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 6.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 11.2,
+       "deduzir": 9360.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 13.5,
+       "deduzir": 17640.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 16.0,
+       "deduzir": 35640.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 21.0,
+       "deduzir": 125640.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 33.0,
+       "deduzir": 648000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 15.6,
+       "CPP": 43.4,
+       "ISS": 20.1,
+       "IBS": 13.4
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 17.1,
+       "CPP": 43.4,
+       "ISS": 19.2,
+       "IBS": 12.8
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.6,
+       "CPP": 43.4,
+       "ISS": 19.5,
+       "IBS": 13.0
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.6,
+       "CPP": 43.4,
+       "ISS": 19.5,
+       "IBS": 13.0
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 15.6,
+       "CPP": 43.4,
+       "ISS": 20.1,
+       "IBS": 13.4
+      },
+      {
+       "IRPJ": 35.0,
+       "CSLL": 15.0,
+       "CBS": 19.5,
+       "CPP": 30.5
+      }
+     ],
+     "iss_max": 3.0
+    },
+    "IV": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 9.0,
+       "deduzir": 8100.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.2,
+       "deduzir": 12420.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 14.0,
+       "deduzir": 39780.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 22.0,
+       "deduzir": 183780.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 33.0,
+       "deduzir": 828000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 18.8,
+       "CSLL": 15.2,
+       "CBS": 21.5,
+       "ISS": 26.7,
+       "IBS": 17.8
+      },
+      {
+       "IRPJ": 19.8,
+       "CSLL": 15.2,
+       "CBS": 25.0,
+       "ISS": 24.0,
+       "IBS": 16.0
+      },
+      {
+       "IRPJ": 20.8,
+       "CSLL": 15.2,
+       "CBS": 24.0,
+       "ISS": 24.0,
+       "IBS": 16.0
+      },
+      {
+       "IRPJ": 17.8,
+       "CSLL": 19.2,
+       "CBS": 23.0,
+       "ISS": 24.0,
+       "IBS": 16.0
+      },
+      {
+       "IRPJ": 18.8,
+       "CSLL": 19.2,
+       "CBS": 22.0,
+       "ISS": 24.0,
+       "IBS": 16.0
+      },
+      {
+       "IRPJ": 53.5,
+       "CSLL": 21.5,
+       "CBS": 25.0
+      }
+     ],
+     "iss_max": 3.0
+    },
+    "V": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 15.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 18.0,
+       "deduzir": 4500.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 19.5,
+       "deduzir": 9900.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 20.5,
+       "deduzir": 17100.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 23.0,
+       "deduzir": 62100.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 30.5,
+       "deduzir": 540000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 25.0,
+       "CSLL": 15.0,
+       "CBS": 17.15,
+       "CPP": 28.85,
+       "ISS": 8.4,
+       "IBS": 5.6
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 15.0,
+       "CBS": 17.15,
+       "CPP": 27.85,
+       "ISS": 10.2,
+       "IBS": 6.8
+      },
+      {
+       "IRPJ": 24.0,
+       "CSLL": 15.0,
+       "CBS": 18.15,
+       "CPP": 23.85,
+       "ISS": 11.4,
+       "IBS": 7.6
+      },
+      {
+       "IRPJ": 21.0,
+       "CSLL": 15.0,
+       "CBS": 19.15,
+       "CPP": 23.85,
+       "ISS": 12.6,
+       "IBS": 8.4
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 12.5,
+       "CBS": 17.15,
+       "CPP": 23.85,
+       "ISS": 14.1,
+       "IBS": 9.4
+      },
+      {
+       "IRPJ": 35.0,
+       "CSLL": 15.5,
+       "CBS": 20.0,
+       "CPP": 29.5
+      }
+     ],
+     "iss_max": null
+    }
+   },
+   "2033": {
+    "I": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.3,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 9.5,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 10.7,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.3,
+       "deduzir": 87300.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 19.0,
+       "deduzir": 378000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 41.5,
+       "IBS": 34.0
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 41.5,
+       "IBS": 34.0
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "IBS": 33.5
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "IBS": 33.5
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 15.5,
+       "CPP": 42.0,
+       "IBS": 33.5
+      },
+      {
+       "IRPJ": 13.5,
+       "CSLL": 10.0,
+       "CBS": 34.4,
+       "CPP": 42.1
+      }
+     ],
+     "iss_max": null
+    },
+    "II": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 7.8,
+       "deduzir": 5940.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.0,
+       "deduzir": 13860.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 11.2,
+       "deduzir": 22500.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 14.7,
+       "deduzir": 85500.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 30.0,
+       "deduzir": 720000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "IBS": 32.0
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "IBS": 32.0
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "IBS": 32.0
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "IBS": 32.0
+      },
+      {
+       "IRPJ": 5.5,
+       "CSLL": 3.5,
+       "CBS": 14.0,
+       "CPP": 37.5,
+       "IPI": 7.5,
+       "IBS": 32.0
+      },
+      {
+       "IRPJ": 8.5,
+       "CSLL": 7.5,
+       "CBS": 25.5,
+       "CPP": 23.5,
+       "IPI": 35.0
+      }
+     ],
+     "iss_max": null
+    },
+    "III": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 6.0,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 11.2,
+       "deduzir": 9360.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 13.5,
+       "deduzir": 17640.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 16.0,
+       "deduzir": 35640.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 21.0,
+       "deduzir": 125640.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 33.0,
+       "deduzir": 648000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 15.6,
+       "CPP": 43.4,
+       "IBS": 33.5
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 17.1,
+       "CPP": 43.4,
+       "IBS": 32.0
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.6,
+       "CPP": 43.4,
+       "IBS": 32.5
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 16.6,
+       "CPP": 43.4,
+       "IBS": 32.5
+      },
+      {
+       "IRPJ": 4.0,
+       "CSLL": 3.5,
+       "CBS": 15.6,
+       "CPP": 43.4,
+       "IBS": 33.5
+      },
+      {
+       "IRPJ": 35.0,
+       "CSLL": 15.0,
+       "CBS": 19.5,
+       "CPP": 30.5
+      }
+     ],
+     "iss_max": null
+    },
+    "IV": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 4.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 9.0,
+       "deduzir": 8100.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 10.2,
+       "deduzir": 12420.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 14.0,
+       "deduzir": 39780.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 22.0,
+       "deduzir": 183780.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 33.0,
+       "deduzir": 828000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 18.8,
+       "CSLL": 15.2,
+       "CBS": 21.5,
+       "IBS": 44.5
+      },
+      {
+       "IRPJ": 19.8,
+       "CSLL": 15.2,
+       "CBS": 25.0,
+       "IBS": 40.0
+      },
+      {
+       "IRPJ": 20.8,
+       "CSLL": 15.2,
+       "CBS": 24.0,
+       "IBS": 40.0
+      },
+      {
+       "IRPJ": 17.8,
+       "CSLL": 19.2,
+       "CBS": 23.0,
+       "IBS": 40.0
+      },
+      {
+       "IRPJ": 18.8,
+       "CSLL": 19.2,
+       "CBS": 22.0,
+       "IBS": 40.0
+      },
+      {
+       "IRPJ": 53.5,
+       "CSLL": 21.5,
+       "CBS": 25.0
+      }
+     ],
+     "iss_max": null
+    },
+    "V": {
+     "aliquotas": [
+      {
+       "ate": 180000.0,
+       "aliquota": 15.5,
+       "deduzir": 0.0
+      },
+      {
+       "ate": 360000.0,
+       "aliquota": 18.0,
+       "deduzir": 4500.0
+      },
+      {
+       "ate": 720000.0,
+       "aliquota": 19.5,
+       "deduzir": 9900.0
+      },
+      {
+       "ate": 1800000.0,
+       "aliquota": 20.5,
+       "deduzir": 17100.0
+      },
+      {
+       "ate": 3600000.0,
+       "aliquota": 23.0,
+       "deduzir": 62100.0
+      },
+      {
+       "ate": 4800000.0,
+       "aliquota": 30.5,
+       "deduzir": 540000.0
+      }
+     ],
+     "reparticao": [
+      {
+       "IRPJ": 25.0,
+       "CSLL": 15.0,
+       "CBS": 17.15,
+       "CPP": 28.85,
+       "IBS": 14.0
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 15.0,
+       "CBS": 17.15,
+       "CPP": 27.85,
+       "IBS": 17.0
+      },
+      {
+       "IRPJ": 24.0,
+       "CSLL": 15.0,
+       "CBS": 18.15,
+       "CPP": 23.85,
+       "IBS": 19.0
+      },
+      {
+       "IRPJ": 21.0,
+       "CSLL": 15.0,
+       "CBS": 19.15,
+       "CPP": 23.85,
+       "IBS": 21.0
+      },
+      {
+       "IRPJ": 23.0,
+       "CSLL": 12.5,
+       "CBS": 17.15,
+       "CPP": 23.85,
+       "IBS": 23.5
+      },
+      {
+       "IRPJ": 35.0,
+       "CSLL": 15.5,
+       "CBS": 20.0,
+       "CPP": 29.5
+      }
+     ],
+     "iss_max": null
+    }
+   }
+  },
+  "nota": "Tabelas copiadas do texto oficial. De 2027 em diante valem os Anexos XVIII a XXII da LC 214/2025 (redação da LC 227/2026), que substituem os da LC 123 (LC 214, art. 519 e 544, III)."
+ },
+ "cbs_ibs": {
+  "2026": {
+   "cbs": 0.9,
+   "ibs": 0.1,
+   "teste": true,
+   "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+   "texto": "Ano de teste: CBS de 0,9% e IBS de 0,1% aparecem na nota, mas não são recolhidos por quem cumpre as obrigações (ou são descontados do PIS e da Cofins)."
+  },
+  "2027": {
+   "cbs": 10.4,
+   "cbs_ref": 10.5,
+   "ibs": 0.1,
+   "fonte": "https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027",
+   "texto": "CBS de referência de 10,5% fixada pelo Senado em 9/12/2026 (aguarda promulgação); em 2027 e 2028 a CBS é a referência menos 0,1 ponto (10,4%), por causa do IBS de teste de 0,1%."
+  },
+  "2028": {
+   "cbs": null,
+   "ibs": 0.1,
+   "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+   "texto": "A CBS de 2028 ainda será fixada por resolução do Senado. IBS segue em 0,1%."
+  },
+  "2029": {
+   "cbs": null,
+   "ibs": null,
+   "ibs_fracao": 10,
+   "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+   "texto": "Transição: IBS com 10% da alíquota de referência (ainda a fixar pelo Senado); ICMS e ISS a 90%."
+  },
+  "2030": {
+   "cbs": null,
+   "ibs": null,
+   "ibs_fracao": 20,
+   "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+   "texto": "IBS com 20%; ICMS e ISS a 80%."
+  },
+  "2031": {
+   "cbs": null,
+   "ibs": null,
+   "ibs_fracao": 30,
+   "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+   "texto": "IBS com 30%; ICMS e ISS a 70%."
+  },
+  "2032": {
+   "cbs": null,
+   "ibs": null,
+   "ibs_fracao": 40,
+   "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+   "texto": "IBS com 40%; ICMS e ISS a 60%."
+  },
+  "2033": {
+   "cbs": null,
+   "ibs": null,
+   "ibs_fracao": 100,
+   "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+   "texto": "IBS pleno; ICMS e ISS extintos."
+  }
+ },
+ "icms_iss_fracao": {
+  "2026": 100,
+  "2027": 100,
+  "2028": 100,
+  "2029": 90,
+  "2030": 80,
+  "2031": 70,
+  "2032": 60,
+  "2033": 0
+ },
+ "ir_mensal": {
+  "ano": 2026,
+  "fonte": "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026",
+  "faixas": [
+   [
+    2428.8,
+    0,
+    0
+   ],
+   [
+    2826.65,
+    7.5,
+    182.16
+   ],
+   [
+    3751.05,
+    15,
+    394.16
+   ],
+   [
+    4664.68,
+    22.5,
+    675.49
+   ],
+   [
+    null,
+    27.5,
+    908.73
+   ]
+  ],
+  "reducao": {
+   "ate": 5000.0,
+   "max": 312.89,
+   "faixa_ate": 7350.0,
+   "a": 978.62,
+   "b": 0.133145,
+   "fonte": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15270.htm",
+   "texto": "Lei 15.270/2025: até R$ 5.000 por mês o imposto fica zero; de R$ 5.000,01 a R$ 7.350 a redução diminui aos poucos (R$ 978,62 − 0,133145 × rendimento)."
+  },
+  "nota": "Tabela de 2026. Não há tabela nova publicada para 2027: a calculadora usa a de 2026 nos anos seguintes."
+ },
+ "inss_ci": {
+  "teto": 8475.55,
+  "aliquota": 20,
+  "simplificado": 11,
+  "fonte": "https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal",
+  "texto": "Contribuinte individual (autônomo): 20% do que ganha, até o teto de R$ 8.475,55 (2026); ou 11% do salário mínimo no plano simplificado (aposenta por idade, com 1 salário mínimo)."
+ },
+ "presumido": {
+  "irpj": 15,
+  "irpj_adicional": 10,
+  "adicional_acima_mes": 20000,
+  "csll": 9,
+  "pis": 0.65,
+  "cofins": 3.0,
+  "pis_cofins_ate": "2026-12-31",
+  "acrescimo": [
+   {
+    "desde": "2026-01-01",
+    "pct": 10,
+    "acima_ano": 5000000,
+    "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp224.htm",
+    "texto": "LC 224/2025: a presunção de IRPJ e CSLL sobe 10% sobre a parte do faturamento anual acima de R$ 5 milhões."
+   },
+   {
+    "desde": "2027-01-01",
+    "pct": 20,
+    "acima_ano": 5000000,
+    "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm",
+    "csll_desde": "2027-03-01",
+    "texto": "LC 239/2026: o aumento passa a 20% (IRPJ a partir de 1º/1/2027; CSLL a partir de 1º/3/2027)."
+   }
+  ],
+  "folha": {
+   "inss": 20,
+   "rat": 2,
+   "terceiros": 5.8,
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm",
+   "texto": "Encargos da empresa sobre a folha: INSS patronal de 20%, RAT de 1% a 3% (conforme o risco da atividade) e contribuições a terceiros (Sistema S, salário-educação, Incra), em torno de 5,8%."
+  },
+  "fontes": {
+   "presuncao": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm",
+   "pis_cofins": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm",
+   "limite": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
+  },
+  "limite": 78000000
+ },
+ "iss": {
+  "min": 2,
+  "max": 5,
+  "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm",
+  "texto": "ISS: de 2% a 5%, conforme o município e o serviço (LC 116/2003). Confira a do seu município."
+ },
+ "linha": [
+  {
+   "data": "2027-01-01",
+   "titulo": "MEI: limite de R$ 110 mil e até 2 empregados",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm"
+  },
+  {
+   "data": "2027-01-01",
+   "titulo": "CNPJ da pessoa física (\"CNPJ técnico\") obrigatório para quem é contribuinte da CBS e do IBS",
+   "fonte": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/emissao-do-cnpj-e-de-documentos-fiscais-por-pessoas-fisicas-contribuintes-da-cbs-comecara-em-1o-de-janeiro-de-2027"
+  },
+  {
+   "data": "2027-01-01",
+   "titulo": "Nanoempreendedor: pessoa física com receita abaixo de 50% do limite do MEI não paga CBS nem IBS",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+  },
+  {
+   "data": "2027-01-01",
+   "titulo": "CBS no lugar do PIS e da Cofins; IPI zerado para quase todos os produtos",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+  },
+  {
+   "data": "2027-01-01",
+   "titulo": "Simples Nacional: CBS e IBS dentro do DAS no lugar do PIS e da Cofins (novas tabelas da LC 214)",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+  },
+  {
+   "data": "2027-01-01",
+   "titulo": "Lucro presumido: aumento da presunção do IRPJ passa a 20% acima de R$ 5 milhões",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm"
+  },
+  {
+   "data": "2027-03-01",
+   "titulo": "Lucro presumido: aumento de 20% também na CSLL",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm"
+  },
+  {
+   "data": "2028-01-01",
+   "titulo": "MEI: limite de R$ 140 mil",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm"
+  },
+  {
+   "data": "2029-01-01",
+   "titulo": "Começa a troca do ICMS e do ISS pelo IBS (10% por ano até 2032)",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+  },
+  {
+   "data": "2033-01-01",
+   "titulo": "ICMS e ISS extintos; só CBS e IBS",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"
+  }
+ ],
+ "sem_data": [
+  {
+   "titulo": "Split payment (pagamento dividido)",
+   "texto": "A LC 214 manda implantar o pagamento dividido, em que o tributo é separado do valor pago na hora da compra, mas não há data oficial de início para empresas nem para pessoas físicas. Notícias falam em 2027 ou 2028; até a Receita e o Comitê Gestor publicarem o cronograma, não há data.",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+  },
+  {
+   "titulo": "CBS de 2028 em diante e IBS de 2029 em diante",
+   "texto": "As alíquotas ainda serão fixadas por resolução do Senado. Enquanto isso, a calculadora mostra esses tributos como \"a fixar\" e avisa que o total está incompleto.",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+  },
+  {
+   "titulo": "Salário mínimo de 2027",
+   "texto": "Muda o DAS do MEI e o INSS mínimo. Ainda sem decreto; troque o valor no campo da calculadora quando sair.",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm"
+  }
+ ],
+ "receita_calculadora": {
+  "regime_regular": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular",
+  "simples": "https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional",
+  "api": "https://piloto-cbs.tributos.gov.br/servico/calculadora-consumo/api/calculadora",
+  "texto": "A Receita Federal publica a calculadora oficial da CBS e do IBS como código aberto (licença MIT) e uma versão on-line de testes. O servidor BRASIL+ consulta essa API (GET /tributos/receita/aliquotas); com o programa da Receita rodando no PC, aponte RECEITA_CALC_URL para ele."
+ },
+ "pfae": {
+  "desde": "2027-01-01",
+  "fonte": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica",
+  "noticia": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/emissao-do-cnpj-e-de-documentos-fiscais-por-pessoas-fisicas-contribuintes-da-cbs-comecara-em-1o-de-janeiro-de-2027"
+ },
+ "receita_api": {
+  "versao": {
+   "ambiente": "apr",
+   "dataVersaoDb": "2026-11-26",
+   "descricaoVersaoApp": "1.7.3-a286b4b3",
+   "descricaoVersaoDb": "Ajusta as vigências das tabelas CLASSIF_NBS_INDOP_LC e INDICADOR_OPERACAO_IBS_CBS.",
+   "versaoApp": "1.7.3-a286b4b3",
+   "versaoDb": "V0074"
+  },
+  "consultado_em": "2026-12-18",
+  "url": "https://piloto-cbs.tributos.gov.br/servico/calculadora-consumo/api/calculadora",
+  "anos": {
+   "2026": {
+    "cbs": {
+     "aliquotaReferencia": 0.9
+    },
+    "ibs_uf_sp": {
+     "aliquotaReferencia": 0.1
+    },
+    "ibs_mun_sao_paulo": {
+     "aliquotaReferencia": 0.0
+    }
+   },
+   "2027": {
+    "cbs": {
+     "aliquotaPropria": 11.2,
+     "aliquotaReferencia": 11.3,
+     "formaAplicacao": "SUBSTITUICAO"
+    },
+    "ibs_uf_sp": {
+     "aliquotaReferencia": 0.05
+    },
+    "ibs_mun_sao_paulo": {
+     "aliquotaReferencia": 0.05
+    }
+   },
+   "2028": {
+    "cbs": {
+     "aliquotaPropria": 11.2,
+     "aliquotaReferencia": 11.3,
+     "formaAplicacao": "SUBSTITUICAO"
+    },
+    "ibs_uf_sp": {
+     "aliquotaReferencia": 0.05
+    },
+    "ibs_mun_sao_paulo": {
+     "aliquotaReferencia": 0.05
+    }
+   },
+   "2029": {
+    "cbs": {
+     "aliquotaPropria": 11.2,
+     "aliquotaReferencia": 11.3,
+     "formaAplicacao": "SUBSTITUICAO"
+    },
+    "ibs_uf_sp": {
+     "aliquotaReferencia": 0.05
+    },
+    "ibs_mun_sao_paulo": {
+     "aliquotaReferencia": 0.05
+    }
+   },
+   "2030": {
+    "cbs": {
+     "aliquotaPropria": 11.2,
+     "aliquotaReferencia": 11.3,
+     "formaAplicacao": "SUBSTITUICAO"
+    },
+    "ibs_uf_sp": {
+     "aliquotaReferencia": 0.05
+    },
+    "ibs_mun_sao_paulo": {
+     "aliquotaReferencia": 0.05
+    }
+   },
+   "2031": {
+    "cbs": {
+     "aliquotaPropria": 11.2,
+     "aliquotaReferencia": 11.3,
+     "formaAplicacao": "SUBSTITUICAO"
+    },
+    "ibs_uf_sp": {
+     "aliquotaReferencia": 0.05
+    },
+    "ibs_mun_sao_paulo": {
+     "aliquotaReferencia": 0.05
+    }
+   },
+   "2032": {
+    "cbs": {
+     "aliquotaPropria": 11.2,
+     "aliquotaReferencia": 11.3,
+     "formaAplicacao": "SUBSTITUICAO"
+    },
+    "ibs_uf_sp": {
+     "aliquotaReferencia": 0.05
+    },
+    "ibs_mun_sao_paulo": {
+     "aliquotaReferencia": 0.05
+    }
+   },
+   "2033": {
+    "cbs": {
+     "aliquotaPropria": 11.2,
+     "aliquotaReferencia": 11.3,
+     "formaAplicacao": "SUBSTITUICAO"
+    },
+    "ibs_uf_sp": {
+     "aliquotaReferencia": 0.05
+    },
+    "ibs_mun_sao_paulo": {
+     "aliquotaReferencia": 0.05
+    }
+   }
+  },
+  "nota": "Valores da base de testes da calculadora oficial (ambiente de homologação). Para 2028 em diante ela repete números provisórios: a calculadora do BRASIL+ só usa as alíquotas fixadas em lei ou resolução."
+ }
+}

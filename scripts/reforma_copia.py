@@ -1,7 +1,7 @@
-"""Grava na cópia estática o guia da reforma tributária: a chave /reforma-tributaria dentro de p/geral.json (sem criar arquivo novo: o Artifact está no limite de arquivos).
+"""Grava na cópia estática o guia da reforma tributária e as regras da calculadora de impostos: as chaves /reforma-tributaria e /tributos/calculadora dentro de p/geral.json (sem criar arquivo novo: o Artifact está no limite de arquivos).
 
 Uso: python -m scripts.reforma_copia [site/dados]
-Precisa de app/dados/reforma_tributaria.json. Atualiza o manifest (pacotes["p/geral.json"].chaves). Se o pacote não existir, cria p/reforma.json.
+Precisa de app/dados/reforma_tributaria.json e app/dados/calculadora_tributos.json. Atualiza o manifest (pacotes["p/geral.json"].chaves). Se o pacote não existir, cria p/reforma.json.
 """
 from __future__ import annotations
 
@@ -13,9 +13,10 @@ from pathlib import Path
 os.environ.setdefault("LIMITE_REQ_POR_MINUTO", "0")
 os.environ.setdefault("LIMITE_PESADO_POR_MINUTO", "0")
 
-from app import reforma_tributaria  # noqa: E402
+from app import calculadora_tributos, reforma_tributaria  # noqa: E402
 
 CHAVE = "/reforma-tributaria"
+CHAVE_CALC = "/tributos/calculadora"
 
 
 def gravar(pasta: Path) -> None:
@@ -28,12 +29,15 @@ def gravar(pasta: Path) -> None:
     caminho = pasta / arq
     d = json.loads(caminho.read_text(encoding="utf-8")) if caminho.exists() else {}
     d[CHAVE] = guia
+    calc = calculadora_tributos.regras()
+    if calc is not None:
+        d[CHAVE_CALC] = calc
     caminho.parent.mkdir(exist_ok=True)
     caminho.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     p = pacotes.setdefault(arq, {"chaves": []})
-    p["chaves"] = sorted(set(p["chaves"]) | {CHAVE})
+    p["chaves"] = sorted(set(p["chaves"]) | {CHAVE} | ({CHAVE_CALC} if calc is not None else set()))
     (pasta / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{arq}: chave {CHAVE} gravada ({caminho.stat().st_size // 1024} KB no pacote)")
+    print(f"{arq}: chaves {CHAVE} e {CHAVE_CALC} gravadas ({caminho.stat().st_size // 1024} KB no pacote)")
 
 
 if __name__ == "__main__":

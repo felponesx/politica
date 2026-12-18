@@ -2396,6 +2396,47 @@ html.tema-troca :is(body,.app,.top,.side,.nav a,.bnav,.page,.panel,.kpi,.kpis,.f
 .fm-ob{margin:0;padding-left:18px;line-height:1.7;font-size:13.5px}
 #fmDet h1{overflow-wrap:anywhere}#fmDet .chips{display:flex;flex-wrap:wrap;gap:6px}
 @media (max-width:760px){.fm-card{grid-template-columns:auto 1fr}.fm-v{grid-column:1/-1;text-align:left;white-space:normal;padding-left:74px}.fm-v b{display:inline;margin-right:6px}}
+
+/* calculadora de impostos (Reforma tributária › Calculadora) */
+.ct-perfis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.ct-pf{transition:border-color .15s,background-color .15s,color .15s,box-shadow .15s;display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--ink);font:inherit}
+.ct-pf small{color:var(--muted);font-size:12px}
+@media(max-width:560px){.ct-perfis{grid-template-columns:1fr 1fr}.ct-pf{padding:8px 10px}.ct-pf b{font-size:13.5px}.ct-pf small{font-size:11px}}
+.ct-pf:not(.on){box-shadow:none;border-color:var(--line);background:var(--surface);color:var(--ink)}.ct-pf:not(.on):hover{border-color:var(--line2)}.ct-pf:focus{outline:none}.ct-pf:focus-visible{outline:2px solid var(--blue)}
+.ct-pf.on{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 25%,transparent);background:color-mix(in srgb,var(--blue) 6%,var(--surface))}
+.ct-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 14px}
+.ct-f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink2);min-width:0}
+.ct-f>span{font-weight:600}
+.ct-f em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.ct-f input{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:9px 10px;font:inherit;font-size:15px;width:100%;box-sizing:border-box}
+.ct-f input:focus{outline:2px solid var(--blue);outline-offset:0}
+.ct-f select{max-width:100%;width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:9px 8px;font:inherit;font-size:14px}
+.ct-f2{grid-column:span 2}
+@media(max-width:560px){.ct-f2{grid-column:auto}}
+.ct-kpis{margin-bottom:12px}
+.ct-barra{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:4px 0 14px;gap:2px}
+.ct-barra span{min-width:3px}
+.ct-tab{width:100%;border-collapse:collapse;font-size:14px}
+.ct-tab th,.ct-tab td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.ct-tab .r{text-align:right;white-space:nowrap}
+.ct-tab tfoot td{border-bottom:0;border-top:2px solid var(--line2)}
+.ct-lims{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 0}
+.ct-lim{font-size:13px;display:flex;flex-direction:column;gap:6px}
+.ct-lim-b{height:8px;border-radius:5px;background:var(--line);overflow:hidden}
+.ct-lim-b span{display:block;height:100%;border-radius:5px}
+.ct-av{margin:14px 0 0;padding-left:18px;line-height:1.55;color:var(--ink2)}
+.ct-rf{margin-top:12px}
+.ct-tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.ct-ja{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.ct-logo{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.ct-dep{background:color-mix(in srgb,#F5A524 20%,transparent);color:#9A6200}
+.ct-sem{background:var(--line);color:var(--ink2)}
+.ct-tl{display:flex;flex-direction:column;gap:2px}
+.ct-tl-i{display:grid;grid-template-columns:110px 92px 1fr;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.ct-tl-i.ct-passou{opacity:.65}
+@media(max-width:560px){.ct-tl-i{grid-template-columns:1fr;gap:3px}}
+:root[data-theme="dark"] .ct-dep{color:#F5C46B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ct-dep{color:#F5C46B}}
 </style>
 </head>
 <body>
@@ -6211,7 +6252,7 @@ P.ensino=(aba,uf)=>{aba=ENS_ABAS.some(a=>a[0]===aba)?aba:"geral";uf=UF[uf]?uf:""
    v.innerHTML=o.html;if(o.mount)o.mount();if(typeof pilulas==="function")pilulas()}).catch(e=>{const v=$("#ensV");if(v)v.innerHTML=e.status===404?ensVazio():rerro(e)})}}};
 // ===== Reforma tributária (16/12/2026): guia curado em GET /reforma-tributaria (app/reforma_tributaria.py, app/dados/reforma_tributaria.json). Todo item tem link de fonte oficial.
 // O BRASIL+ não estima valores: as estimativas citadas são do governo e do TCU. O que não tem data oficial (split payment) fica em "pendências".
-const RF_ABAS=[["visao","Visão geral"],["aliquotas","Alíquotas (%)"],["calendario","Calendário"],["leis","Leis e normas"],["obrigacoes","Obrigações"],["impostos","Todos os impostos"]];
+const RF_ABAS=[["visao","Visão geral"],["calculadora","Calculadora de impostos"],["aliquotas","Alíquotas (%)"],["calendario","Calendário"],["leis","Leis e normas"],["obrigacoes","Obrigações"],["impostos","Todos os impostos"]];
 let RF_D=null;
 const rfDados=()=>RF_D||(RF_D=apiGet("/reforma-tributaria").catch(e=>{RF_D=null;throw e}));
 const rfFonte=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t||"Fonte oficial")}</a>`:"";
@@ -6257,9 +6298,178 @@ function rfImpostos(el,D){
  el.innerHTML=`<div class="panel"><h2>Novos tributos</h2>${table([["Tributo",r=>`<b>${esc(r.nome)}</b>`],["Quem cobra",r=>esc(r.quem)],["Alíquota",r=>esc(r.aliquota)],["Fonte",r=>rfFonte(r.fonte,"abrir")]],D.novos)}</div>
  ${grupos.map(([g,l])=>`<div class="panel mt"><h2>${esc(g)}</h2><div class="imp-lista">${l.map(([n,desc,aliq,lei,url])=>{const t=destino(n);return rfLinha(esc(n),`${esc(desc)}${t?`<br><b>E a reforma?</b> ${esc(t.destino)}${t.quando?` <small class="muted">(${esc(t.quando)})</small>`:""} ${rfFonte(t.fonte,"fonte")}`:""}`,url,esc(aliq),esc(lei||"Fonte"))}).join("")}</div></div>`).join("")}
  <p class="small muted" style="margin:12px 0 0">Alíquotas de 2026 conferidas em 29/10/2026 (a lista completa também está em Indicadores › Impostos no Brasil, com o ICMS de cada estado). A coluna "E a reforma?" resume o destino de cada tributo na reforma do consumo.</p>`}
+// ===== Calculadora de impostos (18/12/2026): regras em GET /tributos/calculadora (app/calculadora_tributos.py, app/dados/calculadora_tributos.json, scripts/gera_calculadora_tributos.py).
+// O cálculo é feito aqui no navegador, ano a ano (2026 a 2033): MEI, CPF (nanoempreendedor), CPF com CNPJ (PFAE, desde 2027), Simples (tabelas da LC 123 e da LC 214) e lucro presumido.
+// Valor não fixado em lei = "a fixar" (fora do total, que fica marcado como incompleto). Com o servidor no ar, a CBS e o IBS podem ser conferidos na calculadora oficial da Receita.
+let CT_D=null;
+const ctDados=()=>CT_D||(CT_D=apiGet("/tributos/calculadora").catch(e=>{CT_D=null;throw e}));
+const ctPct=v=>v==null?"a fixar":(Math.round(v*100)/100).toLocaleString("pt-BR",{maximumFractionDigits:2})+"%";
+const ctR=v=>v==null?"a fixar":v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2});
+const ctNum=s=>{s=String(s||"").replace(/[^\d,.-]/g,"");if(/,/.test(s))s=s.replace(/\./g,"").replace(",",".");const v=parseFloat(s);return isFinite(v)?v:0};
+const ctFmtIn=v=>v?v.toLocaleString("pt-BR",{maximumFractionDigits:2}):"";
+function ctQuando(data){const hoje=new Date();hoje.setHours(0,0,0,0);const d=new Date(data+"T00:00:00");const dias=Math.round((d-hoje)/864e5);
+ if(dias<=0)return{t:"já vale",cls:"ct-ja"};if(dias<45)return{t:`daqui ${dias} ${dias===1?"dia":"dias"}`,cls:"ct-logo"};
+ const meses=Math.round(dias/30.44);if(meses<12)return{t:`daqui ${meses} ${meses===1?"mês":"meses"}`,cls:"ct-logo"};
+ const anos=Math.round(dias/365.25);return{t:`daqui ${anos} ${anos===1?"ano":"anos"}`,cls:"ct-dep"}}
+const ctAno=(D,a)=>String(Math.min(Math.max(+a,+D.anos[0]),+D.anos[D.anos.length-1]));
+function ctMeiLim(D,a,at){if(at&&at.mei==="caminhoneiro")return D.mei_caminhoneiro;const k=Object.keys(D.mei).filter(x=>+x<=+a).sort().pop();return D.mei[k]}
+const ctIR=(D,base,rend)=>{const T=D.ir_mensal;let ir=0;for(const[ate,al,ded]of T.faixas){if(ate==null||base<=ate){ir=Math.max(0,base*al/100-ded);break}}
+ const R=T.reducao;let red=0;if(rend<=R.ate)red=Math.min(ir,R.max);else if(rend<=R.faixa_ate)red=Math.max(0,Math.min(ir,R.a-R.b*rend));return Math.max(0,ir-red)};
+// CBS e IBS no regime regular (pessoa física com CNPJ e lucro presumido)
+function ctCbsIbs(D,a,at,fat,compras,L,av){const C=D.cbs_ibs[a],red=(at.red_cbs||0)/100,base=Math.max(0,fat-compras);
+ const rot=red?` (alíquota ${at.red_cbs}% menor para esta atividade)`:"";
+ if(C.teste){L.push({n:"CBS (teste)",p:0,v:0,nota:`${C.cbs}% destacado na nota, não recolhido em 2026`});L.push({n:"IBS (teste)",p:0,v:0,nota:`${C.ibs}% destacado na nota, não recolhido em 2026`});return}
+ const cbs=C.cbs==null?null:C.cbs*(1-red),ibs=C.ibs==null?null:C.ibs*(1-red);
+ L.push({n:"CBS (federal, no lugar de PIS e Cofins)",p:cbs==null?null:cbs*base/fat,v:cbs==null?null:cbs/100*base,nota:cbs==null?"alíquota ainda não fixada pelo Senado":`${ctPct(cbs)} sobre o faturamento menos o crédito das compras${rot}`});
+ L.push({n:C.ibs_fracao?`IBS (estados e municípios, ${C.ibs_fracao}% do valor cheio)`:"IBS (estados e municípios)",p:ibs==null?null:ibs*base/fat,v:ibs==null?null:ibs/100*base,nota:ibs==null?"alíquota de referência ainda não fixada pelo Senado":`${ctPct(ibs)} sobre o faturamento menos o crédito das compras${rot}`});
+ if(cbs==null||ibs==null)av.push("A CBS ou o IBS deste ano ainda não foram fixados: o total está incompleto.")}
+function ctLocal(D,a,at,fat,compras,inp,L,dentroDAS){const fr=(D.icms_iss_fracao[a]??100)/100;if(!fr)return;
+ const sufixo=fr<1?` (${Math.round(fr*100)}% do valor cheio na transição)`:"";
+ if(at.local==="icms"){const al=inp.icms;L.push({n:"ICMS (estadual)",p:al*fr*Math.max(0,fat-compras)/fat,v:al/100*fr*Math.max(0,fat-compras),nota:`${ctPct(al)} sobre o faturamento menos o crédito das compras${sufixo} · estimativa`})}
+ else{L.push({n:"ISS (municipal)",p:inp.iss*fr,v:inp.iss/100*fr*fat,nota:`${ctPct(inp.iss)} do faturamento${sufixo}`})}}
+function ctCalcular(D,inp){
+ const a=ctAno(D,inp.ano),at=D.atividades.find(x=>x.id===inp.ativ)||D.atividades[0],fat=Math.max(0,inp.fat),compras=Math.min(fat,Math.max(0,inp.compras)),folha=Math.max(0,inp.folha);
+ const L=[],av=[],lim=[];let erro=null,fora=false;
+ if(!fat)return{L,av:["Informe o faturamento médio do mês."],lim,total:0,pct:0,erro:"sem faturamento"};
+ const ano12=fat*12,sm=inp.sm;
+ if(inp.perfil==="mei"){
+  if(!at.mei)erro="Esta atividade não pode ser MEI (profissão regulamentada ou atividade fora da lista do MEI).";
+  const M=ctMeiLim(D,a,at),cam=at.mei==="caminhoneiro",pi=cam?D.mei_das.inss_caminhoneiro:D.mei_das.inss;
+  L.push({n:"INSS (aposentadoria)",v:sm*pi/100,nota:`${pi}% do salário mínimo (${ctR(sm)})`});
+  if(at.local==="icms"||at.mei==="comercio"||cam)L.push({n:"ICMS (estadual)",v:D.mei_das.icms,nota:"valor fixo"});
+  if(at.local==="iss"&&!cam)L.push({n:"ISS (municipal)",v:D.mei_das.iss,nota:"valor fixo"});
+  L.forEach(x=>x.p=x.v/fat*100);
+  lim.push({n:cam?"Limite do MEI caminhoneiro":"Limite do MEI no ano",v:M.limite,uso:ano12,fonte:M.fonte,nota:M.nota});
+  if(ano12>M.limite)fora=true;
+  if(ano12>M.limite*1.2)av.push(`Faturamento de ${ctR(ano12)} no ano passa mais de 20% do limite: deixa de ser MEI desde janeiro (desenquadramento retroativo) e paga como empresa do Simples.`);
+  else if(ano12>M.limite)av.push(`Faturamento de ${ctR(ano12)} no ano passa o limite de ${ctR(M.limite)} em até 20%: paga a diferença no Simples e deixa de ser MEI no ano seguinte.`);
+  av.push("Com empregado, o MEI paga também 3% do salário dele de INSS e 8% de FGTS (não estão na conta).");
+ }else if(inp.perfil==="nano"||inp.perfil==="pfae"){
+  const M=ctMeiLim(D,a,null),limNano=M.limite/2,renda=Math.max(0,fat-compras);
+  const inss=inp.inssPlano==="11"?sm*D.inss_ci.simplificado/100:Math.min(fat,D.inss_ci.teto)*D.inss_ci.aliquota/100;
+  L.push({n:"INSS (aposentadoria)",p:inss/fat*100,v:inss,nota:inp.inssPlano==="11"?`11% do salário mínimo (plano simplificado)`:`20% do que recebe, até o teto de ${ctR(D.inss_ci.teto)}`});
+  const ir=ctIR(D,Math.max(0,renda-inss),renda);
+  L.push({n:"Imposto de renda (carnê-leão)",p:ir/fat*100,v:ir,nota:`tabela mensal sobre ${ctR(renda)} (recebido menos despesas), já com a redução da Lei 15.270`});
+  L.push({n:"ISS do autônomo",p:null,v:null,fixo:true,nota:"valor fixo por ano, definido pelo município: não entra no total"});
+  if(+a>=2027)lim.push({n:"Limite do nanoempreendedor (sem CBS e IBS)",v:limNano,uso:ano12,fonte:D.pfae.fonte,nota:"Metade do limite do MEI no ano (LC 214, art. 26)."});
+  if(inp.perfil==="pfae"){
+   if(+a<2027)av.push("O CNPJ da pessoa física (\"CNPJ técnico\") só começa em 1º/1/2027. Em 2026 a pessoa física não paga CBS nem IBS.");
+   else ctCbsIbs(D,a,at,fat,compras,L,av);
+   if(+a>=2027&&ano12<limNano)av.push(`Com ${ctR(ano12)} no ano, abaixo de ${ctR(limNano)}, a pessoa pode ser nanoempreendedor: não paga CBS nem IBS e não precisa do CNPJ.`);
+  }else if(+a>=2027&&ano12>=limNano){fora=true;av.push(`Com ${ctR(ano12)} no ano, passa de ${ctR(limNano)}: deixa de ser nanoempreendedor, vira contribuinte da CBS e do IBS e precisa do CNPJ da pessoa física (escolha "CPF com CNPJ").`)}
+ }else if(inp.perfil==="simples"){
+  const S=D.simples,rbt=ano12;let anexo=at.anexo;
+  if(anexo==="V/III"){const fr=rbt?folha*12/rbt*100:0;anexo=fr>=S.fator_r?"III":"V";av.push(`Fator R: folha (com pró-labore) = ${ctPct(fr)} do faturamento → Anexo ${anexo} (${S.fator_r}% ou mais vai para o III, que é mais barato).`)}
+  lim.push({n:"Limite do Simples Nacional",v:S.limite,uso:rbt,fonte:S.fonte});
+  if(rbt>S.limite)erro=`Faturamento de ${ctR(rbt)} no ano passa o limite do Simples (${ctR(S.limite)}).`;
+  const T=D.simples_anexos.anos[a][anexo];let f=T.aliquotas.findIndex(x=>rbt<=x.ate);if(f<0)f=5;
+  const fx=T.aliquotas[f],ef=f===0?fx.aliquota:(rbt*fx.aliquota/100-fx.deduzir)/rbt*100,rep=Object.assign({},T.reparticao[f]);
+  // teto do ISS dentro do DAS: o que passa vai, proporcionalmente, para os outros tributos (nota das tabelas III e IV)
+  if(rep.ISS&&T.iss_max&&ef*rep.ISS/100>T.iss_max){const issPct=T.iss_max/ef*100,sobra=rep.ISS-issPct,outros=Object.keys(rep).filter(k=>k!=="ISS"),soma=outros.reduce((s,k)=>s+rep[k],0);outros.forEach(k=>rep[k]+=sobra*rep[k]/soma);rep.ISS=issPct}
+  const nomes={IRPJ:"IRPJ (imposto de renda da empresa)",CSLL:"CSLL",COFINS:"Cofins","PIS/Pasep":"PIS",CPP:"INSS da empresa (CPP)",ICMS:"ICMS (estadual)",ISS:at.local==="icms"?"ICMS (no lugar do ISS)":"ISS (municipal)",IPI:"IPI",CBS:"CBS (federal, no lugar de PIS e Cofins)",IBS:"IBS (estados e municípios)"};
+  for(const[k,pc]of Object.entries(rep)){if(!pc)continue;const p=ef*pc/100;L.push({n:nomes[k]||k,p,v:p/100*fat,nota:`${ctPct(pc)} do DAS`,das:true})}
+  av.push(`Anexo ${anexo}, ${f+1}ª faixa: alíquota nominal ${ctPct(fx.aliquota)}${fx.deduzir?`, menos ${ctR(fx.deduzir)} por ano`:""} → alíquota efetiva de ${ctPct(ef)} (faturamento dos últimos 12 meses estimado em ${ctR(rbt)}).`);
+  if(f===5||rbt>S.sublimite){ctLocal(D,a,at,fat,compras,inp,L);av.push(`Acima de ${ctR(S.sublimite)} por ano, o ICMS e o ISS saem do DAS e são pagos pelas regras normais (estimativa).`)}
+  if(anexo==="IV"){const v=folha*(D.presumido.folha.inss+D.presumido.folha.rat)/100;L.push({n:"INSS da empresa (fora do DAS)",p:v/fat*100,v,nota:`${D.presumido.folha.inss}% + RAT ${D.presumido.folha.rat}% sobre a folha de ${ctR(folha)}`});if(!folha)av.push("No Anexo IV o INSS da empresa é pago à parte sobre a folha: informe a folha para incluir.")}
+ }else{ // lucro presumido
+  const P=D.presumido,ac=P.acrescimo.filter(x=>x.desde<=`${a}-12-31`).pop(),exc=Math.max(0,fat-(ac?ac.acima_ano/12:Infinity));
+  const bIR=fat*at.irpj/100+(ac?exc*at.irpj/100*ac.pct/100:0),bCS=fat*at.csll/100+(ac?exc*at.csll/100*ac.pct/100:0);
+  const irpj=bIR*P.irpj/100+Math.max(0,bIR-P.adicional_acima_mes)*P.irpj_adicional/100,csll=bCS*P.csll/100;
+  L.push({n:"IRPJ (imposto de renda da empresa)",p:irpj/fat*100,v:irpj,nota:`15% sobre o lucro presumido de ${ctPct(at.irpj)} do faturamento${bIR>P.adicional_acima_mes?", mais 10% do que passa de R$ 20 mil por mês":""}`});
+  L.push({n:"CSLL",p:csll/fat*100,v:csll,nota:`9% sobre ${ctPct(at.csll)} do faturamento`});
+  if(ac&&exc>0)av.push(`${ac.texto} Aqui entra sobre ${ctR(exc)} por mês.`);
+  if(+a<2027){L.push({n:"PIS",p:P.pis,v:fat*P.pis/100,nota:"cumulativo"});L.push({n:"Cofins",p:P.cofins,v:fat*P.cofins/100,nota:"cumulativo"})}
+  ctCbsIbs(D,a,at,fat,compras,L,av);ctLocal(D,a,at,fat,compras,inp,L);
+  const F=P.folha,enc=F.inss+F.rat+F.terceiros;L.push({n:"Encargos da folha (INSS, RAT e terceiros)",p:folha*enc/100/fat*100,v:folha*enc/100,nota:`${ctPct(enc)} sobre a folha de ${ctR(folha)}`});
+  if(!folha)av.push("Informe a folha de pagamento para incluir os encargos da empresa.");
+  lim.push({n:"Limite do lucro presumido",v:P.limite,uso:ano12,fonte:P.fontes.limite});
+  if(ano12>P.limite)erro=`Faturamento de ${ctR(ano12)} no ano passa o limite do lucro presumido (${ctR(P.limite)}): fica obrigado ao lucro real, que não é calculado aqui.`;
+ }
+ if(at.nota)av.push(at.nota);
+ const conta=L.filter(x=>x.v!=null),total=conta.reduce((s,x)=>s+x.v,0);
+ return{L,av,lim,total,pct:total/fat*100,erro,fora,incompleto:L.some(x=>x.v==null&&!x.fixo),ano:a,ativ:at}}
+const CT_PERFIS_TXT={nano:"CPF",pfae:"CPF com CNPJ",mei:"MEI",simples:"Simples",presumido:"Lucro presumido"};
+function ctLinhaTempo(D){const hoje=new Date().toISOString().slice(0,10);
+ return`<div class="panel mt"><h2>O que muda e quando</h2><div class="ct-tl">${D.linha.map(x=>{const q=ctQuando(x.data);return`<div class="ct-tl-i ${x.data<=hoje?"ct-passou":""}"><span class="ct-tag ${q.cls}">${q.t}</span><b>${rfData(x.data)}</b><span>${esc(x.titulo)} ${rfFonte(x.fonte,"fonte")}</span></div>`}).join("")}</div>
+ <h3 style="margin:16px 0 6px">Ainda sem data oficial</h3><div class="imp-lista">${D.sem_data.map(x=>rfLinha(esc(x.titulo),esc(x.texto),x.fonte,`<span class="ct-tag ct-sem">sem data</span>`)).join("")}</div></div>`}
+function rfCalculadora(el,D){
+ const anoHoje=new Date().getFullYear(),anoPad=String(Math.max(+D.ano_padrao,anoHoje));
+ let st={perfil:"simples",ativ:"construcao_mat",fat:55000,compras:0,folha:0,ano:ctAno(D,anoPad),uf:"SP",iss:5,icms:ICMS_UF.SP[0],sm:D.salario_minimo["2026"].valor,inssPlano:"20"};
+ try{const s=JSON.parse(localStorage.getItem("ct_st")||"null");if(s&&D.atividades.some(a=>a.id===s.ativ))st=Object.assign(st,s,{ano:ctAno(D,Math.max(+s.ano||0,+anoPad))})}catch(_){}
+ const opt=(v,t,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?" selected":""}>${esc(t)}</option>`;
+ const anoOpt=D.anos.filter(a=>+a>=anoHoje).map(a=>{const q=ctQuando(a+"-01-01");return opt(a,`${a}${+a===anoHoje?" (este ano)":` · entra ${q.t}`}`,st.ano)}).join("");
+ el.innerHTML=`<div class="panel"><h2>Calculadora de impostos <small>quanto sai por mês, imposto por imposto</small></h2>
+ <p class="small muted" style="margin:0 0 12px">${esc(D.aviso)}</p>
+ <div class="ct-perfis" role="radiogroup" aria-label="Tipo de contribuinte">${D.perfis.map(p=>`<button type="button" class="ct-pf${p.id===st.perfil?" on":""}" data-ctpf="${p.id}" role="radio" aria-checked="${p.id===st.perfil}"><b>${esc(p.nome)}</b><small>${esc(p.curto)}${p.desde?` · desde ${rfData(p.desde)}`:""}</small></button>`).join("")}</div>
+ <p class="small" id="ctPfTxt" style="margin:10px 0 14px"></p>
+ <div class="ct-form">
+  <label class="ct-f ct-f2"><span>Do que você trabalha</span><select id="ctAtiv" data-titulo="Atividade">${D.atividades.map(a=>opt(a.id,a.nome,st.ativ)).join("")}</select></label>
+  <label class="ct-f"><span>Ano das regras</span><select id="ctAno" data-titulo="Ano">${anoOpt}</select></label>
+  <label class="ct-f"><span>Faturamento médio por mês (R$)</span><input id="ctFat" inputmode="decimal" value="${ctFmtIn(st.fat)}" placeholder="ex.: 55.000"></label>
+  <label class="ct-f"><span>Compras e despesas do mês (R$)</span><input id="ctCompras" inputmode="decimal" value="${ctFmtIn(st.compras)}" placeholder="0"><em>dão crédito de ICMS, CBS e IBS; para o CPF, livro-caixa</em></label>
+  <label class="ct-f" data-ctso="simples presumido"><span>Folha de pagamento por mês (R$)</span><input id="ctFolha" inputmode="decimal" value="${ctFmtIn(st.folha)}" placeholder="0"><em>salários e pró-labore</em></label>
+  <label class="ct-f" data-ctso="simples presumido"><span>Estado (ICMS)</span><select id="ctUF" data-titulo="Estado">${UFS.slice().sort((x,y)=>x.nome.localeCompare(y.nome)).map(u=>opt(u.uf,`${u.nome} · ${ctPct(ICMS_UF[u.uf][0])}`,st.uf)).join("")}</select></label>
+  <label class="ct-f" data-ctso="simples presumido"><span>Alíquota do ICMS (%)</span><input id="ctIcms" inputmode="decimal" value="${ctFmtIn(st.icms)}"><em>a do estado já vem preenchida</em></label>
+  <label class="ct-f" data-ctso="simples presumido"><span>ISS do município (%)</span><input id="ctIss" inputmode="decimal" value="${ctFmtIn(st.iss)}"><em>de 2% a 5%; confira a sua cidade</em></label>
+  <label class="ct-f" data-ctso="nano pfae"><span>INSS do autônomo</span><select id="ctInss" data-titulo="INSS">${opt("20","20% do que recebe (até o teto)",st.inssPlano)}${opt("11","11% do salário mínimo (plano simplificado)",st.inssPlano)}</select></label>
+  <label class="ct-f" data-ctso="mei nano pfae"><span>Salário mínimo (R$)</span><input id="ctSm" inputmode="decimal" value="${ctFmtIn(st.sm)}"><em>2027 ainda sem decreto: troque quando sair</em></label>
+ </div></div>
+ <div id="ctRes" data-nocount></div><div id="ctComp" data-nocount></div>${ctLinhaTempo(D)}
+ <div class="panel mt"><h2>De onde vêm as regras</h2><ul class="small" style="margin:0;padding-left:18px;line-height:1.7">
+  <li>Simples Nacional: tabelas oficiais de 2026 (LC 123) e de 2027 a 2033 (Anexos XVIII a XXII da LC 214, que já trazem a CBS e o IBS dentro do DAS) ${rfFonte(D.simples_anexos.fontes["2027+"],"LC 214")} · ${rfFonte(D.simples_anexos.fontes["2026"],"LC 123")}</li>
+  <li>MEI: ${esc(D.mei_das.texto)} ${rfFonte(D.mei_das.fonte,"Receita")} · limites ${rfFonte(D.mei["2027"].fonte,"LC 238/2026")}</li>
+  <li>${esc(D.ir_mensal.reducao.texto)} ${rfFonte(D.ir_mensal.fonte,"Tabela da Receita")} · ${esc(D.ir_mensal.nota)}</li>
+  <li>${esc(D.inss_ci.texto)} ${rfFonte(D.inss_ci.fonte,"INSS")}</li>
+  <li>${esc(D.presumido.folha.texto)} Presunção do lucro ${rfFonte(D.presumido.fontes.presuncao,"Lei 9.249")} · ${esc(D.presumido.acrescimo[1].texto)} ${rfFonte(D.presumido.acrescimo[1].fonte,"LC 239")}</li>
+  <li>CBS e IBS: ${esc(D.cbs_ibs["2027"].texto)} ${rfFonte(D.cbs_ibs["2027"].fonte,"Senado")}</li>
+  <li>${esc(D.receita_calculadora.texto)} ${rfFonte(D.receita_calculadora.regime_regular,"Código da Receita no GitHub")}</li></ul></div>`;
+ const $c=id=>el.querySelector("#"+id);
+ const ler=()=>{st.ativ=$c("ctAtiv").value;st.ano=$c("ctAno").value;st.fat=ctNum($c("ctFat").value);st.compras=ctNum($c("ctCompras").value);st.folha=ctNum($c("ctFolha").value);
+  st.icms=ctNum($c("ctIcms").value);st.iss=Math.min(5,Math.max(0,ctNum($c("ctIss").value)));st.sm=ctNum($c("ctSm").value)||D.salario_minimo["2026"].valor;st.inssPlano=$c("ctInss").value;
+  try{localStorage.setItem("ct_st",JSON.stringify(st))}catch(_){}};
+ const pinta=()=>{
+  el.querySelectorAll("[data-ctpf]").forEach(b=>{const on=b.dataset.ctpf===st.perfil;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});
+  el.querySelectorAll("[data-ctso]").forEach(f=>f.style.display=f.dataset.ctso.split(" ").includes(st.perfil)?"":"none");
+  const pf=D.perfis.find(p=>p.id===st.perfil);$c("ctPfTxt").innerHTML=`${esc(pf.texto)} ${rfFonte(pf.fonte,"fonte")}`;
+  const R=ctCalcular(D,st),q=ctQuando(R.ano+"-01-01"),futuro=+R.ano>anoHoje;
+  const linhas=R.L.map(x=>`<tr><td><b>${esc(x.n)}</b><br><small class="muted">${esc(x.nota||"")}</small></td><td class="r">${x.p==null?(x.fixo?"—":"a fixar"):ctPct(x.p)}</td><td class="r"><b>${x.v==null?(x.fixo?"—":"a fixar"):ctR(x.v)}</b></td></tr>`).join("");
+  const barras=R.L.filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  $c("ctRes").innerHTML=`<div class="panel mt"><h2>Resultado <small>${esc(CT_PERFIS_TXT[st.perfil])} · ${esc(R.ativ.nome)} · regras de ${R.ano}${futuro?` <span class="ct-tag ${q.cls}">entram ${q.t}</span>`:""}</small></h2>
+   ${R.erro?`<div class="rbanner" style="margin:0 0 12px">${esc(R.erro)}</div>`:""}
+   <div class="kpis ct-kpis"><div class="kpi"><span>Impostos por mês</span><strong data-nocount>${ctR(R.total)}</strong><em>${R.incompleto?"total incompleto: há tributo a fixar":"soma de todos"}</em></div>
+   <div class="kpi"><span>Peso sobre o faturamento</span><strong data-nocount>${ctPct(R.pct)}</strong><em>de ${ctR(st.fat)} por mês</em></div>
+   <div class="kpi"><span>Por ano</span><strong data-nocount>${ctR(R.total*12)}</strong><em>mantendo a média do mês</em></div></div>
+   ${barras.length?`<div class="ct-barra" aria-hidden="true">${barras.map((x,i)=>`<span style="flex:${x.v};background:var(--p${(i%6)+1})" title="${esc(x.n)}: ${ctR(x.v)}"></span>`).join("")}</div>`:""}
+   <div class="tw"><table class="ct-tab"><thead><tr><th>Imposto</th><th class="r">% do faturamento</th><th class="r">Por mês</th></tr></thead><tbody>${linhas}</tbody>
+   <tfoot><tr><td><b>Total</b>${R.incompleto?`<br><small class="muted">sem os tributos "a fixar"</small>`:""}</td><td class="r"><b>${ctPct(R.pct)}</b></td><td class="r"><b>${ctR(R.total)}</b></td></tr></tfoot></table></div>
+   ${R.lim.length?`<div class="ct-lims">${R.lim.map(l=>{const pc=Math.min(100,l.uso/l.v*100);return`<div class="ct-lim"><div><b>${esc(l.n)}</b>: ${ctR(l.v)} por ano ${rfFonte(l.fonte,"fonte")}${l.nota?`<br><small class="muted">${esc(l.nota)}</small>`:""}</div><div class="ct-lim-b"><span style="width:${pc}%;background:${l.uso>l.v?"#D9534F":"var(--blue)"}"></span></div><small class="muted">${l.uso>l.v?`passou ${ctR(l.uso-l.v)}`:`usa ${ctPct(l.uso/l.v*100)} · faltam ${ctR(l.v-l.uso)} no ano`}</small></div>`}).join("")}</div>`:""}
+   ${R.av.length?`<ul class="small ct-av">${R.av.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+   ${API.on&&!API.snap&&(st.perfil==="pfae"||st.perfil==="presumido")&&R.ano==="2027"?`<div class="ct-rf"><button type="button" class="btn" id="ctRfBtn">Conferir a CBS e o IBS na calculadora oficial da Receita</button><div id="ctRfOut" class="small"></div></div>`:""}</div>`;
+  // comparação entre os tipos possíveis
+  const comp=D.perfis.map(p=>({p,R:ctCalcular(D,Object.assign({},st,{perfil:p.id}))})).filter(x=>!x.R.erro&&!x.R.fora&&!(x.p.id==="pfae"&&+R.ano<2027));
+  $c("ctComp").innerHTML=comp.length>1?`<div class="panel mt"><h2>Comparando os tipos <small>mesmo faturamento e atividade, regras de ${R.ano}</small></h2>
+   ${table([["Tipo",r=>`<a href="#" data-ctpf="${r.p.id}">${esc(r.p.nome)}</a>${r.p.id===st.perfil?" <small class='muted'>(o escolhido)</small>":""}`],["Por mês",r=>`<b>${ctR(r.R.total)}</b>${r.R.incompleto?"*":""}`,"r"],["% do faturamento",r=>ctPct(r.R.pct),"r"]],comp.sort((a,b)=>a.R.total-b.R.total))}
+   <p class="small muted" style="margin:8px 0 0">Só aparecem os tipos possíveis para este faturamento e esta atividade (fora do limite do MEI ou do nanoempreendedor, eles saem da lista). * Total incompleto (há tributo ainda a fixar). Mudar de tipo tem outros custos e regras (contador, obrigações, limite de empregados).</p></div>`:"";
+  const rb=$c("ctRfBtn");if(rb)rb.onclick=()=>ctReceita(D,st,R,$c("ctRfOut"));
+ };
+ el.addEventListener("click",ev=>{const b=ev.target.closest("[data-ctpf]");if(!b)return;ev.preventDefault();st.perfil=b.dataset.ctpf;try{localStorage.setItem("ct_st",JSON.stringify(st))}catch(_){}pinta();if(b.tagName==="A")$c("ctRes").scrollIntoView({behavior:"smooth",block:"start"})});
+ el.addEventListener("input",ev=>{if(ev.target.matches("input")){ler();pinta()}});
+ el.addEventListener("change",ev=>{if(ev.target.id==="ctUF"){$c("ctIcms").value=ctFmtIn(ICMS_UF[ev.target.value][0])}if(ev.target.matches("select,input")){ler();pinta()}});
+ pinta()}
+async function ctReceita(D,st,R,out){
+ const C=D.cbs_ibs[R.ano],red=(R.ativ.red_cbs||0)/100,base=Math.max(0,st.fat-Math.min(st.fat,st.compras));
+ out.innerHTML="Consultando a calculadora da Receita…";
+ const corpo={id:"0".repeat(32-String(Date.now()).length)+Date.now(),versao:"1.0.0",dhFatoGerador:`${R.ano}-03-10T10:00:00-03:00`,municipio:3550308,uf:"SP",
+  itens:[{numero:1,nbs:"122011200",cst:"000",cClassTrib:"000001",baseCalculo:Math.round(base*100)/100,
+   aliquotasNominais:{cbs:Math.round(C.cbs*(1-red)*10000)/10000,ibsEstadual:Math.round(C.ibs/2*(1-red)*10000)/10000,ibsMunicipal:Math.round(C.ibs/2*(1-red)*10000)/10000}}]};
+ try{const r=await fetch(API.base+"/tributos/receita/regime-geral",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corpo)});
+  const j=await r.json();if(!r.ok)throw new Error(j.detail||r.status);const o=(((j.resposta||{}).objetos||[])[0]||{}).tribCalc;const g=o&&o.IBSCBS&&o.IBSCBS.gIBSCBS;
+  if(!g)throw new Error((j.resposta&&j.resposta.detail)||"resposta sem cálculo");
+  out.innerHTML=`<p style="margin:8px 0 0">A calculadora oficial calculou, sobre ${ctR(+g.vBC)}: <b>CBS ${ctR(+g.gCBS.vCBS)}</b> (${esc(g.gCBS.pCBS)}%) e <b>IBS ${ctR(+g.vIBS)}</b>. <span class="muted">Base de testes da Receita (${esc(j.fonte)}), com as alíquotas desta simulação.</span></p>`}
+ catch(e){out.innerHTML=`<p style="margin:8px 0 0" class="muted">Não foi possível consultar a Receita agora (${esc(String(e.message||e))}).</p>`}}
 P.reforma=(aba)=>{aba=RF_ABAS.some(a=>a[0]===aba)?aba:"visao";
  return{html:`<div class="ph"><div><h1>Reforma tributária</h1><p>O que a reforma do consumo muda: os novos tributos (CBS, IBS e Imposto Seletivo), as alíquotas ano a ano, quem paga menos, o calendário, as leis e as obrigações, e o destino de cada imposto atual.</p></div></div><div class="tabs" id="rfTabs" style="margin-top:0">${RF_ABAS.map(a=>`<a class="tabl ${a[0]===aba?"on":""}" href="#/reforma/${a[0]}">${a[1]}</a>`).join("")}</div><div id="rfV">${API.on?rload():RF_SEM_API}</div>`,
-  mount(){if(!API.on)return;rfDados().then(D=>{const v=$("#rfV");if(!v)return;({visao:rfVisao,aliquotas:rfAliquotas,calendario:rfCalendario,leis:rfLeis,obrigacoes:rfObrigacoes,impostos:rfImpostos})[aba](v,D);if(typeof pilulas==="function")pilulas()}).catch(e=>{const v=$("#rfV");if(v)v.innerHTML=e.status===404?RF_VAZIO:rerro(e)})}}};
+  mount(){if(!API.on)return;(aba==="calculadora"?ctDados():rfDados()).then(D=>{const v=$("#rfV");if(!v)return;({calculadora:rfCalculadora,visao:rfVisao,aliquotas:rfAliquotas,calendario:rfCalendario,leis:rfLeis,obrigacoes:rfObrigacoes,impostos:rfImpostos})[aba](v,D);if(typeof pilulas==="function")pilulas()}).catch(e=>{const v=$("#rfV");if(v)v.innerHTML=e.status===404?RF_VAZIO:rerro(e)})}}};
 // ===== Multas e penalidades (16/12/2026): multas que agências aplicam a empresas reguladas. Tudo vem de GET /multas/resumo e /multas/base (app/multas.py, scripts/multas.py:
 // ANEEL, ANTT ferrovias, Banco Central e ANTT rodoviária). Só empresas (CNPJ). Valor é do tipo que a fonte diz (lançado, depois da decisão, pago) e NUNCA se soma entre fontes.
 // Multa aplicada não é multa paga. Dado ausente = "não informado".
@@ -6267,7 +6477,7 @@ const ML_ABAS=[["visao","Visão geral"],["energia","Energia"],["ferrovias","Ferr
 const ML_SETOR={aneel:"Energia elétrica",ferro:"Ferrovias (concessões)",bcb:"Mercado financeiro",anac:"Aeroportos (concessionárias)",ans:"Planos de saúde (operadoras)",anp:"Combustíveis (postos e distribuidoras)"};
 const ML_ABA_DE={aneel:"energia",ferro:"ferrovias",bcb:"financeiro",anac:"aeroportos",ans:"saude",anp:"combustiveis"};
 let ML_R=null,ML_B=null;
-const mlResumo=()=>ML_R||(ML_R=apiGet("/roubos/base", "/roubos/resumo", "/multas/resumo").catch(e=>{ML_R=null;throw e}));
+const mlResumo=()=>ML_R||(ML_R=apiGet("/multas/resumo").catch(e=>{ML_R=null;throw e}));
 function mlBase(){if(!ML_B)ML_B=apiGet("/multas/base").then(B=>B&&B.__gz?pqDescomprime(B.__gz):B).then(B=>{
   for(const f of["aneel","ferro","bcb","anac","ans","anp"]){const x=B[f];if(x.cols){x.linhas=x.cols[0].map((_,i)=>x.cols.map(c=>c[i]));delete x.cols}x.L=x.linhas.map(r=>{const o={};x.colunas.forEach((c,i)=>o[c]=r[i]);return o})}
   B.E=B.ents.map((e,i)=>({i,nome:e[0],cnpj:e[1],f:e[2],n:e[3],lanc:e[4],fin:e[5],pago:e[6],a0:e[7],a1:e[8],bq:null}));return B}).catch(e=>{ML_B=null;throw e});return ML_B}
