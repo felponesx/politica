@@ -5,7 +5,7 @@ Precisa de app/dados/reforma_tributaria.json e app/dados/calculadora_tributos.js
 """
 from __future__ import annotations
 
-import json
+import base64, gzip, json
 import os
 import sys
 from pathlib import Path
@@ -17,6 +17,7 @@ from app import calculadora_tributos, reforma_tributaria  # noqa: E402
 
 CHAVE = "/reforma-tributaria"
 CHAVE_CALC = "/tributos/calculadora"
+CHAVE_OCUP = "/tributos/ocupacoes"
 
 
 def gravar(pasta: Path) -> None:
@@ -32,10 +33,14 @@ def gravar(pasta: Path) -> None:
     calc = calculadora_tributos.regras()
     if calc is not None:
         d[CHAVE_CALC] = calc
+    ocup = calculadora_tributos.ocupacoes()
+    if ocup is not None:  # ~1.800 itens: vai comprimido (gzip em base64) e o site abre no navegador
+        bruto = json.dumps(ocup, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        d[CHAVE_OCUP] = {"__gz": base64.b64encode(gzip.compress(bruto, 9)).decode("ascii")}
     caminho.parent.mkdir(exist_ok=True)
     caminho.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     p = pacotes.setdefault(arq, {"chaves": []})
-    p["chaves"] = sorted(set(p["chaves"]) | {CHAVE} | ({CHAVE_CALC} if calc is not None else set()))
+    p["chaves"] = sorted(set(p["chaves"]) | {CHAVE} | ({CHAVE_CALC} if calc is not None else set()) | ({CHAVE_OCUP} if ocup is not None else set()))
     (pasta / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{arq}: chaves {CHAVE} e {CHAVE_CALC} gravadas ({caminho.stat().st_size // 1024} KB no pacote)")
 

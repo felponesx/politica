@@ -186,6 +186,28 @@
    "csll": 32,
    "local": "iss",
    "red_cbs": 60
+  },
+  {
+   "id": "limpeza_vigilancia",
+   "nome": "Limpeza, conservação e vigilância",
+   "anexo": "IV",
+   "mei": null,
+   "irpj": 32,
+   "csll": 32,
+   "local": "iss",
+   "red_cbs": 0,
+   "nota": "No Simples, limpeza, conservação e vigilância ficam no Anexo IV (LC 123, art. 18, § 5º-C): o INSS da empresa (20% da folha e o RAT) é pago fora do DAS."
+  },
+  {
+   "id": "profissional",
+   "nome": "Publicidade, design, consultoria e outros serviços profissionais",
+   "anexo": "V/III",
+   "mei": null,
+   "irpj": 32,
+   "csll": 32,
+   "local": "iss",
+   "red_cbs": 0,
+   "nota": "O anexo (V ou III, pelo Fator R) e a redução de CBS/IBS dependem do serviço exato; esta é uma aproximação. Confirme o seu CNAE com o contador."
   }
  ],
  "mei": {

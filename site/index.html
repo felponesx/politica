@@ -2410,6 +2410,14 @@ html.tema-troca :is(body,.app,.top,.side,.nav a,.bnav,.page,.panel,.kpi,.kpis,.f
 .ct-f em{font-style:normal;font-size:11.5px;color:var(--muted)}
 .ct-f input{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:9px 10px;font:inherit;font-size:15px;width:100%;box-sizing:border-box}
 .ct-f input:focus{outline:2px solid var(--blue);outline-offset:0}
+.ct-busca{position:relative}
+.ct-sug{position:absolute;z-index:30;left:0;right:0;top:calc(100% - 0px);margin:2px 0 0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(29,41,57,.16);max-height:340px;overflow:auto}
+.ct-sug li{padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.ct-sug li small{font-size:11.5px;color:var(--muted)}
+.ct-sug li:hover,.ct-sug li.on{background:var(--surface2,rgba(47,111,237,.1))}
+.ct-sug .ct-sug-vazio{cursor:default;color:var(--muted);font-size:13px}
+.ct-ocup:empty{display:none}
+.ct-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--blue);background:rgba(47,111,237,.08);border-radius:10px;padding:8px 12px;margin:2px 0 4px;font-size:14px}
 .ct-f select{max-width:100%;width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:9px 8px;font:inherit;font-size:14px}
 .ct-f2{grid-column:span 2}
 @media(max-width:560px){.ct-f2{grid-column:auto}}
@@ -6305,7 +6313,7 @@ let CT_D=null;
 const ctDados=()=>CT_D||(CT_D=apiGet("/tributos/calculadora").catch(e=>{CT_D=null;throw e}));
 const ctPct=v=>v==null?"a fixar":(Math.round(v*100)/100).toLocaleString("pt-BR",{maximumFractionDigits:2})+"%";
 const ctR=v=>v==null?"a fixar":v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2});
-const ctNum=s=>{s=String(s||"").replace(/[^\d,.-]/g,"");if(/,/.test(s))s=s.replace(/\./g,"").replace(",",".");const v=parseFloat(s);return isFinite(v)?v:0};
+const ctNum=s=>{s=String(s||"").replace(/[^\d,.-]/g,"");if(/,/.test(s))s=s.replace(/\./g,"").replace(",",".");else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");const v=parseFloat(s);return isFinite(v)?v:0};
 const ctFmtIn=v=>v?v.toLocaleString("pt-BR",{maximumFractionDigits:2}):"";
 function ctQuando(data){const hoje=new Date();hoje.setHours(0,0,0,0);const d=new Date(data+"T00:00:00");const dias=Math.round((d-hoje)/864e5);
  if(dias<=0)return{t:"já vale",cls:"ct-ja"};if(dias<45)return{t:`daqui ${dias} ${dias===1?"dia":"dias"}`,cls:"ct-logo"};
@@ -6327,8 +6335,28 @@ function ctLocal(D,a,at,fat,compras,inp,L,dentroDAS){const fr=(D.icms_iss_fracao
  const sufixo=fr<1?` (${Math.round(fr*100)}% do valor cheio na transição)`:"";
  if(at.local==="icms"){const al=inp.icms;L.push({n:"ICMS (estadual)",p:al*fr*Math.max(0,fat-compras)/fat,v:al/100*fr*Math.max(0,fat-compras),nota:`${ctPct(al)} sobre o faturamento menos o crédito das compras${sufixo} · estimativa`})}
  else{L.push({n:"ISS (municipal)",p:inp.iss*fr,v:inp.iss/100*fr*fat,nota:`${ctPct(inp.iss)} do faturamento${sufixo}`})}}
+// ---- busca por profissão (texto livre): ocupações do MEI (Anexo XI da Resolução CGSN 140), atividades da CNAE (IBGE) e profissões comuns ligadas a uma CNAE.
+// Sem IA paga: o texto é normalizado (sem acento, sem "sou"/"trabalho com"), cada palavra procura palavras parecidas (costureira = costureiro) e ganha quem casa tudo.
+let CT_O=null;
+const ctMeiCod={c:"comercio",s:"servicos",a:"ambos",k:"caminhoneiro","":null};
+const ctNormB=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+const CT_PARADA=new Set("sou eu um uma o a os as de da do das dos e em no na com para por meu minha trabalho trabalha trabalhar atuo vivo faco fazer sobre".split(" "));
+const ctOcup=()=>CT_O||(CT_O=apiGet("/tributos/ocupacoes").then(B=>B&&B.__gz?pqDescomprime(B.__gz):B).then(B=>{
+ B.L=B.itens.map((r,i)=>({i,n:r[0],c:r[1],a:r[2],m:r[3],f:r[4],t:ctNormB(r[0]+" "+(r[5]||"")).split(" ").filter(w=>w.length>1)}));return B}).catch(e=>{CT_O=null;throw e}));
+function ctPrefixo(x,y){let i=0;while(i<x.length&&i<y.length&&x[i]===y[i])i++;return i}
+const CT_SIN={revendedor:"comerciante",revendedora:"comerciante",vendedor:"comerciante",vendedora:"comerciante",lojista:"comerciante",dono:"proprietario",dona:"proprietario",pintora:"pintor",cabeleireira:"cabeleireiro",manicure:"manicure",pedreira:"pedreiro",motorista:"motorista",fabricante:"fabricacao",produtor:"producao",produtora:"producao"};
+function ctCasa(q,w){if(w===q)return 3;if(w.startsWith(q))return 2.5;if(w.length>=4&&q.startsWith(w))return 2;if(q.length>=4&&w.length>=4&&ctPrefixo(q,w)>=Math.max(5,Math.min(q.length,w.length)-3))return 2;return 0}
+function ctBuscar(B,txt){
+ const qs=ctNormB(txt).split(" ").filter(w=>w.length>1&&!CT_PARADA.has(w)).map(w=>CT_SIN[w]||w);if(!qs.length)return[];
+ const bonus={m:1,p:.8,c:0},R=[];
+ for(const o of B.L){let tot=0,ok=0;
+  for(const q of qs){let m=0;for(const w of o.t){const v=ctCasa(q,w);if(v>m)m=v}if(m){ok++;tot+=m}}
+  if(ok===qs.length||(qs.length>2&&ok>=qs.length-1))R.push({o,s:(ok===qs.length?10:0)+tot+bonus[o.f]-o.n.length/120+(ctNormB(o.n).startsWith(qs[0])?.5:0)})}
+ return R.sort((x,y)=>y.s-x.s).slice(0,8).map(x=>x.o)}
 function ctCalcular(D,inp){
- const a=ctAno(D,inp.ano),at=D.atividades.find(x=>x.id===inp.ativ)||D.atividades[0],fat=Math.max(0,inp.fat),compras=Math.min(fat,Math.max(0,inp.compras)),folha=Math.max(0,inp.folha);
+ let a=ctAno(D,inp.ano),at=D.atividades.find(x=>x.id===inp.ativ)||D.atividades[0];
+ if(inp.ocup)at=Object.assign({},at,{mei:ctMeiCod[inp.ocup.m||""]||null,nome:inp.ocup.n});
+ const fat=Math.max(0,inp.fat),compras=Math.min(fat,Math.max(0,inp.compras)),folha=Math.max(0,inp.folha);
  const L=[],av=[],lim=[];let erro=null,fora=false;
  if(!fat)return{L,av:["Informe o faturamento médio do mês."],lim,total:0,pct:0,erro:"sem faturamento"};
  const ano12=fat*12,sm=inp.sm;
@@ -6336,8 +6364,9 @@ function ctCalcular(D,inp){
   if(!at.mei)erro="Esta atividade não pode ser MEI (profissão regulamentada ou atividade fora da lista do MEI).";
   const M=ctMeiLim(D,a,at),cam=at.mei==="caminhoneiro",pi=cam?D.mei_das.inss_caminhoneiro:D.mei_das.inss;
   L.push({n:"INSS (aposentadoria)",v:sm*pi/100,nota:`${pi}% do salário mínimo (${ctR(sm)})`});
-  if(at.local==="icms"||at.mei==="comercio"||cam)L.push({n:"ICMS (estadual)",v:D.mei_das.icms,nota:"valor fixo"});
-  if(at.local==="iss"&&!cam)L.push({n:"ISS (municipal)",v:D.mei_das.iss,nota:"valor fixo"});
+  const meiIcms=at.mei==="comercio"||at.mei==="ambos"||cam,meiIss=(at.mei==="servicos"||at.mei==="ambos")&&!cam;
+  if(meiIcms)L.push({n:"ICMS (estadual)",v:D.mei_das.icms,nota:"valor fixo"});
+  if(meiIss)L.push({n:"ISS (municipal)",v:D.mei_das.iss,nota:"valor fixo"});
   L.forEach(x=>x.p=x.v/fat*100);
   lim.push({n:cam?"Limite do MEI caminhoneiro":"Limite do MEI no ano",v:M.limite,uso:ano12,fonte:M.fonte,nota:M.nota});
   if(ano12>M.limite)fora=true;
@@ -6395,7 +6424,7 @@ function ctLinhaTempo(D){const hoje=new Date().toISOString().slice(0,10);
 function rfCalculadora(el,D){
  const anoHoje=new Date().getFullYear(),anoPad=String(Math.max(+D.ano_padrao,anoHoje));
  let st={perfil:"simples",ativ:"construcao_mat",fat:55000,compras:0,folha:0,ano:ctAno(D,anoPad),uf:"SP",iss:5,icms:ICMS_UF.SP[0],sm:D.salario_minimo["2026"].valor,inssPlano:"20"};
- try{const s=JSON.parse(localStorage.getItem("ct_st")||"null");if(s&&D.atividades.some(a=>a.id===s.ativ))st=Object.assign(st,s,{ano:ctAno(D,Math.max(+s.ano||0,+anoPad))})}catch(_){}
+ try{const s=JSON.parse(localStorage.getItem("ct_st")||"null");if(s&&D.atividades.some(a=>a.id===s.ativ))st=Object.assign(st,s,{ocup:s.ocup&&D.atividades.some(a=>a.id===s.ocup.a)?s.ocup:null,ano:ctAno(D,Math.max(+s.ano||0,+anoPad))})}catch(_){}
  const opt=(v,t,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?" selected":""}>${esc(t)}</option>`;
  const anoOpt=D.anos.filter(a=>+a>=anoHoje).map(a=>{const q=ctQuando(a+"-01-01");return opt(a,`${a}${+a===anoHoje?" (este ano)":` · entra ${q.t}`}`,st.ano)}).join("");
  el.innerHTML=`<div class="panel"><h2>Calculadora de impostos <small>quanto sai por mês, imposto por imposto</small></h2>
@@ -6403,7 +6432,10 @@ function rfCalculadora(el,D){
  <div class="ct-perfis" role="radiogroup" aria-label="Tipo de contribuinte">${D.perfis.map(p=>`<button type="button" class="ct-pf${p.id===st.perfil?" on":""}" data-ctpf="${p.id}" role="radio" aria-checked="${p.id===st.perfil}"><b>${esc(p.nome)}</b><small>${esc(p.curto)}${p.desde?` · desde ${rfData(p.desde)}`:""}</small></button>`).join("")}</div>
  <p class="small" id="ctPfTxt" style="margin:10px 0 14px"></p>
  <div class="ct-form">
-  <label class="ct-f ct-f2"><span>Do que você trabalha</span><select id="ctAtiv" data-titulo="Atividade">${D.atividades.map(a=>opt(a.id,a.nome,st.ativ)).join("")}</select></label>
+  <div class="ct-f ct-f2 ct-busca"><span>Escreva a sua profissão ou o que a empresa faz</span>
+   <input id="ctBusca" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ctSug" placeholder="ex.: costureira, pedreiro, engenheiro civil, lava rápido, food truck…" value="">
+   <ul id="ctSug" class="ct-sug" role="listbox" hidden></ul><div id="ctOcup" class="ct-ocup" aria-live="polite"></div></div>
+  <label class="ct-f ct-f2"><span>Ramo de atividade <small class="muted">(muda sozinho quando você escolhe a profissão; ou escolha aqui)</small></span><select id="ctAtiv" data-titulo="Atividade">${D.atividades.map(a=>opt(a.id,a.nome,st.ativ)).join("")}</select></label>
   <label class="ct-f"><span>Ano das regras</span><select id="ctAno" data-titulo="Ano">${anoOpt}</select></label>
   <label class="ct-f"><span>Faturamento médio por mês (R$)</span><input id="ctFat" inputmode="decimal" value="${ctFmtIn(st.fat)}" placeholder="ex.: 55.000"></label>
   <label class="ct-f"><span>Compras e despesas do mês (R$)</span><input id="ctCompras" inputmode="decimal" value="${ctFmtIn(st.compras)}" placeholder="0"><em>dão crédito de ICMS, CBS e IBS; para o CPF, livro-caixa</em></label>
@@ -6453,9 +6485,30 @@ function rfCalculadora(el,D){
   const rb=$c("ctRfBtn");if(rb)rb.onclick=()=>ctReceita(D,st,R,$c("ctRfOut"));
  };
  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-ctpf]");if(!b)return;ev.preventDefault();st.perfil=b.dataset.ctpf;try{localStorage.setItem("ct_st",JSON.stringify(st))}catch(_){}pinta();if(b.tagName==="A")$c("ctRes").scrollIntoView({behavior:"smooth",block:"start"})});
- el.addEventListener("input",ev=>{if(ev.target.matches("input")){ler();pinta()}});
- el.addEventListener("change",ev=>{if(ev.target.id==="ctUF"){$c("ctIcms").value=ctFmtIn(ICMS_UF[ev.target.value][0])}if(ev.target.matches("select,input")){ler();pinta()}});
- pinta()}
+ el.addEventListener("input",ev=>{if(ev.target.id==="ctBusca")return;if(ev.target.matches("input")){ler();pinta()}});
+ el.addEventListener("change",ev=>{if(ev.target.id==="ctUF"){$c("ctIcms").value=ctFmtIn(ICMS_UF[ev.target.value][0])}if(ev.target.id==="ctBusca")return;if(ev.target.id==="ctAtiv"&&st.ocup){st.ocup=null;ocupPinta()}if(ev.target.matches("select,input")){ler();pinta()}});
+ // busca por profissão
+ const sug=$c("ctSug"),busca=$c("ctBusca");let achados=[],ativo=-1,B=null;
+ const rotMei=m=>({c:"MEI: comércio",s:"MEI: serviço",a:"MEI: comércio e serviço",k:"MEI caminhoneiro"}[m]||"");
+ const fonteTxt={m:"ocupação permitida ao MEI",c:"atividade da tabela CNAE",p:"profissão"};
+ function ocupPinta(){const o=st.ocup,box=$c("ctOcup");
+  if(!o){box.innerHTML="";return}
+  const at=D.atividades.find(x=>x.id===o.a);
+  box.innerHTML=`<div class="ct-chip"><div><b>${esc(o.n)}</b><br><small class="muted">CNAE ${esc(o.c.replace(/^(\d{4})(\d)(\d{2})$/,"$1-$2/$3"))} · calculado como <b>${esc(at?at.nome:o.a)}</b> · ${o.m?esc(rotMei(o.m)):"não pode ser MEI"}</small></div><button type="button" class="btn" id="ctOcupX" aria-label="Tirar a profissão escolhida">trocar</button></div>
+   <small class="muted">${o.m?"A tabela do MEI (Receita) lista esta ocupação.":"Esta atividade não está entre as ocupações permitidas ao MEI."} O enquadramento no anexo do Simples é uma aproximação pelo CNAE; confirme com o contador.</small>`;
+  $c("ctOcupX").onclick=()=>{st.ocup=null;busca.value="";ocupPinta();ler();pinta();busca.focus()}}
+ const fecha=()=>{sug.hidden=true;busca.setAttribute("aria-expanded","false");ativo=-1};
+ const escolhe=i=>{const o=achados[i];if(!o)return;st.ocup={n:o.n,c:o.c,a:o.a,m:o.m,f:o.f};$c("ctAtiv").value=o.a;busca.value="";fecha();ocupPinta();ler();pinta()};
+ const mostra=()=>{if(!achados.length){sug.innerHTML=busca.value.trim()?`<li class="ct-sug-vazio">Não achei. Tente outra palavra (ex.: "pintor", "salão", "mecânico") ou escolha o ramo na lista abaixo.</li>`:"";sug.hidden=!busca.value.trim();return}
+  sug.innerHTML=achados.map((o,i)=>`<li role="option" data-i="${i}" class="${i===ativo?"on":""}"><b>${esc(o.n)}</b><small>${esc(fonteTxt[o.f])}${o.m?" · "+esc(rotMei(o.m)):""} · CNAE ${esc(o.c.replace(/^(\d{4})(\d)(\d{2})$/,"$1-$2/$3"))}</small></li>`).join("");
+  sug.hidden=false;busca.setAttribute("aria-expanded","true")};
+ busca.addEventListener("input",async()=>{try{B=B||await ctOcup()}catch(e){sug.innerHTML=`<li class="ct-sug-vazio">A lista de profissões não carregou. Escolha o ramo na lista abaixo.</li>`;sug.hidden=false;return}
+  achados=ctBuscar(B,busca.value);ativo=-1;mostra()});
+ busca.addEventListener("keydown",ev=>{if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){if(!achados.length)return;ev.preventDefault();ativo=(ativo+(ev.key==="ArrowDown"?1:-1)+achados.length)%achados.length;mostra()}
+  else if(ev.key==="Enter"){ev.preventDefault();escolhe(ativo>=0?ativo:0)}else if(ev.key==="Escape")fecha()});
+ sug.addEventListener("mousedown",ev=>{const li=ev.target.closest("[data-i]");if(li){ev.preventDefault();escolhe(+li.dataset.i)}});
+ busca.addEventListener("blur",()=>setTimeout(fecha,120));
+ ocupPinta();pinta()}
 async function ctReceita(D,st,R,out){
  const C=D.cbs_ibs[R.ano],red=(R.ativ.red_cbs||0)/100,base=Math.max(0,st.fat-Math.min(st.fat,st.compras));
  out.innerHTML="Consultando a calculadora da Receita…";

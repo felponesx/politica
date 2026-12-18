@@ -103,3 +103,49 @@ def test_pagina_recusada_vira_503(monkeypatch):
 def test_json_valido(campo):
     d = json.loads(calculadora_tributos.ARQ.read_text(encoding="utf-8"))
     assert d[campo]
+
+
+# ---------- catálogo de profissões (busca por texto na calculadora) ----------
+def _ocup():
+    r = cli.get("/tributos/ocupacoes")
+    assert r.status_code == 200
+    return r.json()
+
+
+def test_ocupacoes_fontes_e_formato():
+    d = _ocup()
+    ativ = {a["id"] for a in _d()["atividades"]}
+    assert all(v.startswith("https://") for v in d["fontes"].values())
+    assert set(d["fontes"]) == {"m", "c", "p"}
+    for nome, cnae, a, mei, fonte, extra in d["itens"]:
+        assert nome and len(cnae) == 7 and cnae.isdigit()
+        assert a in ativ, (nome, a)
+        assert mei in ("", "c", "s", "a", "k") and fonte in d["fontes"]
+
+
+def test_ocupacoes_do_mei_do_anexo_xi():
+    d = _ocup()
+    mei = [i for i in d["itens"] if i[4] == "m"]
+    assert len(mei) >= 450                       # o Anexo XI tem 470 ocupações
+    assert all(i[3] for i in mei)                # toda ocupação da lista pode ser MEI
+    nomes = " ".join(i[0].lower() for i in mei)
+    for p in ("costureiro", "pedreiro", "sapateiro", "serralheiro", "borracheiro", "afiador" if False else "amolador"):
+        assert p in nomes
+    # caminhoneiro da Tabela B usa o limite próprio
+    assert any(i[3] == "k" for i in mei)
+
+
+def test_ocupacoes_profissoes_fora_do_mei_e_cnae():
+    d = _ocup()
+    por = {i[0]: i for i in d["itens"]}
+    assert por["Engenheiro civil"][2] == "engenharia" and por["Engenheiro civil"][3] == ""   # engenharia não é MEI
+    assert por["Advogado"][2] == "advocacia"
+    assert sum(1 for i in d["itens"] if i[4] == "c") > 1000                                    # subclasses da CNAE
+    # nada de banco, seguradora ou administração pública
+    assert not any(i[1][:2] in ("64", "65", "84") for i in d["itens"])
+
+
+def test_ocupacoes_servico_do_mei_vira_servico():
+    por = {i[0]: i for i in _ocup()["itens"] if i[4] == "m"}
+    costura = [i for n, i in por.items() if n.lower().startswith("costureiro(a) de roupas sob medida")][0]
+    assert costura[3] == "s" and costura[2] == "servicos"   # a tabela do MEI diz: só ISS

@@ -25,6 +25,16 @@ def tributos_calculadora():
     return d
 
 
+@router.get("/tributos/ocupacoes")
+def tributos_ocupacoes():
+    """Profissões e atividades para a calculadora: ocupações permitidas ao MEI (Anexo XI da Resolução CGSN 140), subclasses da CNAE do IBGE e profissões comuns ligadas a uma subclasse.
+    Cada item: [nome, CNAE, atividade da calculadora, MEI (c comércio, s serviços, a ambos, k caminhoneiro, vazio = não pode), fonte (m, c, p), palavras extras de busca]."""
+    d = calculadora_tributos.ocupacoes()
+    if d is None:
+        raise HTTPException(404, "Sem dados. Rode: python -m scripts.ocupacoes_calc")
+    return d
+
+
 @router.get("/tributos/receita/aliquotas")
 def tributos_receita_aliquotas(data: str = Query(..., description="AAAA-MM-DD"), uf: int | None = Query(None, ge=11, le=53, description="código IBGE do estado"),
                                municipio: int | None = Query(None, ge=1000000, le=9999999, description="código IBGE do município")):

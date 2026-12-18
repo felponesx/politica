@@ -89,6 +89,10 @@ ATIVIDADES = [
      "nota": "No Simples, a advocacia fica no Anexo IV: o INSS da empresa é pago fora do DAS."},
     {"id": "contabilidade", "nome": "Contabilidade", "anexo": "III", "mei": None, "irpj": 32, "csll": 32, "local": "iss", "red_cbs": 30},
     {"id": "educacao", "nome": "Escola, curso e ensino", "anexo": "III", "mei": "servicos", "irpj": 32, "csll": 32, "local": "iss", "red_cbs": 60},
+    {"id": "limpeza_vigilancia", "nome": "Limpeza, conservação e vigilância", "anexo": "IV", "mei": None, "irpj": 32, "csll": 32, "local": "iss", "red_cbs": 0,
+     "nota": "No Simples, limpeza, conservação e vigilância ficam no Anexo IV (LC 123, art. 18, § 5º-C): o INSS da empresa (20% da folha e o RAT) é pago fora do DAS."},
+    {"id": "profissional", "nome": "Publicidade, design, consultoria e outros serviços profissionais", "anexo": "V/III", "mei": None, "irpj": 32, "csll": 32, "local": "iss", "red_cbs": 0,
+     "nota": "O anexo (V ou III, pelo Fator R) e a redução de CBS/IBS dependem do serviço exato; esta é uma aproximação. Confirme o seu CNAE com o contador."},
 ]
 
 # ---------- regras que mudam por ano ----------

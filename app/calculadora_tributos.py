@@ -17,6 +17,7 @@ import httpx
 from app.config import settings
 
 ARQ = Path(__file__).resolve().parent / "dados" / "calculadora_tributos.json"
+ARQ_OCUP = Path(__file__).resolve().parent / "dados" / "ocupacoes_tributos.json"
 _CACHE: dict[str, tuple[float, object]] = {}
 CACHE_SEG = 3600
 TIMEOUT = 15.0
@@ -39,6 +40,22 @@ def _dados() -> dict | None:
 
 def recarregar() -> None:
     _dados.cache_clear()
+    _ocupacoes.cache_clear()
+
+
+@lru_cache(maxsize=1)
+def _ocupacoes() -> dict | None:
+    if not ARQ_OCUP.exists():
+        return None
+    d = json.loads(ARQ_OCUP.read_text(encoding="utf-8"))
+    ativ = {a["id"] for a in (regras() or {}).get("atividades", [])}
+    d["itens"] = [i for i in d["itens"] if i[2] in ativ and i[4] in d["fontes"]]  # só o que a calculadora sabe calcular
+    return d
+
+
+def ocupacoes() -> dict | None:
+    """Catálogo de profissões e atividades (MEI Anexo XI, CNAE do IBGE): [nome, cnae, atividade, mei, fonte, palavras extras]."""
+    return _ocupacoes()
 
 
 def regras() -> dict | None:
