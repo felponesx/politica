@@ -20,7 +20,7 @@ def _d():
 def test_rota_e_anos():
     d = _d()
     assert d["anos"][0] == "2026" and d["anos"][-1] == "2033"
-    assert {p["id"] for p in d["perfis"]} == {"nano", "pfae", "mei", "simples", "presumido"}
+    assert {p["id"] for p in d["perfis"]} == {"nano", "pfae", "mei", "simples", "presumido", "real"}
     assert all(p["fonte"].startswith("https://") for p in d["perfis"])
     assert all(x["fonte"].startswith("https://") for x in d["linha"] + d["sem_data"])
 
@@ -149,3 +149,12 @@ def test_ocupacoes_servico_do_mei_vira_servico():
     por = {i[0]: i for i in _ocup()["itens"] if i[4] == "m"}
     costura = [i for n, i in por.items() if n.lower().startswith("costureiro(a) de roupas sob medida")][0]
     assert costura[3] == "s" and costura[2] == "servicos"   # a tabela do MEI diz: só ISS
+
+
+def test_lucro_real_regras():
+    d = _d()
+    r = d["real"]
+    assert r["pis"] == 1.65 and r["cofins"] == 7.6
+    assert all(u.startswith("https://") for u in r["fontes"].values())
+    assert d["presumido"]["limite"] == 78000000
+    assert "não é calculado" not in next(p for p in d["perfis"] if p["id"] == "presumido")["texto"]

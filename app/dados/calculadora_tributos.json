@@ -46,8 +46,15 @@
    "id": "presumido",
    "nome": "Empresa no lucro presumido",
    "curto": "Empresa média ou grande",
-   "texto": "Imposto de renda e CSLL sobre um lucro presumido (percentual fixo do faturamento), mais os tributos sobre o faturamento e os encargos da folha. Pode optar quem fatura até R$ 78 milhões por ano. O lucro real (obrigatório acima disso) depende do lucro de verdade e não é calculado aqui.",
+   "texto": "Imposto de renda e CSLL sobre um lucro presumido (percentual fixo do faturamento), mais os tributos sobre o faturamento e os encargos da folha. Pode optar quem fatura até R$ 78 milhões por ano; acima disso o lucro real é obrigatório.",
    "fonte": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"
+  },
+  {
+   "id": "real",
+   "nome": "Empresa no lucro real",
+   "curto": "Empresa grande (ou com lucro pequeno)",
+   "texto": "Imposto de renda e CSLL sobre o lucro de verdade da empresa (receitas menos custos e despesas), PIS e Cofins não cumulativos com crédito das compras (até 2026; depois CBS e IBS, também com crédito), ICMS ou ISS e os encargos da folha. É obrigatório acima de R$ 78 milhões por ano e para bancos, seguradoras e outras atividades da lei; qualquer empresa pode optar. Informe o lucro: sem ele o imposto de renda e a CSLL não têm como ser calculados.",
+   "fonte": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
   }
  ],
  "atividades": [
@@ -3731,6 +3738,18 @@
    "limite": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
   },
   "limite": 78000000
+ },
+ "real": {
+  "pis": 1.65,
+  "cofins": 7.6,
+  "pis_cofins_ate": "2026-12-31",
+  "fontes": {
+   "pis": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10637.htm",
+   "cofins": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm",
+   "obrigatoriedade": "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm",
+   "irpj_csll": "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"
+  },
+  "texto": "Lucro real: PIS de 1,65% e Cofins de 7,6% sobre o faturamento menos o crédito das compras (até 2026); IRPJ de 15% (mais 10% sobre o lucro acima de R$ 20 mil por mês) e CSLL de 9% sobre o lucro real. A presunção do lucro (e o aumento da LC 224 e LC 239) não vale aqui."
  },
  "iss": {
   "min": 2,

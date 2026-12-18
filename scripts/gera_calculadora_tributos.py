@@ -38,6 +38,8 @@ F_SENADO_CBS = ("https://www12.senado.leg.br/noticias/materias/2026/12/09/"
                 "senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027")
 F_L9249 = "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm"
 F_L9718 = "https://www.planalto.gov.br/ccivil_03/leis/l9718compilada.htm"
+F_L10637 = "https://www.planalto.gov.br/ccivil_03/leis/2002/l10637.htm"
+F_L10833 = "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm"
 F_L8212 = "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm"
 F_LC116 = PL + "lcp116.htm"
 F_RECEITA_CALC = "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular"
@@ -61,8 +63,12 @@ PERFIS = [
      "fonte": F_LC123},
     {"id": "presumido", "nome": "Empresa no lucro presumido", "curto": "Empresa média ou grande",
      "texto": "Imposto de renda e CSLL sobre um lucro presumido (percentual fixo do faturamento), mais os tributos sobre o faturamento e os encargos da folha. "
-              "Pode optar quem fatura até R$ 78 milhões por ano. O lucro real (obrigatório acima disso) depende do lucro de verdade e não é calculado aqui.",
+              "Pode optar quem fatura até R$ 78 milhões por ano; acima disso o lucro real é obrigatório.",
      "fonte": F_L9249},
+    {"id": "real", "nome": "Empresa no lucro real", "curto": "Empresa grande (ou com lucro pequeno)",
+     "texto": "Imposto de renda e CSLL sobre o lucro de verdade da empresa (receitas menos custos e despesas), PIS e Cofins não cumulativos com crédito das compras (até 2026; depois CBS e IBS, também com crédito), ICMS ou ISS e os encargos da folha. "
+              "É obrigatório acima de R$ 78 milhões por ano e para bancos, seguradoras e outras atividades da lei; qualquer empresa pode optar. Informe o lucro: sem ele o imposto de renda e a CSLL não têm como ser calculados.",
+     "fonte": F_L9718},
 ]
 
 # ---------- atividades ----------
@@ -155,6 +161,13 @@ PRESUMIDO = {
     "limite": 78000000,
 }
 
+# Lucro real: PIS e Cofins não cumulativos (até 2026) com crédito das compras; IRPJ e CSLL sobre o lucro informado (mesmas alíquotas do presumido)
+REAL = {
+    "pis": 1.65, "cofins": 7.6, "pis_cofins_ate": "2026-12-31",
+    "fontes": {"pis": F_L10637, "cofins": F_L10833, "obrigatoriedade": F_L9718, "irpj_csll": F_L9249},
+    "texto": "Lucro real: PIS de 1,65% e Cofins de 7,6% sobre o faturamento menos o crédito das compras (até 2026); IRPJ de 15% (mais 10% sobre o lucro acima de R$ 20 mil por mês) e CSLL de 9% sobre o lucro real. A presunção do lucro (e o aumento da LC 224 e LC 239) não vale aqui.",
+}
+
 ISS = {"min": 2, "max": 5, "fonte": F_LC116, "texto": "ISS: de 2% a 5%, conforme o município e o serviço (LC 116/2003). Confira a do seu município."}
 
 # ---------- linha do tempo (o que entra e quando) ----------
@@ -224,10 +237,10 @@ def montar(com_receita: bool = False) -> dict:
         "anos": [str(a) for a in range(2026, 2034)],
         "ano_padrao": "2027",
         "aviso": "Estimativa para ter uma ideia do peso dos impostos. Não substitui o contador: ICMS e ISS dependem do estado, do município e dos créditos de cada compra; "
-                 "o lucro real não é calculado; valores \"a fixar\" ainda não foram definidos em lei e ficam fora do total.",
+                 "no lucro real o imposto de renda depende do lucro que você informa; valores \"a fixar\" ainda não foram definidos em lei e ficam fora do total.",
         "perfis": PERFIS, "atividades": ATIVIDADES, "mei": MEI, "mei_caminhoneiro": MEI_CAMINHONEIRO, "mei_das": MEI_DAS,
         "salario_minimo": SALARIO_MINIMO, "simples": SIMPLES, "simples_anexos": sa, "cbs_ibs": CBS_IBS, "icms_iss_fracao": ICMS_ISS_FRACAO,
-        "ir_mensal": IR_MENSAL, "inss_ci": INSS_CI, "presumido": PRESUMIDO, "iss": ISS, "linha": LINHA, "sem_data": SEM_DATA,
+        "ir_mensal": IR_MENSAL, "inss_ci": INSS_CI, "presumido": PRESUMIDO, "real": REAL, "iss": ISS, "linha": LINHA, "sem_data": SEM_DATA,
         "receita_calculadora": {"regime_regular": F_RECEITA_CALC, "simples": F_RECEITA_CALC_SN, "api": RECEITA_API,
                                 "texto": "A Receita Federal publica a calculadora oficial da CBS e do IBS como código aberto (licença MIT) e uma versão on-line de testes. "
                                          "O servidor BRASIL+ consulta essa API (GET /tributos/receita/aliquotas); com o programa da Receita rodando no PC, aponte RECEITA_CALC_URL para ele."},
