@@ -1,5 +1,5 @@
 """Registro de todas as tarefas de coleta (usado pela CLI e pela API)."""
-from app.collectors import (coletor_externo, censo_escolar, oportunidades, concursos_estaduais, stj, tse_relatorias, saude_mun,
+from app.collectors import (gemini_verificar, coletor_externo, censo_escolar, oportunidades, concursos_estaduais, stj, tse_relatorias, saude_mun,
                              ibge_malha, osm_pbf, osm_malha, prodes_mata, mapbiomas, escandalos_fila, inep_censo_ies,
                              caged_estoque, reforma, caged, querido_diario, transito, tse_doadores, inep_igc, prf,
                              servidores, orientacoes, queimadas, ibama, trabalho_escravo, renuncia, anac, cpis, anp,
@@ -127,6 +127,7 @@ _TAREFAS_BRUTAS = {
     "bcb-scr-estados": bcb_scr.coletar_scr_uf,                         # ano (mês mais recente do SCR.data)
     "saude-ubs": saude.coletar_ubs,                                    # Unidades Básicas de Saúde por município (CNES)
     "saude-mais-medicos": saude.coletar_mais_medicos,                  # vagas do Mais Médicos por município
+    "gemini-verificar": gemini_verificar.coletar_gemini_verificar,   # pasta, limite, modelo: sugestões da cópia (só leitura dos dados)
     "saude-datasus": datasus.coletar_saude_datasus,                    # leitos, UTI, médicos e mortalidade infantil por estado (TabNet)
     "saude-leitos-municipios": saude_mun.coletar_leitos_municipios,    # anos=AAAA,AAAA: leitos existentes, SUS e UTI por município (CNES, arquivo anual)
     "saude-vacinacao": saude_mun.coletar_vacinacao,                    # cobertura vacinal oficial do PNI por município e série por estado (TabNet, até 2022)
