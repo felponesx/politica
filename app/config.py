@@ -5,12 +5,26 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     database_url: str = "sqlite:///./brasilplus.db"
+    # Conexão de ESCRITA, usada só pelo cadastro de fontes (rotas com X-Admin-Token). Vazia = sem escrita pela API.
+    # O resto da API continua com o usuário só de leitura.
+    database_url_escrita: str = ""
+    sqlite_wal: bool = False             # SQLITE_WAL=true: modo WAL (executável de um processo só: a API lê enquanto as coletas gravam)
     transparencia_api_key: str = ""
     mapbiomas_email: str = ""           # MAPBIOMAS_EMAIL / MAPBIOMAS_SENHA: conta da plataforma MapBiomas Alerta (login da API); só no servidor, nunca no site nem no repositório
     mapbiomas_senha: str = ""
     tomtom_api_key: str = ""            # TOMTOM_API_KEY: só no servidor, nunca no site
     tomtom_limite_dia: int = 2000       # franquia gratuita do TomTom: 2.500 chamadas por dia
     admin_token: str = "troque-este-token"
+    sentry_dsn: str = ""                 # SENTRY_DSN: envio de erros do servidor ao Sentry. Vazio = desligado. Nunca vai ao navegador.
+    cpf_pepper: str = ""                 # CPF_PEPPER: chave secreta do código do CPF (HMAC). Sem ela não há cadastro (falha fechada). Só no servidor.
+    sessao_dias: int = 30                # validade do login (cookie bp_sessao)
+    google_client_id: str = ""           # GOOGLE_CLIENT_ID: cliente OAuth (Aplicativo da Web) do Google Cloud. Vazio = botão do Google desligado.
+    admin_teste_email: str = "admin"     # ADMIN_TESTE_EMAIL: e-mail da conta de teste (ex.: o seu). Fica no servidor, nunca no código.
+    admin_teste_senha: str = "admin"     # ADMIN_TESTE_SENHA: senha da conta de teste. Fica no servidor, nunca no código.
+    admin_padrao: bool = False           # ADMIN_PADRAO: conta de teste admin/admin (true só no .env do PC/desenvolvimento), e só enquanto não houver outro administrador.
+    setup_admin_token: str = ""          # SETUP_ADMIN_TOKEN: chave (32+ caracteres) para a página /admin/configurar, que torna admin uma conta já criada. Vazio = página desligada. Apague depois de usar.
+    admin_emails: str = ""               # ADMIN_EMAILS: e-mails (separados por vírgula) que viram administradores ao entrar. Só no servidor.
+    expor_docs: bool = True              # /docs, /redoc e /openapi.json; desligue em produção (EXPOR_DOCS=false)
     # CSV "Arrecadação por Estado" da Receita Federal (dataset "Resultado da Arrecadação" no dados.gov.br).
     # Se o link mudar, troque aqui ou baixe o arquivo e use arquivo_local=...
     receita_arrecadacao_url: str = "https://www.gov.br/receitafederal/dados/arrecadacao-estado.csv"
@@ -65,8 +79,12 @@ class Settings(BaseSettings):
     perplexity_preset: str = "low"
     perplexity_limite_dia: int = 300     # perguntas por dia (0 = sem limite)
     perplexity_busca_limite_dia: int = 1000  # buscas por dia na Search API, POST /busca/web (0 = sem limite)
+    gemini_api_key: str = ""             # organizador de links (POST /organizar); sem chave usa só a regra local
+    gemini_model: str = "gemini-3.5-flash-lite"
     http_timeout: float = 60.0
     http_retries: int = 4
+    # Calculadora oficial da CBS e do IBS (Receita Federal, código aberto). Padrão: versão on-line de testes; com o programa da Receita no PC: http://127.0.0.1:8080/api/calculadora
+    receita_calc_url: str = "https://piloto-cbs.tributos.gov.br/servico/calculadora-consumo/api/calculadora"
 
 
 settings = Settings()

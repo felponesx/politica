@@ -4,9 +4,9 @@ Dados legislativos (Câmara e Senado) têm tabelas próprias.
 As demais fontes entram primeiro em `registros` (staging com JSON bruto + campos-chave),
 para depois serem normalizadas em tabelas específicas conforme as telas exigirem.
 """
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
-from sqlalchemy import (JSON, BigInteger, Date, DateTime, Float, ForeignKey, Index, Integer, LargeBinary, String, Text,
+from sqlalchemy import (JSON, BigInteger, Boolean, Date, DateTime, Float, ForeignKey, Index, Integer, LargeBinary, String, Text,
                         UniqueConstraint, func, text)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -529,3 +529,121 @@ class CacheIa(Base):
     chave: Mapped[str] = mapped_column(String(64), primary_key=True)  # sha256 da pergunta
     valor: Mapped[str] = mapped_column(Text)                          # JSON da resposta
     expira: Mapped[int] = mapped_column(Integer, index=True)
+
+
+def agora_utc() -> datetime:
+    """Hora UTC sem fuso (o banco guarda assim)."""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+class Conta(Base):
+    """Conta de pessoa para votar nas leis. Senha só como hash (scrypt); CPF só como código HMAC (nunca em texto)."""
+    __tablename__ = "contas"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(254), unique=True)
+    senha_hash: Mapped[str | None] = mapped_column(String(200))  # vazio nas contas que entram só pelo Google
+    google_sub: Mapped[str | None] = mapped_column(String(64), unique=True)  # id da conta Google (claim "sub")
+    papel: Mapped[str] = mapped_column(String(12), default="usuario")       # "usuario" ou "admin"
+    cpf_codigo: Mapped[str] = mapped_column(String(64), unique=True)  # HMAC-SHA256(CPF_PEPPER, CPF): impede duas contas com o mesmo CPF
+    nome: Mapped[str] = mapped_column(String(120))
+    criada_em: Mapped[datetime] = mapped_column(DateTime, default=agora_utc)
+    termos_versao: Mapped[str | None] = mapped_column(String(20))   # versão dos termos aceitos no cadastro
+    termos_aceitos_em: Mapped[datetime | None] = mapped_column(DateTime)
+    # perfil (opcional, a pessoa completa em "Minha conta"; ver app/contas.py PERFIL_CAMPOS)
+    data_nascimento: Mapped[date | None] = mapped_column(Date)
+    uf: Mapped[str | None] = mapped_column(String(2))
+    cidade: Mapped[str | None] = mapped_column(String(80))
+    interesses: Mapped[str | None] = mapped_column(String(300))  # chaves separadas por vírgula
+    # acesso ao painel de coletas (app/painel_acesso.py): conta bloqueada não entra; permissões por seção sobrepõem o padrão do papel
+    bloqueada: Mapped[bool] = mapped_column(default=False, server_default="0")
+    permissoes: Mapped[dict | None] = mapped_column(JSON)
+
+
+class Sessao(Base):
+    __tablename__ = "sessoes"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    conta_id: Mapped[int] = mapped_column(ForeignKey("contas.id", ondelete="CASCADE"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)  # SHA-256 do token do cookie; o token em si não é guardado
+    expira_em: Mapped[datetime] = mapped_column(DateTime, index=True)
+
+
+class VotoLei(Base):
+    """Voto de uma conta numa lei (aprovo, nao_aprovo, indeferido). Uma linha por conta e lei: quem muda o voto substitui o anterior."""
+    __tablename__ = "votos_lei"
+    __table_args__ = (UniqueConstraint("conta_id", "proposicao_id"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    conta_id: Mapped[int] = mapped_column(ForeignKey("contas.id", ondelete="CASCADE"), index=True)
+    proposicao_id: Mapped[int] = mapped_column(ForeignKey("proposicoes.id", ondelete="CASCADE"), index=True)
+    opcao: Mapped[str] = mapped_column(String(12))
+    atualizado_em: Mapped[datetime] = mapped_column(DateTime, default=agora_utc)
+
+
+class FonteCadastrada(Base):
+    """Fonte cadastrada pela tela (sem git). O coletor do PC lê esta lista pela API e capta no intervalo escolhido."""
+    __tablename__ = "fontes_cadastradas"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    nome: Mapped[str] = mapped_column(String(64), unique=True)
+    produto: Mapped[str] = mapped_column(String(60), default="BRASIL+")
+    url: Mapped[str] = mapped_column(String(500))
+    intervalo_min: Mapped[int] = mapped_column(Integer, default=1440)
+    formato: Mapped[str] = mapped_column(String(10))
+    campos: Mapped[dict] = mapped_column(JSON)   # tipo, chave, valor, titulo, uf, data, lista, dados
+    permitir_pessoas: Mapped[bool] = mapped_column(default=False)
+    ativa: Mapped[bool] = mapped_column(default=True)
+    criada_em: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+    atualizada_em: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+class Oportunidade(Base):
+    """Cursos, eventos e concursos. Entram por cadastro (token) e ficam pendentes até uma aprovação; só o aprovado aparece ao público."""
+    __tablename__ = "oportunidades"
+    __table_args__ = (UniqueConstraint("tipo", "link", name="uq_oportunidade_tipo_link"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    tipo: Mapped[str] = mapped_column(String(12), index=True)  # curso | evento | concurso
+    titulo: Mapped[str] = mapped_column(String(300))
+    orgao: Mapped[str | None] = mapped_column(String(200))
+    uf: Mapped[str | None] = mapped_column(String(2), index=True)
+    cidade: Mapped[str | None] = mapped_column(String(120))
+    data_inicio: Mapped[date | None] = mapped_column(Date)
+    data_fim: Mapped[date | None] = mapped_column(Date)
+    inscricoes_ate: Mapped[date | None] = mapped_column(Date)
+    link: Mapped[str] = mapped_column(String(500))
+    fonte: Mapped[str | None] = mapped_column(String(200))
+    status: Mapped[str] = mapped_column(String(12), default="pendente", index=True)  # pendente | aprovado | rejeitado
+    criada_em: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc).replace(tzinfo=None))
+    aprovada_em: Mapped[datetime | None] = mapped_column(DateTime)
+class Midia(Base):
+    """Foto enviada pelo administrador (guardada no banco, até 3 MB). Serve as capas e imagens das publicações."""
+    __tablename__ = "midias"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome: Mapped[str] = mapped_column(String(120))
+    tipo: Mapped[str] = mapped_column(String(20))  # image/jpeg, image/png, image/webp
+    tamanho: Mapped[int] = mapped_column(Integer)
+    dados: Mapped[bytes] = mapped_column(LargeBinary)
+    criada_em: Mapped[datetime] = mapped_column(DateTime, default=agora_utc)
+
+
+class Publicacao(Base):
+    """Notícia ou publicação própria do BRASIL+ (escrita pelo administrador). Só aparece no site quando 'publicada' é verdadeiro."""
+    __tablename__ = "publicacoes"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    slug: Mapped[str] = mapped_column(String(160), unique=True)
+    titulo: Mapped[str] = mapped_column(String(200))
+    resumo: Mapped[str | None] = mapped_column(String(400))
+    corpo: Mapped[str] = mapped_column(Text)            # texto puro; linha em branco separa parágrafos
+    categoria: Mapped[str] = mapped_column(String(40), default="noticia")
+    capa_midia_id: Mapped[int | None] = mapped_column(ForeignKey("midias.id", ondelete="SET NULL"))
+    capa_url: Mapped[str | None] = mapped_column(String(500))  # ou um link https de imagem
+    video_url: Mapped[str | None] = mapped_column(String(300))  # só YouTube ou Vimeo, guardado como link de incorporação
+    fonte: Mapped[str | None] = mapped_column(String(300))
+    publicada: Mapped[bool] = mapped_column(Boolean, default=False)
+    publicada_em: Mapped[datetime | None] = mapped_column(DateTime)
+    criada_em: Mapped[datetime] = mapped_column(DateTime, default=agora_utc)
+    atualizada_em: Mapped[datetime] = mapped_column(DateTime, default=agora_utc)
+

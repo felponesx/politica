@@ -1,0 +1,3765 @@
+{
+"fonte": "https://www8.receita.fazenda.gov.br/simplesnacional/arquivos/manual/anexo_xi.pdf",
+"itens": [
+{
+"ocupacao": "ABATEDOR(A) DE AVES COM COMERCIALIZAÇÃO DO PRODUTO",
+"cnae": "4724-5/00",
+"desc": "COMÉRCIO VAREJISTA DE HORTIFRUTIGRANJEIROS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ACABADOR(A) DE CALÇADOS",
+"cnae": "1531-9/02",
+"desc": "ACABAMENTO DE CALÇADOS DE COURO SOB CONTRATO",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "AÇOUGUEIRO(A)",
+"cnae": "4722-9/01",
+"desc": "COMÉRCIO VAREJISTA DE CARNES - AÇOUGUES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ADESTRADOR(A) DE ANIMAIS",
+"cnae": "9609-2/07",
+"desc": "ALOJAMENTO DE ANIMAIS DOMÉSTICOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ADESTRADOR(A) DE CÃES DE GUARDA",
+"cnae": "8011-1/02",
+"desc": "SERVIÇOS DE ADESTRAMENTO DE CÃES DE GUARDA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "AGENTE DE CORREIO FRANQUEADO E PERMISSIONÁRIO",
+"cnae": "5310-5/02",
+"desc": "ATIVIDADES DE FRANQUEADAS DO CORREIO NACIONAL",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "AGENTE DE VIAGENS",
+"cnae": "7911-2/00",
+"desc": "AGÊNCIAS DE VIAGENS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "AGENTE FUNERÁRIO",
+"cnae": "9603-3/04",
+"desc": "SERVIÇOS DE FUNERÁRIAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "AGENTE MATRIMONIAL",
+"cnae": "9609-2/02",
+"desc": "AGÊNCIAS MATRIMONIAIS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ALFAIATE",
+"cnae": "1412-6/02",
+"desc": "CONFECÇÃO SOB MEDIDA DE PEÇAS DO VESTUÁRIO, EXCETO ROUPAS ÍNTIMAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "AMOLADOR(A) DE ARTIGOS DE CUTELARIA",
+"cnae": "9529-1/99",
+"desc": "REPARAÇÃO E MANUTENÇÃO DE OUTROS OBJETOS E EQUIPAMENTOS PESSOAIS E DOMÉSTICOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ANIMADOR(A) DE FESTAS",
+"cnae": "9329-8/99",
+"desc": "OUTRAS ATIVIDADES DE RECREAÇÃO E LAZER NÃO ESPECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ANTIQUÁRIO(A)",
+"cnae": "4785-7/01",
+"desc": "COMÉRCIO VAREJISTA DE ANTIGUIDADES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "APICULTOR(A)",
+"cnae": "0159-8/01",
+"desc": "APICULTURA",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "APURADOR(A), COLETOR(A) E FORNECEDOR(A) DE RECORTES DE MATÉRIAS PUBLICADAS EM JORNAIS E REVISTAS",
+"cnae": "6399-2/00",
+"desc": "OUTRAS ATIVIDADES DE PRESTAÇÃO DE SERVIÇOS DE INFORMAÇÃO NÃO ESPECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ARMADOR(A) DE FERRAGENS NA CONSTRUÇÃO CIVIL",
+"cnae": "2599-3/01",
+"desc": "SERVIÇOS DE CONFECÇÃO DE ARMAÇÕES METÁLICAS PARA A CONSTRUÇÃO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) DE BIJUTERIAS",
+"cnae": "3212-4/00",
+"desc": "FABRICAÇÃO DE BIJUTERIAS E ARTEFATOS SEMELHANTES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM BORRACHA",
+"cnae": "2219-6/00",
+"desc": "FABRICAÇÃO DE ARTEFATOS DE BORRACHA NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM CERÂMICA",
+"cnae": "2349-4/99",
+"desc": "FABRICAÇÃO DE PRODUTOS CERÂMICOS NÃO REFRATÁRIOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM CIMENTO",
+"cnae": "2330-3/99",
+"desc": "FABRICAÇÃO DE OUTROS ARTEFATOS E PRODUTOS DE CONCRETO, CIMENTO, FIBROCIMENTO, GESSO E MATERIAIS SEMELHANTES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM CORTIÇA, BAMBU E AFINS",
+"cnae": "1629-3/02",
+"desc": "FABRICAÇÃO DE ARTEFATOS DIVERSOS DE CORTIÇA, BAMBU, PALHA, VIME E OUTROS MATERIAIS TRANÇADOS, EXCETO MÓVEIS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM COURO",
+"cnae": "1529-7/00",
+"desc": "FABRICAÇÃO DE ARTEFATOS DE COURO NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM GESSO",
+"cnae": "2330-3/99",
+"desc": "FABRICAÇÃO DE OUTROS ARTEFATOS E PRODUTOS DE CONCRETO, CIMENTO, FIBROCIMENTO, GESSO E MATERIAIS SEMELHANTES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM LOUÇAS, VIDRO E CRISTAL",
+"cnae": "2399-1/01",
+"desc": "DECORAÇÃO, LAPIDAÇÃO, GRAVAÇÃO, VITRIFICAÇÃO E OUTROS TRABALHOS EM CERÂMICA, LOUÇA, VIDRO E CRISTAL",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM MADEIRA",
+"cnae": "1629-3/01",
+"desc": "FABRICAÇÃO DE ARTEFATOS DIVERSOS DE MADEIRA, EXCETO MÓVEIS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM MÁRMORE, GRANITO, ARDÓSIA E OUTRAS PEDRAS",
+"cnae": "2391-5/03",
+"desc": "APARELHAMENTO DE PLACAS E EXECUÇÃO DE TRABALHOS EM MÁRMORE, GRANITO, ARDÓSIA E OUTRAS PEDRAS",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM METAIS",
+"cnae": "2599-3/99",
+"desc": "FABRICAÇÃO DE OUTROS PRODUTOS DE METAL NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM METAIS PRECIOSOS",
+"cnae": "3211-6/02",
+"desc": "FABRICAÇÃO DE ARTEFATOS DE JOALHERIA E OURIVESARIA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM OUTROS MATERIAIS",
+"cnae": "3299-0/99",
+"desc": "FABRICAÇÃO DE PRODUTOS DIVERSOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM PAPEL",
+"cnae": "1749-4/00",
+"desc": "FABRICAÇÃO DE PRODUTOS DE PASTAS ULÓSICAS, PAPEL, CARTOLINA, PAPEL-CARTÃO E ELÃO ONDULADO NÃO ESPECIFICADOS ERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM PLÁSTICO",
+"cnae": "2229-3/99",
+"desc": "FABRICAÇÃO DE ARTEFATOS DE MATERIAL PLÁSTICO A OUTROS USOS NÃO ESPECIFICADOS ERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO(Ã) EM VIDRO",
+"cnae": "2319-2/00",
+"desc": "FABRICAÇÃO DE ARTIGOS DE VIDRO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ARTESÃO TÊXTIL",
+"cnae": "1359-6/00",
+"desc": "FABRICAÇÃO DE OUTROS PRODUTOS TÊXTEIS NÃO ECIFICADOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ASTRÓLOGO(A)",
+"cnae": "9609-2/99",
+"desc": "OUTRAS ATIVIDADES DE SERVIÇOS PESSOAIS NÃO ECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "AZULEJISTA",
+"cnae": "4330-4/05",
+"desc": "APLICAÇÃO DE REVESTIMENTOS E DE RESINAS EM ERIORES E EXTERIORES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "BALEIRO(A)",
+"cnae": "4721-1/04",
+"desc": "COMÉRCIO VAREJISTA DE DOCES, BALAS, BOMBONS E ELHANTES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "BANHISTA DE ANIMAIS DOMÉSTICOS",
+"cnae": "9609-2/08",
+"desc": "HIGIENE E EMBELEZAMENTO DE ANIMAIS DOMÉSTICOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "BARBEIRO",
+"cnae": "9602-5/01",
+"desc": "CABELEIREIROS, MANICURE E PEDICURE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "BARQUEIRO(A)",
+"cnae": "5099-8/99",
+"desc": "OUTROS TRANSPORTES AQUAVIÁRIOS NÃO ECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "BARRAQUEIRO(A)",
+"cnae": "4712-1/00",
+"desc": "COMÉRCIO VAREJISTA DE MERCADORIAS EM GERAL, COM PREDOMINÂNCIA DE PRODUTOS ALIMENTÍCIOS - MINIMERCADOS, MERCEARIAS E ARMAZÉNS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "BENEFICIADOR(A) DE CASTANHA",
+"cnae": "1031-7/00",
+"desc": "FABRICANTE DE CONSERVAS DE FRUTAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "BIKEBOY (CICLISTA MENSAGEIRO)",
+"cnae": "5320-2/02",
+"desc": "SERVIÇOS DE ENTREGA RÁPIDA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "BIKE PROPAGANDISTA",
+"cnae": "7319-0/99",
+"desc": "OUTRAS ATIVIDADES DE PUBLICIDADE NÃO ESPECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "BOLACHEIRO(A)/BISCOITEIRO(A)",
+"cnae": "1092-9/00",
+"desc": "FABRICAÇÃO DE BISCOITOS E BOLACHAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "BOMBEIRO(A) HIDRÁULICO",
+"cnae": "4322-3/01",
+"desc": "INSTALAÇÕES HIDRÁULICAS, SANITÁRIAS E DE GÁS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "BONELEIRO(A) (FABRICANTE DE BONÉS)",
+"cnae": "1414-2/00",
+"desc": "FABRICAÇÃO DE ACESSÓRIOS DO VESTUÁRIO, EXCETO PARA SEGURANÇA E PROTEÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "BORDADEIRO(A)",
+"cnae": "1340-5/99",
+"desc": "OUTROS SERVIÇOS DE ACABAMENTO EM FIOS, TECIDOS, ARTEFATOS TÊXTEIS E PEÇAS DO VESTUÁRIO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "BORRACHEIRO(A)",
+"cnae": "4520-0/06",
+"desc": "SERVIÇOS DE BORRACHARIA PARA VEÍCULOS AUTOMOTORES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "BRITADOR",
+"cnae": "2391-5/01",
+"desc": "BRITAMENTO DE PEDRAS, EXCETO ASSOCIADO À EXTRAÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CABELEIREIRO(A)",
+"cnae": "9602-5/01",
+"desc": "CABELEIREIROS, MANICURE E PEDICURE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CALAFETADOR(A)",
+"cnae": "4330-4/05",
+"desc": "APLICAÇÃO DE REVESTIMENTOS E DE RESINAS EM INTERIORES E EXTERIORES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CALHEIRO (A)",
+"cnae": "4399-1/99",
+"desc": "SERVIÇOS ESPECIALIZADOS PARA CONSTRUÇÃO NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CAMINHONEIRO (A) DE CARGAS NÃO PERIGOSAS, INTERMUNICIPAL E INTERESTADUAL",
+"cnae": "4930-2/02",
+"desc": "TRANSPORTE RODOVIÁRIO DE CARGA, EXCETO PRODUTOS PERIGOSOS E MUDANÇAS, INTERMUNICIPAL, INTERESTADUAL E INTERNACIONAL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CANTOR(A)/MÚSICO(A)",
+"cnae": "9001-9/02",
+"desc": "PRODUÇÃO MUSICAL",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CAPOTEIRO(A)",
+"cnae": "4520-0/08",
+"desc": "SERVIÇOS DE CAPOTARIA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CARPINTEIRO(A)",
+"cnae": "1622-6/99",
+"desc": "FABRICAÇÃO DE OUTROS ARTIGOS DE CARPINTARIA PARA CONSTRUÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CARPINTEIRO(A) INSTALADOR(A)",
+"cnae": "4330-4/02",
+"desc": "INSTALAÇÃO DE PORTAS, JANELAS, TETOS, DIVISÓRIAS E ARMÁRIOS EMBUTIDOS DE QUALQUER MATERIAL",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CARREGADOR (VEÍCULOS",
+"cnae": "5212-5/00",
+"desc": "CARGA E DESCARGA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CARREGADOR DE MALAS",
+"cnae": "9609-2/99",
+"desc": "OUTRAS ATIVIDADES DE SERVIÇOS PESSOAIS NÃO ESPECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CARROCEIRO - COLETA DE ENTULHOS E RESÍDUOS",
+"cnae": "3811-4/00",
+"desc": "COLETA DE RESÍDUOS NÃO PERIGOSOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CARROCEIRO - TRANSPORTE DE CARGA",
+"cnae": "4930-2/01",
+"desc": "TRANSPORTE RODOVIÁRIO DE CARGA, EXCETO PRODUTOS PERIGOSOS E MUDANÇAS, MUNICIPAL",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CARROCEIRO - TRANSPORTE DE MUDANÇA",
+"cnae": "4930-2/04",
+"desc": "TRANSPORTE RODOVIÁRIO DE MUDANÇAS",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CARTAZISTA, PINTOR DE",
+"cnae": "8299-7/99",
+"desc": "OUTRAS ATIVIDADES DE SERVIÇOS PRESTADOS PRINCIPALMENTE ÀS EMPRESAS NÃO ESPECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CERQUEIRO(A)",
+"cnae": "4399-1/99",
+"desc": "SERVIÇOS ESPECIALIZADOS PARA CONSTRUÇÃO NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CHAPELEIRO(A)",
+"cnae": "1414-2/00",
+"desc": "FABRICAÇÃO DE ACESSÓRIOS DO VESTUÁRIO, EXCETO PARA SEGURANÇA E PROTEÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CHAVEIRO(A)",
+"cnae": "9529-1/02",
+"desc": "CHAVEIROS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CHOCOLATEIRO(A)",
+"cnae": "1093-7/01",
+"desc": "FABRICAÇÃO DE PRODUTOS DERIVADOS DO CACAU E DE CHOCOLATES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CHURRASQUEIRO(A) AMBULANTE",
+"cnae": "5612-1/00",
+"desc": "SERVIÇOS AMBULANTES DE ALIMENTAÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CHURRASQUEIRO(A) EM DOMICÍLIO",
+"cnae": "5620-1/02",
+"desc": "SERVIÇOS DE ALIMENTAÇÃO PARA EVENTOS ES S RECEPÇÕES - BUFÊ",
+"iss": null,
+"icms": null,
+"tabela": "A"
+},
+{
+"ocupacao": "CLICHERISTA",
+"cnae": "1821-1/00",
+"desc": "SERVIÇOS DE PRÉ-IMPRESSÃO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "COBRADOR(A) DE DÍVIDAS",
+"cnae": "8291-1/00",
+"desc": "ATIVIDADES DE COBRANÇAS E INFORMAÇÕES CADASTRAIS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "COLCHOEIRO(A)",
+"cnae": "3104-7/00",
+"desc": "FABRICAÇÃO DE COLCHÕES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COLETOR DE RESÍDUOS NÃO-PERIGOSOS",
+"cnae": "3811-4/00",
+"desc": "COLETA DE RESÍDUOS NÃO PERIGOSOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "COLOCADOR(A) DE PIERCING",
+"cnae": "9609-2/06",
+"desc": "SERVIÇOS DE TATUAGEM E COLOCAÇÃO DE PIERCING",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "COLOCADOR(A) DE REVESTIMENTOS",
+"cnae": "4330-4/05",
+"desc": "APLICAÇÃO DE REVESTIMENTOS E DE RESINAS EM INTERIORES E EXTERIORES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE INSETICIDAS E RATICIDAS",
+"cnae": "4789-0/05",
+"desc": "COMÉRCIO VAREJISTA DE PRODUTOS SANEANTES DOMISSANITÁRIOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PRODUTOS PARA PISCINAS",
+"cnae": "4789-0/05",
+"desc": "COMÉRCIO VAREJISTA DE PRODUTOS SANEANTES DOMISSANITÁRIOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS E ALIMENTOS PARA ANIMAIS DE ESTIMAÇÃO (PET SHOP) INDEPENDENTE (NÃO INCLUI A VENDA DE MEDICAMENTOS)",
+"cnae": "4789-0/04",
+"desc": "COMÉRCIO VAREJISTA DE ANIMAIS VIVOS E DE ARTIGOS E ALIMENTOS PARA ANIMAIS DE ESTIMAÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS DE ARMARINHO",
+"cnae": "4755-5/02",
+"desc": "COMERCIO VAREJISTA DE ARTIGOS DE ARMARINHO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS DE BEBÊ",
+"cnae": "4789-0/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS DE CAÇA, PESCA E CAMPING",
+"cnae": "4763-6/04",
+"desc": "COMÉRCIO VAREJISTA DE ARTIGOS DE CAÇA, PESCA E CAMPING",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS DE CAMA, MESA E BANHO",
+"cnae": "4755-5/03",
+"desc": "COMERCIO VAREJISTA DE ARTIGOS DE CAMA, MESA E BANHO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS DE COLCHOARIA",
+"cnae": "4754-7/02",
+"desc": "COMÉRCIO VAREJISTA DE ARTIGOS DE COLCHOARIA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS DE CUTELARIA",
+"cnae": "4759-8/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS ARTIGOS DE USO PESSOAL E DOMÉSTICO NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS DE ILUMINAÇÃO",
+"cnae": "4754-7/03",
+"desc": "COMÉRCIO VAREJISTA DE ARTIGOS DE ILUMINAÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS DE JOALHERIA",
+"cnae": "4783-1/01",
+"desc": "COMÉRCIO VAREJISTA DE ARTIGOS DE JOALHERIA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS DE ÓPTICA",
+"cnae": "4774-1/00",
+"desc": "COMÉRCIO VAREJISTA DE ARTIGOS DE ÓPTICA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS DE RELOJOARIA",
+"cnae": "4783-1/02",
+"desc": "COMÉRCIO VAREJISTA DE ARTIGOS DE RELOJOARIA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS DE TAPEÇARIA, CORTINAS E PERSIANAS",
+"cnae": "4759-8/01",
+"desc": "COMÉRCIO VAREJISTA DE ARTIGOS DE TAPEÇARIA, CORTINAS E PERSIANAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS DE VIAGEM",
+"cnae": "4782-2/02",
+"desc": "COMÉRCIO VAREJISTA DE ARTIGOS DE VIAGEM",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS DO VESTUÁRIO E ACESSÓRIOS",
+"cnae": "4781-4/00",
+"desc": "COMÉRCIO VAREJISTA DE ARTIGOS DO VESTUÁRIO E ACESSÓRIOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS ERÓTICOS",
+"cnae": "4789-0/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS ESPORTIVOS",
+"cnae": "4763-6/02",
+"desc": "COMÉRCIO VAREJISTA DE ARTIGOS ESPORTIVOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS FOTOGRÁFICOS E PARA FILMAGEM",
+"cnae": "4789-0/08",
+"desc": "COMÉRCIO VAREJISTA DE ARTIGOS FOTOGRÁFICOS E PARA FILMAGEM",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS FUNERÁRIOS",
+"cnae": "4789-0/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS MÉDICOS E ORTOPÉDICOS",
+"cnae": "4773-3/00",
+"desc": "COMÉRCIO VAREJISTA DE ARTIGOS MÉDICOS E ORTOPÉDICOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS PARA HABITAÇÃO",
+"cnae": "4759-8/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS ARTIGOS DE USO PESSOAL E DOMÉSTICO NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ARTIGOS USADOS",
+"cnae": "4785-7/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS ARTIGOS USADOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE BEBIDAS",
+"cnae": "4723-7/00",
+"desc": "COMÉRCIO VAREJISTA DE BEBIDAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE BICICLETAS E TRICICLOS; PEÇAS E ACESSÓRIOS",
+"cnae": "4763-6/03",
+"desc": "COMÉRCIO VAREJISTA DE BICICLETAS E TRICICLOS; PEÇAS E ACESSÓRIOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE SUVENIRES, BIJUTERIAS E ARTESANATOS",
+"cnae": "4789-0/01",
+"desc": "COMÉRCIO VAREJISTA DE SUVENIRES, BIJUTERIAS E ARTESANATOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE BRINQUEDOS E ARTIGOS RECREATIVOS",
+"cnae": "4763-6/01",
+"desc": "COMÉRCIO VAREJISTA DE BRINQUEDOS E ARTIGOS RECREATIVOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE CAL, AREIA, PEDRA BRITADA, TIJOLOS E TELHAS",
+"cnae": "4744-0/04",
+"desc": "COMÉRCIO VAREJISTA DE CAL, AREIA, PEDRA BRITADA, TIJOLOS E TELHAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE CALÇADOS",
+"cnae": "4782-2/01",
+"desc": "COMÉRCIO VAREJISTA DE CALÇADOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE CARVÃO E LENHA",
+"cnae": "4789-0/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE CESTAS DE CAFÉ DA MANHÃ",
+"cnae": "4729-6/99",
+"desc": "COMÉRCIO VAREJISTA DE PRODUTOS ALIMENTÍCIOS EM GERAL OU ESPECIALIZADO EM PRODUTOS ALIMENTÍCIOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE COSMÉTICOS E ARTIGOS DE PERFUMARIA",
+"cnae": "4772-5/00",
+"desc": "COMÉRCIO VAREJISTA DE COSMÉTICOS, PRODUTOS DE PERFUMARIA E DE HIGIENE PESSOAL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE DISCOS, CDS, DVDS E FITAS",
+"cnae": "4762-8/00",
+"desc": "COMÉRCIO VAREJISTA DE DISCOS, CDS, DVDS E FITAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE ELETRODOMÉSTICOS E EQUIPAMENTOS DE ÁUDIO E VÍDEO",
+"cnae": "4753-9/00",
+"desc": "COMÉRCIO VAREJISTA ESPECIALIZADO DE ELETRODOMÉSTICOS E EQUIPAMENTOS DE ÁUDIO E VÍDEO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE EMBALAGENS",
+"cnae": "4789-0/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE EQUIPAMENTOS DE TELEFONIA E COMUNICAÇÃO",
+"cnae": "4752-1/00",
+"desc": "COMÉRCIO VAREJISTA ESPECIALIZADO DE EQUIPAMENTOS DE TELEFONIA E COMUNICAÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE EQUIPAMENTOS E SUPRIMENTOS DE INFORMÁTICA",
+"cnae": "4751-2/01",
+"desc": "COMÉRCIO VAREJISTA ESPECIALIZADO DE EQUIPAMENTOS E SUPRIMENTOS DE INFORMÁTICA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE EQUIPAMENTOS PARA ESCRITÓRIO",
+"cnae": "4789-0/07",
+"desc": "COMÉRCIO VAREJISTA DE EQUIPAMENTOS PARA ESCRITÓRIO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE FERRAGENS E FERRAMENTAS",
+"cnae": "4744-0/01",
+"desc": "COMÉRCIO VAREJISTA DE FERRAGENS E FERRAMENTAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE FLORES, PLANTAS E FRUTAS ARTIFICIAIS",
+"cnae": "4789-0/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE INSTRUMENTOS MUSICAIS E ACESSÓRIOS",
+"cnae": "4756-3/00",
+"desc": "COMÉRCIO VAREJISTA ESPECIALIZADO DE INSTRUMENTOS MUSICAIS E ACESSÓRIOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE LATICÍNIOS",
+"cnae": "4721-1/03",
+"desc": "COMÉRCIO VAREJISTA DE LATICÍNIOS E FRIOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE LUBRIFICANTES",
+"cnae": "4732-6/00",
+"desc": "COMÉRCIO VAREJISTA DE LUBRIFICANTES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE MADEIRA E ARTEFATOS",
+"cnae": "4744-0/02",
+"desc": "COMÉRCIO VAREJISTA DE MADEIRA E ARTEFATOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE MATERIAIS DE CONSTRUÇÃO EM GERAL",
+"cnae": "4744-0/99",
+"desc": "COMÉRCIO VAREJISTA DE MATERIAIS DE CONSTRUÇÃO EM GERAL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE MATERIAIS HIDRÁULICOS",
+"cnae": "4744-0/03",
+"desc": "COMÉRCIO VAREJISTA DE MATERIAIS HIDRÁULICOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE MATERIAL ELÉTRICO",
+"cnae": "4742-3/00",
+"desc": "COMÉRCIO VAREJISTA DE MATERIAL ELÉTRICO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE MIUDEZAS E QUINQUILHARIAS",
+"cnae": "4713-0/02",
+"desc": "LOJAS DE VARIEDADES, EXCETO LOJAS DE DEPARTAMENTOS OU MAGAZINES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE MOLDURAS E QUADROS",
+"cnae": "4789-0/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE MÓVEIS",
+"cnae": "4754-7/01",
+"desc": "COMÉRCIO VAREJISTA DE MÓVEIS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE OBJETOS DE ARTE",
+"cnae": "4789-0/03",
+"desc": "COMÉRCIO VAREJISTA DE OBJETOS DE ARTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PEÇAS E ACESSÓRIOS NOVOS PARA MOTOCICLETAS E MOTONONETAS",
+"cnae": "4541-2/06",
+"desc": "COMÉRCIO A VAREJO DE PEÇAS E ACESSÓRIOS NOVOS PARA MOTOCICLETAS E MOTONETAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PEÇAS E ACESSÓRIOS NOVOS PARA VEÍCULOS AUTOMOTORES",
+"cnae": "4530-7/03",
+"desc": "COMÉRCIO A VAREJO DE PEÇAS E ACESSÓRIOS NOVOS PARA VEÍCULOS AUTOMOTORES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PEÇAS E ACESSÓRIOS PARA APARELHOS ELETROELETRÔNICOS PARA USO DOMÉSTICO",
+"cnae": "4757-1/00",
+"desc": "COMÉRCIO VAREJISTA ESPECIALIZADO DE PEÇAS E ACESSÓRIOS PARA APARELHOS ELETROELETRÔNICOS PARA USO DOMÉSTICO, EXCETO INFORMÁTICA E COMUNICAÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PEÇAS E ACESSÓRIOS USADOS PARA MOTOCICLETAS E MOTONONETAS",
+"cnae": "4541-2/07",
+"desc": "COMÉRCIO A VAREJO DE PEÇAS E ACESSÓRIOS USADOS PARA MOTOCICLETAS E MOTONETAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PEÇAS E ACESSÓRIOS USADOS PARA VEÍCULOS AUTOMOTORES",
+"cnae": "4530-7/04",
+"desc": "COMÉRCIO A VAREJO DE PEÇAS E ACESSÓRIOS USADOS PARA VEÍCULOS AUTOMOTORES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PERUCAS",
+"cnae": "4789-0/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PLANTAS, FLORES NATURAIS, VASOS E ADUBOS",
+"cnae": "4789-0/02",
+"desc": "COMÉRCIO VAREJISTA DE PLANTAS E FLORES NATURAIS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PNEUMÁTICOS E CÂMARAS-DE-AR",
+"cnae": "4530-7/05",
+"desc": "COMÉRCIO A VAREJO DE PNEUMÁTICOS E CÂMARASDE-AR",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PRODUTOS DE HIGIENE PESSOAL",
+"cnae": "4772-5/00",
+"desc": "COMÉRCIO VAREJISTA DE COSMÉTICOS, PRODUTOS DE PERFUMARIA E DE HIGIENE PESSOAL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PRODUTOS DE LIMPEZA",
+"cnae": "4789-0/05",
+"desc": "COMÉRCIO VAREJISTA DE PRODUTOS SANEANTES DOMISSANITÁRIOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PRODUTOS DE PANIFICAÇÃO",
+"cnae": "4721-1/02",
+"desc": "PADARIA E CONFEITARIA COM PREDOMINÂNCIA DE REVENDA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PRODUTOS DE TABACARIA",
+"cnae": "4729-6/01",
+"desc": "TABACARIA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PRODUTOS NATURAIS",
+"cnae": "4729-6/99",
+"desc": "COMÉRCIO VAREJISTA DE PRODUTOS ALIMENTÍCIOS EM GERAL OU ESPECIALIZADO EM PRODUTOS ALIMENTÍCIOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PRODUTOS PARA FESTAS E NATAL",
+"cnae": "4789-0/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE PRODUTOS RELIGIOSOS",
+"cnae": "4789-0/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE REDES PARA DORMIR",
+"cnae": "4789-0/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE SISTEMA DE SEGURANÇA RESIDENCIAL",
+"cnae": "4759-8/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS ARTIGOS DE USO PESSOAL E DOMÉSTICO NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE TECIDOS",
+"cnae": "4755-5/01",
+"desc": "COMÉRCIO VAREJISTA DE TECIDOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE TINTAS E MATERIAIS PARA PINTURA",
+"cnae": "4741-5/00",
+"desc": "COMÉRCIO VAREJISTA DE TINTAS E MATERIAIS PARA PINTURA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE TOLDOS E PAPEL DE PAREDE",
+"cnae": "4759-8/99",
+"desc": "COMÉRCIO VAREJISTA DE OUTROS ARTIGOS DE USO PESSOAL E DOMÉSTICO NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMERCIANTE DE VIDROS",
+"cnae": "4743-1/00",
+"desc": "COMÉRCIO VAREJISTA DE VIDROS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COMPOTEIRO(A)",
+"cnae": "1031-7/00",
+"desc": "FABRICAÇÃO DE CONSERVAS DE FRUTAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CONFECCIONADOR(A) DE CARIMBOS",
+"cnae": "3299-0/02",
+"desc": "FABRICAÇÃO DE CANETAS, LÁPIS E OUTROS ARTIGOS PARA ESCRITÓRIO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CONFEITEIRO(A)",
+"cnae": "1091-1/02",
+"desc": "FABRICAÇÃO DE PRODUTOS DE PADARIA E CONFEITARIA COM PREDOMINÂNCIA DE PRODUÇÃO PRÓPRIA.",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COSTUREIRO(A) DE ROUPAS, EXCETO SOB MEDIDA,",
+"cnae": "1412-6/01",
+"desc": "CONFECÇÃO DE PEÇAS DE VESTUÁRIO, EXCETO ROUPAS ÍNTIMAS E AS CONFECCIONADAS SOB MEDIDA",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "COSTUREIRO(A) DE ROUPAS SOB MEDIDA",
+"cnae": "1412-6/02",
+"desc": "CONFECÇÃO SOB MEDIDA DE PEÇAS DO VESTUÁRIO, EXCETO ROUPAS ÍNTIMAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "COZINHEIRO(A) QUE FORNECE REFEIÇÕES PRONTAS E EMBALADAS PARA CONSUMO",
+"cnae": "5620-1/04",
+"desc": "FORNECIMENTO DE ALIMENTOS PREPARADOS PREPONDERANTEMENTE PARA CONSUMO DOMICILIAR",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CRIADOR(A) DE ANIMAIS DOMÉSTICOS",
+"cnae": "0159-8/02",
+"desc": "CRIAÇÃO DE ANIMAIS DE ESTIMAÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CRIADOR(A) DE PEIXES ORNAMENTAIS EM ÁGUA DOCE",
+"cnae": "0322-1/04",
+"desc": "CRIAÇÃO DE PEIXES ORNAMENTAIS EM ÁGUA DOCE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CRIADOR(A) DE PEIXES ORNAMENTAIS EM ÁGUA SALGADA",
+"cnae": "0321-3/04",
+"desc": "CRIAÇÃO DE PEIXES ORNAMENTAIS EM ÁGUA SALGADA E SALOBRA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CROCHETEIRO(A)",
+"cnae": "1422-3/00",
+"desc": "FABRICAÇÃO DE ARTIGOS DO VESTUÁRIO, PRODUZIDOS EM MALHARIAS E TRICOTAGENS, EXCETO MEIAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CUIDADOR(A) DE ANIMAIS (PET SITTER)",
+"cnae": "9609-2/08",
+"desc": "HIGIENE E EMBELEZAMENTO DE ANIMAIS DOMÉSTICOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CUIDADOR(A) DE IDOSOS E ENFERMOS",
+"cnae": "8712-3/00",
+"desc": "ATIVIDADES DE FORNECIMENTO DE INFRA- ESTRUTURA DE APOIO E ASSISTÊNCIA A PACIENTE NO DOMICÍLIO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "CUNHADOR(A) DE MOEDAS E MEDALHAS",
+"cnae": "3211-6/03",
+"desc": "CUNHAGEM DE MOEDAS E MEDALHAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CURTIDOR DE COURO",
+"cnae": "1510-6/00",
+"desc": "CURTIMENTO E OUTRAS PREPARAÇÕES DE COURO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "CUSTOMIZADOR(A) DE ROUPAS",
+"cnae": "1340-5/99",
+"desc": "OUTROS SERVIÇOS DE ACABAMENTO EM FIOS, TECIDOS, ARTEFATOS TÊXTEIS E PEÇAS DO VESTUÁRIO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "DEPILADOR(A)",
+"cnae": "9602-5/02",
+"desc": "ATIVIDADES DE ESTÉTICA E OUTROS SERVIÇOS DE CUIDADOS COM A BELEZA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "DIARISTA",
+"cnae": "9700-5/00",
+"desc": "SERVIÇOS DOMÉSTICOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "DIGITADOR(A)",
+"cnae": "8219-9/99",
+"desc": "PREPARAÇÃO DE DOCUMENTOS E SERVIÇOS ESPECIALIZADOS DE APOIO ADMINISTRATIVO NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "DISC JOCKEY (DJ) OU VIDEO JOCKEY (VJ)",
+"cnae": "9001-9/06",
+"desc": "ATIVIDADES DE SONORIZAÇÃO E DE ILUMINAÇÃO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "DISTRIBUIDOR(A) DE ÁGUA POTÁVEL EM CAMINHÃO PIPA",
+"cnae": "3600-6/02",
+"desc": "DISTRIBUIÇÃO DE ÁGUA POR CAMINHÕES",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "DOCEIRO(A)",
+"cnae": "5620-1/04",
+"desc": "FORNECIMENTO DE ALIMENTOS PREPARADOS PREPONDERANTEMENTE PARA CONSUMO DOMICILIAR",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "DUBLADOR(A)",
+"cnae": "5912-0/01",
+"desc": "SERVIÇOS DE DUBLAGEM",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "EDITOR(A) DE JORNAIS DIÁRIOS",
+"cnae": "5812-3/01",
+"desc": "EDITOR DE JORNAIS DIÁRIOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "EDITOR(A) DE JORNAIS NÃO DIÁRIOS",
+"cnae": "5812-3/02",
+"desc": "EDITOR DE JORNAIS NÃO DIÁRIOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "EDITOR(A) DE LISTA DE DADOS E DE OUTRAS INFORMAÇÕES",
+"cnae": "5819-1/00",
+"desc": "EDIÇÃO DE CADASTROS, LISTAS E DE OUTROS PRODUTOS GRÁFICOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "EDITOR(A) DE LIVROS",
+"cnae": "5811-5/00",
+"desc": "EDIÇÃO DE LIVROS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "EDITOR(A) DE REVISTAS",
+"cnae": "5813-1/00",
+"desc": "EDIÇÃO DE REVISTAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "EDITOR(A) DE VÍDEO",
+"cnae": "5912-0/99",
+"desc": "ATIVIDADES DE PÓS-PRODUÇÃO CINEMATOGRÁFICA, DE VÍDEOS E DE PROGRAMAS DE TELEVISÃO NÃO ESPECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ELETRICISTA DE AUTOMÓVEIS",
+"cnae": "4520-0/03",
+"desc": "SERVIÇOS DE MANUTENÇÃO E REPARAÇÃO ELÉTRICA DE VEÍCULOS AUTOMOTORES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ELETRICISTA EM RESIDÊNCIAS E ESTABELECIMENTOS COMERCIAIS",
+"cnae": "4321-5/00",
+"desc": "INSTALAÇÃO E MANUTENÇÃO ELÉTRICA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ENCADERNADOR(A)/ PLASTIFICADOR(A)",
+"cnae": "1822-9/01",
+"desc": "SERVIÇOS DE ENCADERNAÇÃO E PLASTIFICAÇÃO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ENCANADOR",
+"cnae": "4322-3/01",
+"desc": "INSTALAÇÕES HIDRÁULICAS, SANITÁRIAS E DE GÁS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ENGRAXATE",
+"cnae": "9609-2/99",
+"desc": "OUTRAS ATIVIDADES DE SERVIÇOS PESSOAIS NÃO ESPECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ENTREGADOR DE MALOTES",
+"cnae": "5320-2/01",
+"desc": "SERVIÇOS DE MALOTE NÃO REALIZADOS PELO CORREIO NACIONAL",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ENVASADOR(A) E EMPACOTADOR(A)",
+"cnae": "8292-0/00",
+"desc": "ENVASAMENTO E EMPACOTAMENTO SOB CONTRATO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ESTAMPADOR(A) DE PEÇAS DO VESTUÁRIO",
+"cnae": "1340-5/01",
+"desc": "ESTAMPARIA E TEXTURIZAÇÃO EM FIOS, TECIDOS, ARTEFATOS TÊXTEIS E PEÇAS DO VESTUÁRIO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ESTETICISTA DE ANIMAIS DOMÉSTICOS",
+"cnae": "9609-2/08",
+"desc": "HIGIENE E EMBELEZAMENTO DE ANIMAIS DOMÉSTICOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ESTETICISTA",
+"cnae": "9602-5/02",
+"desc": "ATIVIDADES DE ESTÉTICA E OUTROS SERVIÇOS DE CUIDADOS COM A BELEZA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "ESTOFADOR(A)",
+"cnae": "9529-1/05",
+"desc": "REPARAÇÃO DE ARTIGOS DO MOBILIÁRIO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE AÇÚCAR MASCAVO",
+"cnae": "1071-6/00",
+"desc": "FABRICAÇÃO DE AÇÚCAR EM BRUTO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE AMENDOIM E CASTANHA DE CAJU TORRADOS E SALGADOS",
+"cnae": "1031-7/00",
+"desc": "FABRICANTE DE CONSERVAS DE FRUTAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE ALIMENTOS PRONTOS CONGELADOS",
+"cnae": "1096-1/00",
+"desc": "FABRICAÇÃO DE ALIMENTOS E PRATOS PRONTOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE AMIDO E FÉCULAS DE VEGETAIS",
+"cnae": "1065-1/01",
+"desc": "FABRICAÇÃO DE AMIDOS E FÉCULAS DE VEGETAIS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE ARTEFATOS DE FUNILARIA",
+"cnae": "2532-2/01",
+"desc": "PRODUÇÃO DE ARTEFATOS ESTAMPADOS DE METAL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE ARTEFATOS ESTAMPADOS DE METAL, SOB ENCOMENDA OU NÃO,",
+"cnae": "2532-2/01",
+"desc": "PRODUÇÃO DE ARTEFATOS ESTAMPADOS DE METAL",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE ARTEFATOS PARA PESCA E ESPORTE",
+"cnae": "3230-2/00",
+"desc": "FABRICAÇÃO DE ARTEFATOS PARA PESCA E ESPORTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE ARTEFATOS TÊXTEIS PARA USO DOMÉSTICO",
+"cnae": "1351-1/00",
+"desc": "FABRICAÇÃO DE ARTEFATOS TÊXTEIS PARA USO DOMÉSTICO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE ARTIGOS DE CUTELARIA",
+"cnae": "2541-1/00",
+"desc": "FABRICAÇÃO DE ARTIGOS DE CUTELARIA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE AVIAMENTOS PARA COSTURA",
+"cnae": "3299-0/05",
+"desc": "FABRICAÇÃO DE AVIAMENTOS PARA COSTURA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE BALAS, CONFEITOS E FRUTAS CRISTALIZADAS",
+"cnae": "1093-7/02",
+"desc": "FABRICAÇÃO DE FRUTAS CRISTALIZADAS, BALAS E SEMELHANTES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE BOLSAS/BOLSEIRO",
+"cnae": "1521-1/00",
+"desc": "FABRICAÇÃO DE ARTIGOS PARA VIAGEM, BOLSAS E SEMELHANTES DE QUALQUER MATERIAL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE BRINQUEDOS NÃO ELETRÔNICOS",
+"cnae": "3240-0/99",
+"desc": "FABRICAÇÃO DE OUTROS BRINQUEDOS E JOGOS RECREATIVOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE CALÇADOS DE BORRACHA, MADEIRA E TECIDOS E FIBRAS",
+"cnae": "1539-4/00",
+"desc": "FABRICAÇÃO DE CALÇADOS DE MATERIAIS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE CALÇADOS DE COURO",
+"cnae": "1531-9/01",
+"desc": "FABRICAÇÃO DE CALÇADOS DE COURO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE CHÁ",
+"cnae": "1099-6/05",
+"desc": "FABRICAÇÃO DE PRODUTOS PARA INFUSÃO (CHÁ, MATE ETC.)",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE CINTOS/CINTEIRO",
+"cnae": "1414-2/00",
+"desc": "FABRICAÇÃO DE ACESSÓRIOS DO VESTUÁRIO, EXCETO PARA SEGURANÇA E PROTEÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE CONSERVAS DE LEGUMES E OUTROS VEGETAIS",
+"cnae": "1032-5/99",
+"desc": "FABRICAÇÃO DE CONSERVAS DE LEGUMES E OUTROS VEGETAIS, EXCETO PALMITO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE EMBALAGENS DE CARTOLINA E PAPEL-CARTÃO",
+"cnae": "1732-0/00",
+"desc": "FABRICAÇÃO DE EMBALAGENS DE CARTOLINA E PAPEL-CARTÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE EMBALAGENS DE MADEIRA",
+"cnae": "1623-4/00",
+"desc": "FABRICAÇÃO DE ARTEFATOS DE TANOARIA E DE EMBALAGENS DE MADEIRA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE EMBALAGENS DE PAPEL",
+"cnae": "1731-1/00",
+"desc": "FABRICAÇÃO DE EMBALAGENS DE PAPEL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE ESPECIARIAS",
+"cnae": "1095-3/00",
+"desc": "FABRICAÇÃO DE ESPECIARIAS, MOLHOS, TEMPEROS E CONDIMENTOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE CONSERVAS DE FRUTAS",
+"cnae": "1031-7/00",
+"desc": "FABRICAÇÃO DE CONSERVAS DE FRUTAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE ESQUADRIAS METÁLICAS, SOB ENCOMENDA OU NÃO,",
+"cnae": "2512-8/00",
+"desc": "FABRICAÇÃO DE ESQUADRIAS DE METAL",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE FIOS DE ALGODÃO",
+"cnae": "1311-1/00",
+"desc": "PREPARAÇÃO E FIAÇÃO DE FIBRAS DE ALGODÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE FIOS DE LINHO, RAMI, JUTA, SEDA E LÃ",
+"cnae": "1312-0/00",
+"desc": "PREPARAÇÃO E FIAÇÃO DE FIBRAS TÊXTEIS NATURAIS, EXCETO ALGODÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE FUMO E DERIVADOS DO FUMO",
+"cnae": "1220-4/99",
+"desc": "FABRICAÇÃO DE OUTROS PRODUTOS DO FUMO, EXCETO CIGARROS, CIGARRILHAS E CHARUTOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE GELÉIA DE MOCOTÓ",
+"cnae": "1099-6/99",
+"desc": "FABRICAÇÃO DE OUTROS PRODUTOS ALIMENTÍCIOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE GELO COMUM",
+"cnae": "1099-6/04",
+"desc": "FABRICAÇÃO DE GELO COMUM",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE GUARDA-CHUVAS E SIMILARES",
+"cnae": "3299-0/01",
+"desc": "FABRICAÇÃO DE GUARDA-CHUVAS E SIMILARES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE GUARDANAPOS E COPOS DE PAPEL",
+"cnae": "1742-7/99",
+"desc": "FABRICAÇÃO DE PRODUTOS DE PAPEL PARA USO DOMÉSTICO E HIGIÊNICO-SANITÁRIO NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE INSTRUMENTOS MUSICAIS",
+"cnae": "3220-5/00",
+"desc": "FABRICAÇÃO DE INSTRUMENTOS MUSICAIS, PEÇAS E ACESSÓRIOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE JOGOS RECREATIVOS",
+"cnae": "3240-0/99",
+"desc": "FABRICAÇÃO DE OUTROS BRINQUEDOS E JOGOS RECREATIVOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE LATICÍNIOS",
+"cnae": "1052-0/00",
+"desc": "FABRICAÇÃO DE LATICÍNIOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE LETREIROS, PLACAS E PAINÉIS NÃO LUMINOSOS, SOB ENCOMENDA OU NÃO,",
+"cnae": "3299-0/03",
+"desc": "FABRICAÇÃO DE LETRAS, LETREIROS E PLACAS DE QUALQUER MATERIAL, EXCETO LUMINOSOS",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE LUMINÁRIAS E OUTROS EQUIPAMENTOS DE ILUMINAÇÃO",
+"cnae": "2740-6/02",
+"desc": "FABRICAÇÃO DE LUMINÁRIAS E OUTROS EQUIPAMENTOS DE ILUMINAÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE MALAS",
+"cnae": "1521-1/00",
+"desc": "FABRICAÇÃO DE ARTIGOS PARA VIAGEM, BOLSAS E SEMELHANTES DE QUALQUER MATERIAL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE MASSAS ALIMENTÍCIAS",
+"cnae": "1094-5/00",
+"desc": "FABRICAÇÃO DE MASSAS ALIMENTÍCIAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE MEIAS",
+"cnae": "1421-5/00",
+"desc": "FABRICAÇÃO DE MEIAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE MOCHILAS E CARTEIRAS",
+"cnae": "1521-1/00",
+"desc": "FABRICAÇÃO DE ARTIGOS PARA VIAGEM, BOLSAS E SEMELHANTES DE QUALQUER MATERIAL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE PAINÉIS E LETREIROS LUMINOSOS",
+"cnae": "3299-0/04",
+"desc": "FABRICAÇÃO DE PAINÉIS E LETREIROS LUMINOSOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE PÃO DE QUEIJO CONGELADO",
+"cnae": "1091-1/01",
+"desc": "FABRICAÇÃO DE PRODUTOS DE PANIFICAÇÃO INDUSTRIAL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE PAPEL",
+"cnae": "1721-4/00",
+"desc": "FABRICAÇÃO DE PAPEL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE PARTES DE PEÇAS DO VESTUÁRIO - FACÇÃO",
+"cnae": "1412-6/03",
+"desc": "FACÇÃO DE PEÇAS DO VESTUÁRIO, EXCETO ROUPAS ÍNTIMAS",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE PARTES DE ROUPAS ÍNTIMAS - FACÇÃO",
+"cnae": "1411-8/02",
+"desc": "FACÇÃO DE ROUPAS ÍNTIMAS",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE PARTES DE ROUPAS PROFISSIONAIS - FACÇÃO",
+"cnae": "1413-4/03",
+"desc": "FACÇÃO DE ROUPAS PROFISSIONAIS",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE PARTES PARA CALÇADOS",
+"cnae": "1540-8/00",
+"desc": "FABRICAÇÃO DE PARTES PARA CALÇADOS, DE QUALQUER MATERIAL",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE POLPAS DE FRUTAS",
+"cnae": "1031-7/00",
+"desc": "FABRICAÇÃO DE CONSERVAS DE FRUTAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE PRODUTOS DE SOJA",
+"cnae": "1099-6/99",
+"desc": "FABRICAÇÃO DE OUTROS PRODUTOS ALIMENTÍCIOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE PRODUTOS DE TECIDO NÃO TECIDO PARA USO ODONTO-MÉDICO-HOSPITALAR",
+"cnae": "3292-2/02",
+"desc": "FABRICAÇÃO DE EQUIPAMENTOS E ACESSÓRIOS PARA SEGURANÇA PESSOAL E PROFISSIONAL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE PRODUTOS DERIVADOS DE CARNE",
+"cnae": "1013-9/01",
+"desc": "FABRICAÇÃO DE PRODUTOS DE CARNE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE PRODUTOS DERIVADOS DO ARROZ",
+"cnae": "1061-9/02",
+"desc": "FABRICAÇÃO DE PRODUTOS DO ARROZ",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE RAPADURA E MELAÇO",
+"cnae": "1071-6/00",
+"desc": "FABRICAÇÃO DE AÇÚCAR EM BRUTO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE REFRESCOS, XAROPES E PÓS PARA REFRESCOS",
+"cnae": "1122-4/03",
+"desc": "FABRICAÇÃO DE REFRESCOS, XAROPES E PÓS PARA REFRESCOS, EXCETO REFRESCOS DE FRUTAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE ROUPAS ÍNTIMAS",
+"cnae": "1411-8/01",
+"desc": "CONFECÇÃO DE ROUPAS ÍNTIMAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE SUCOS CONCENTRADOS DE FRUTAS, HORTALIÇAS E LEGUMES",
+"cnae": "1033-3/01",
+"desc": "FABRICAÇÃO DE SUCOS CONCENTRADOS DE FRUTAS, HORTALIÇAS E LEGUMES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE SUCOS DE FRUTAS, HORTALIÇAS E LEGUMES",
+"cnae": "1033-3/02",
+"desc": "FABRICAÇÃO DE SUCOS DE FRUTAS, HORTALIÇAS E LEGUMES, EXCETO CONCENTRADOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FABRICANTE DE VELAS, INCLUSIVE DECORATIVAS",
+"cnae": "3299-0/06",
+"desc": "FABRICAÇÃO DE VELAS, INCLUSIVE DECORATIVAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FARINHEIRO DE MANDIOCA",
+"cnae": "1063-5/00",
+"desc": "FABRICAÇÃO DE FARINHA DE MANDIOCA E DERIVADOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FARINHEIRO DE MILHO",
+"cnae": "1064-3/00",
+"desc": "FABRICAÇÃO DE FARINHA DE MILHO E DERIVADOS, EXCETO ÓLEOS DE MILHO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FERRAMENTEIRO(A)",
+"cnae": "2543-8/00",
+"desc": "FABRICAÇÃO DE FERRAMENTAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FERREIRO/FORJADOR",
+"cnae": "2543-8/00",
+"desc": "FABRICAÇÃO DE FERRAMENTAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FILMADOR(A)",
+"cnae": "7420-0/04",
+"desc": "FILMAGEM DE FESTAS E EVENTOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "FORNECEDOR(A) DE ALIMENTOS PREPARADOS PARA EMPRESAS",
+"cnae": "5620-1/01",
+"desc": "FORNECIMENTO DE ALIMENTOS PREPARADOS PREPONDERANTEMENTE PARA EMPRESAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "FOSSEIRO (LIMPADOR DE FOSSA)",
+"cnae": "3702-9/00",
+"desc": "ATIVIDADES RELACIONADAS A ESGOTO, EXCETO A GESTÃO DE REDES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "FOTOCOPIADOR(A)",
+"cnae": "8219-9/01",
+"desc": "FOTOCÓPIAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "FOTÓGRAFO(A)",
+"cnae": "7420-0/01",
+"desc": "ATIVIDADES DE PRODUÇÃO DE FOTOGRAFIAS, EXCETO AÉREA E SUBMARINA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "FOTÓGRAFO(A) AÉREO",
+"cnae": "7420-0/02",
+"desc": "ATIVIDADES DE PRODUÇÃO DE FOTOGRAFIAS AÉREAS E SUBMARINAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "FOTÓGRAFO(A) SUBMARINO",
+"cnae": "7420-0/02",
+"desc": "ATIVIDADES DE PRODUÇÃO DE FOTOGRAFIAS AÉREAS E SUBMARINAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "FUNILEIRO/LANTERNEIRO",
+"cnae": "4520-0/02",
+"desc": "SERVIÇOS DE LANTERNAGEM OU FUNILARIA E PINTURA DE VEÍCULOS AUTOMOTORES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "GALVANIZADOR(A)",
+"cnae": "2539-0/02",
+"desc": "SERVIÇOS DE TRATAMENTO E REVESTIMENTO EM METAIS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "GESSEIRO(A)",
+"cnae": "4330-4/03",
+"desc": "OBRAS DE ACABAMENTO EM GESSO E ESTUQUE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "GRAVADOR(A) DE CARIMBOS",
+"cnae": "8299-7/03",
+"desc": "SERVIÇOS DE GRAVAÇÃO DE CARIMBOS, EXCETO CONFECÇÃO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "GUARDADOR(A) DE MÓVEIS",
+"cnae": "5211-7/02",
+"desc": "GUARDA-MÓVEIS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "GUIA DE TURISMO",
+"cnae": "7912-1/00",
+"desc": "OPERADORES TURÍSTICOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "GUINCHEIRO INDEPENDENTE (REBOQUE DE VEÍCULOS)",
+"cnae": "5229-0/02",
+"desc": "SERVIÇOS DE REBOQUE DE VEÍCULOS",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "HUMORISTA E CONTADOR DE HISTÓRIAS",
+"cnae": "9001-9/01",
+"desc": "PRODUÇÃO TEATRAL",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTALADOR(A) DE ANTENAS DE TV",
+"cnae": "4321-5/00",
+"desc": "INSTALAÇÃO E MANUTENÇÃO ELÉTRICA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTALADOR(A) DE EQUIPAMENTOS DE SEGURANÇA DOMICILIAR E EMPRESARIAL, SEM PRESTAÇÃO DE SERVIÇOS DE VIGILÂNCIA E SEGURANÇA",
+"cnae": "4321-5/00",
+"desc": "INSTALAÇÃO E MANUTENÇÃO ELÉTRICA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTALADOR(A) DE EQUIPAMENTOS PARA ORIENTAÇÃO À NAVEGAÇÃO MARÍTIMA, FLUVIAL E LACUSTRE",
+"cnae": "4329-1/02",
+"desc": "INSTALAÇÃO DE EQUIPAMENTOS PARA ORIENTAÇÃO À NAVEGAÇÃO MARÍTIMA, FLUVIAL E LACUSTRE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTALADOR(A) DE ISOLANTES ACÚSTICOS E DE VIBRAÇÃO",
+"cnae": "4329-1/05",
+"desc": "TRATAMENTOS TÉRMICOS, ACÚSTICOS OU DE VIBRAÇÃO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTALADOR(A) DE ISOLANTES TÉRMICOS",
+"cnae": "4329-1/05",
+"desc": "TRATAMENTOS TÉRMICOS, ACÚSTICOS OU DE VIBRAÇÃO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTALADOR(A) DE MÁQUINAS E EQUIPAMENTOS INDUSTRIAIS",
+"cnae": "3321-0/00",
+"desc": "INSTALAÇÃO DE MÁQUINAS E EQUIPAMENTOS INDUSTRIAIS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTALADOR(A) DE PAINÉIS PUBLICITÁRIOS",
+"cnae": "4329-1/01",
+"desc": "INSTALAÇÃO DE PAINÉIS PUBLICITÁRIOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTALADOR(A) DE REDE DE COMPUTADORES",
+"cnae": "6190-6/99",
+"desc": "OUTRAS ATIVIDADES DE TELECOMUNICAÇÕES NÃO ESPECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTALADOR(A) DE SISTEMA DE PREVENÇÃO CONTRA INCÊNDIO",
+"cnae": "4322-3/03",
+"desc": "INSTALAÇÕES DE SISTEMA DE PREVENÇÃO CONTRA INCÊNDIO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTALADOR(A) E REPARADOR (A) DE ACESSÓRIOS AUTOMOTIVOS",
+"cnae": "4520-0/07",
+"desc": "SERVIÇOS DE INSTALAÇÃO, MANUTENÇÃO E REPARAÇÃO DE ACESSÓRIOS PARA VEÍCULOS AUTOMOTORES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTALADOR(A) E REPARADOR(A) DE ELEVADORES, ESCADAS E ESTEIRAS ROLANTES",
+"cnae": "4329-1/03",
+"desc": "INSTALAÇÃO, MANUTENÇÃO E REPARAÇÃO DE ELEVADORES, ESCADAS E ESTEIRAS ROLANTES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTALADOR(A) E REPARADOR DE COFRES, TRANCAS E TRAVAS DE SEGURANÇA",
+"cnae": "8020-0/02",
+"desc": "OUTRAS ATIVIDADES DE SERVIÇOS DE SEGURANÇA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTALADOR(A) E REPARADOR(A) DE SISTEMAS CENTRAIS DE AR CONDICIONADO, DE VENTILAÇÃO E REFRIGERAÇÃO",
+"cnae": "4322-3/02",
+"desc": "INSTALAÇÃO E MANUTENÇÃO DE SISTEMAS CENTRAIS DE AR CONDICIONADO, DE VENTILAÇÃO E REFRIGERAÇÃO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTRUTOR(A) DE ARTE E CULTURA EM GERAL",
+"cnae": "8592-9/99",
+"desc": "ENSINO DE ARTE E CULTURA NÃO ESPECIFICADO ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTRUTOR(A) DE ARTES CÊNICAS",
+"cnae": "8592-9/02",
+"desc": "ENSINO DE ARTES CÊNICAS, EXCETO DANÇA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTRUTOR(A) DE CURSOS GERENCIAIS",
+"cnae": "8599-6/04",
+"desc": "TREINAMENTO EM DESENVOLVIMENTO PROFISSIONAL E GERENCIAL",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTRUTOR(A) DE CURSOS PREPARATÓRIOS",
+"cnae": "8599-6/05",
+"desc": "CURSOS PREPARATÓRIOS PARA CONCURSOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTRUTOR(A) DE IDIOMAS",
+"cnae": "8593-7/00",
+"desc": "ENSINO DE IDIOMAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTRUTOR(A) DE INFORMÁTICA",
+"cnae": "8599-6/03",
+"desc": "TREINAMENTO EM INFORMÁTICA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "INSTRUTOR(A) DE MÚSICA",
+"cnae": "8592-9/03",
+"desc": "ENSINO DE MÚSICA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "JARDINEIRO(A)",
+"cnae": "8130-3/00",
+"desc": "ATIVIDADES PAISAGÍSTICAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "JORNALEIRO(A)",
+"cnae": "4761-0/02",
+"desc": "COMÉRCIO VAREJISTA DE JORNAIS E REVISTAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "LAPIDADOR(A)",
+"cnae": "3211-6/01",
+"desc": "LAPIDAÇÃO DE GEMAS",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "LAVADEIRO(A) DE ROUPAS",
+"cnae": "9601-7/01",
+"desc": "LAVANDERIAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LAVADEIRO(A) DE ROUPAS PROFISSIONAIS",
+"cnae": "9601-7/03",
+"desc": "TOALHEIROS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LAVADOR(A) E POLIDOR DE CARRO",
+"cnae": "4520-0/05",
+"desc": "SERVIÇOS DE LAVAGEM, LUBRIFICAÇÃO E POLIMENTO DE VEÍCULOS AUTOMOTORES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LAVADOR(A) DE ESTOFADO E SOFÁ",
+"cnae": "9609-2/99",
+"desc": "OUTRAS ATIVIDADES DE SERVIÇOS PESSOAIS NÃO ESPECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LIVREIRO(A)",
+"cnae": "4761-0/01",
+"desc": "COMÉRCIO VAREJISTA DE LIVROS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR DE ANDAIMES",
+"cnae": "7732-2/02",
+"desc": "ALUGUEL DE ANDAIMES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE APARELHOS DE JOGOS ELETRÔNICOS",
+"cnae": "7729-2/01",
+"desc": "ALUGUEL DE APARELHOS DE JOGOS ELETRÔNICOS",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE BICICLETAS,",
+"cnae": "7721-7/00",
+"desc": "ALUGUEL DE EQUIPAMENTOS RECREATIVOS E ESPORTIVOS",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE EQUIPAMENTOS CIENTÍFICOS, MÉDICOS E HOSPITALARES, SEM OPERADOR",
+"cnae": "7739-0/02",
+"desc": "ALUGUEL DE EQUIPAMENTOS CIENTÍFICOS, MÉDICOS E HOSPITALARES, SEM OPERADOR",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE EQUIPAMENTOS RECREATIVOS E ESPORTIVOS",
+"cnae": "7721-7/00",
+"desc": "ALUGUEL DE EQUIPAMENTOS RECREATIVOS E ESPORTIVOS",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE FITAS DE VÍDEO, DVDS E SIMILARES",
+"cnae": "7722-5/00",
+"desc": "ALUGUEL DE FITAS DE VÍDEO, DVDS E SIMILARES",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE LIVROS, REVISTAS, PLANTAS E FLORES",
+"cnae": "7729-2/99",
+"desc": "ALUGUEL DE OUTROS OBJETOS PESSOAIS E DOMÉSTICOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE MÁQUINAS E EQUIPAMENTOS AGRÍCOLAS SEM OPERADOR",
+"cnae": "7731-4/00",
+"desc": "ALUGUEL DE MÁQUINAS E EQUIPAMENTOS AGRÍCOLAS SEM OPERADOR",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE MÁQUINAS E EQUIPAMENTOS PARA CONSTRUÇÃO SEM OPERADOR, EXCETO ANDAIMES",
+"cnae": "7732-2/01",
+"desc": "ALUGUEL DE MÁQUINAS E EQUIPAMENTOS PARA CONSTRUÇÃO SEM OPERADOR, EXCETO ANDAIMES",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE MÁQUINAS E EQUIPAMENTOS PARA ESCRITÓRIO",
+"cnae": "7733-1/00",
+"desc": "ALUGUEL DE MÁQUINAS E EQUIPAMENTOS PARA ESCRITÓRIO",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE MATERIAL E EQUIPAMENTO ESPORTIVO,",
+"cnae": "7721-7/00",
+"desc": "ALUGUEL DE EQUIPAMENTOS RECREATIVOS E ESPORTIVOS",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE MATERIAL MÉDICO",
+"cnae": "7729-2/03",
+"desc": "ALUGUEL DE MATERIAL MÉDICO",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE MOTOCICLETA, SEM CONDUTOR,",
+"cnae": "7719-5/99",
+"desc": "LOCAÇÃO DE OUTROS MEIOS DE TRANSPORTE NÃO ESPECIFICADOS ANTERIORMENTE, SEM CONDUTOR",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE MÓVEIS E UTENSÍLIOS, INCLUSIVE PARA FESTAS",
+"cnae": "7729-2/02",
+"desc": "ALUGUEL DE MÓVEIS, UTENSÍLIOS E APARELHOS DE USO DOMÉSTICO E PESSOAL; INSTRUMENTOS MUSICAIS",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE INSTRUMENTOS MUSICAIS",
+"cnae": "7729-2/02",
+"desc": "ALUGUEL DE MÓVEIS, UTENSÍLIOS E APARELHOS DE USO DOMÉSTICO E PESSOAL; INSTRUMENTOS MUSICAIS",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE OBJETOS DO VESTUÁRIO, JÓIAS E ACESSÓRIOS",
+"cnae": "7723-3/00",
+"desc": "ALUGUEL DE OBJETOS DO VESTUÁRIO, JÓIAS E ACESSÓRIOS",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE OUTRAS MÁQUINAS E EQUIPAMENTOS COMERCIAIS E INDUSTRIAIS NÃO ESPECIFICADOS ANTERIORMENTE, SEM OPERADOR",
+"cnae": "7739-0/99",
+"desc": "ALUGUEL DE OUTRAS MÁQUINAS E EQUIPAMENTOS COMERCIAIS E INDUSTRIAIS NÃO ESPECIFICADOS ANTERIORMENTE, SEM OPERADOR",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE PALCOS, COBERTURAS E OUTRAS ESTRUTURAS DE USO TEMPORÁRIO, EXCETO ANDAIMES",
+"cnae": "7739-0/03",
+"desc": "ALUGUEL DE PALCOS, COBERTURAS E OUTRAS ESTRUTURAS DE USO TEMPORÁRIO, EXCETO ANDAIMES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCADOR(A) DE VÍDEO GAMES,",
+"cnae": "7722-5/00",
+"desc": "ALUGUEL DE FITAS DE VIDEO, DVDS E SIMILARES",
+"iss": "N",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "LOCUTOR(A) DE MENSAGENS FONADAS E AO VIVO",
+"cnae": "9609-2/99",
+"desc": "OUTRAS ATIVIDADES DE SERVIÇOS PESSOAIS NÃO ESPECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "MÁGICO(A)",
+"cnae": "9329-8/99",
+"desc": "OUTRAS ATIVIDADES DE RECREAÇÃO E LAZER NÃO ESPECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "MANICURE/PEDICURE",
+"cnae": "9602-5/01",
+"desc": "CABELEIREIROS, MANICURE E PEDICURE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "MAQUIADOR(A)",
+"cnae": "9602-5/02",
+"desc": "ATIVIDADES DE ESTÉTICA E OUTROS SERVIÇOS DE CUIDADOS COM A BELEZA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "MARCENEIRO(A) SOB ENCOMENDA OU NÃO,",
+"cnae": "3101-2/00",
+"desc": "FABRICAÇÃO DE MÓVEIS COM PREDOMINÂNCIA DE MADEIRA",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "MARMITEIRO(A)",
+"cnae": "5620-1/04",
+"desc": "FORNECIMENTO DE ALIMENTOS PREPARADOS PREPONDERANTEMENTE PARA CONSUMO DOMICILIAR",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "MECÂNICO(A) DE MOTOCICLETAS E MOTONETAS",
+"cnae": "4543-9/00",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE MOTOCICLETAS E MOTONETAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "MECÂNICO(A) DE VEÍCULOS",
+"cnae": "4520-0/01",
+"desc": "SERVIÇOS DE MANUTENÇÃO E REPARAÇÃO MECÂNICA DE VEÍCULOS AUTOMOTORES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "MERCEEIRO(A)/VENDEIRO(A)",
+"cnae": "4712-1/00",
+"desc": "COMÉRCIO VAREJISTA DE MERCADORIAS EM GERAL, COM PREDOMINÂNCIA DE PRODUTOS ALIMENTÍCIOS - MINIMERCADOS, MERCEARIAS E ARMAZÉNS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "MERGULHADOR(A) (ESCAFANDRISTA)",
+"cnae": "7490-1/02",
+"desc": "ESCAFANDRIA E MERGULHO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "MOENDEIRO(A)",
+"cnae": "1069-4/00",
+"desc": "MOAGEM E FABRICAÇÃO DE PRODUTOS DE ORIGEM VEGETAL NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "MONTADOR(A) DE MÓVEIS",
+"cnae": "3329-5/01",
+"desc": "SERVIÇOS DE MONTAGEM DE MÓVEIS DE QUALQUER MATERIAL",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "MONTADOR(A) E INSTALADOR DE SISTEMAS E EQUIPAMENTOS DE ILUMINAÇÃO E SINALIZAÇÃO EM VIAS PÚBLICAS, PORTOS E AEROPORTOS",
+"cnae": "4329-1/04",
+"desc": "MONTAGEM E INSTALAÇÃO DE SISTEMAS E EQUIPAMENTOS DE ILUMINAÇÃO E SINALIZAÇÃO EM VIAS PÚBLICAS, PORTOS E AEROPORTOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "MOTOBOY",
+"cnae": "5320-2/02",
+"desc": "SERVIÇOS DE ENTREGA RÁPIDA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "MOTORISTA (POR APLICATIVO OU NÃO)",
+"cnae": "4923-0/02",
+"desc": "SERVIÇO DE TRANSPORTE DE PASSAGEIROS – LOCAÇÃO DE AUTOMÓVEIS COM MOTORISTA",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "MOTOTAXISTA",
+"cnae": "4923-0/01",
+"desc": "SERVIÇO DE TÁXI",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "MOVELEIRO(A)",
+"cnae": "3103-9/00",
+"desc": "FABRICAÇÃO DE MÓVEIS DE OUTROS MATERIAIS, EXCETO MADEIRA E METAL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "MOVELEIRO(A) DE MÓVEIS METÁLICOS",
+"cnae": "3102-1/00",
+"desc": "FABRICAÇÃO DE MÓVEIS COM PREDOMINÂNCIA DE METAL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "OLEIRO(A)",
+"cnae": "2342-7/02",
+"desc": "FABRICAÇÃO DE ARTEFATOS DE CERÂMICA E BARRO COZIDO PARA USO NA CONSTRUÇÃO, EXCETO AZULEJOS E PISOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "ORGANIZADOR(A) DE EXCURSÕES EM VEÍCULO PRÓPRIO, MUNICIPAL",
+"cnae": "4929-9/03",
+"desc": "ORGANIZAÇÃO DE EXCURSÕES EM VEÍCULOS RODOVIÁRIOS PRÓPRIOS, MUNICIPAL",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "OURIVES",
+"cnae": "9529-1/06",
+"desc": "REPARAÇÃO DE JÓIAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PADEIRO(A)",
+"cnae": "1091-1/01",
+"desc": "FABRICAÇÃO DE PRODUTOS DE PANIFICAÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "PANFLETEIRO(A)",
+"cnae": "7319-0/02",
+"desc": "PROMOÇÃO DE VENDAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PAPELEIRO(A)",
+"cnae": "4761-0/03",
+"desc": "COMÉRCIO VAREJISTA DE ARTIGOS DE PAPELARIA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "PASTILHEIRO(A)",
+"cnae": "4330-4/05",
+"desc": "APLICAÇÃO DE REVESTIMENTOS E DE RESINAS EM INTERIORES E EXTERIORES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PEDREIRO",
+"cnae": "4399-1/03",
+"desc": "OBRAS DE ALVENARIA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PEIXEIRO(A)",
+"cnae": "4722-9/02",
+"desc": "PEIXARIA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "PINTOR(A) DE AUTOMÓVEIS",
+"cnae": "4520-0/02",
+"desc": "SERVIÇOS DE LANTERNAGEM OU FUNILARIA E PINTURA DE VEÍCULOS AUTOMOTORES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PINTOR(A) DE PAREDE",
+"cnae": "4330-4/04",
+"desc": "SERVIÇOS DE PINTURA DE EDIFÍCIOS EM GERAL",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PIPOQUEIRO(A)",
+"cnae": "5612-1/00",
+"desc": "SERVIÇOS AMBULANTES DE ALIMENTAÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "PISCINEIRO(A)",
+"cnae": "8129-0/00",
+"desc": "ATIVIDADES DE LIMPEZA NÃO ESPECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PIZZAIOLO(A) EM DOMICÍLIO INDEPENDENTE POCEIRO/CISTERNEIRO/ CACIMBEIRO",
+"cnae": "5620-1/02",
+"desc": "SERVIÇOS DE ALIMENTAÇÃO PARA EVENTOS E RECEPÇÕES - BUFÊ 05 PERFURAÇÃO E CONSTRUÇÃO DE POÇOS DE ÁGUA",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "PRESTADOR(A) DE SERVIÇOS DE COLHEITA SOB CONTRATO DE EMPREITADA",
+"cnae": "0161-0/03",
+"desc": "SERVIÇO DE PREPARAÇÃO DE TERRENO, CULTIVO E COLHEITA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PRESTADOR(A) DE SERVIÇOS DE PODA SOB CONTRATO DE EMPREITADA",
+"cnae": "0161-0/02",
+"desc": "SERVIÇO DE PODA DE ARVORES PARA LAVOURA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PRESTADOR(A) DE SERVIÇOS DE PREPARAÇÃO DE TERRENOS SOB CONTRATO DE EMPREITADA",
+"cnae": "0161-0/03",
+"desc": "SERVIÇO DE PREPARAÇÃO DE TERRENO, CULTIVO E COLHEITA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PRESTADOR(A) DE SERVIÇOS DE ROÇAGEM, DESTOCAMENTO, LAVRAÇÃO, GRADAGEM E SULCAMENTO SOB CONTRATO DE EMPREITADA",
+"cnae": "0161-0/03",
+"desc": "SERVIÇO DE PREPARAÇÃO DE TERRENO, CULTIVO E COLHEITA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PRESTADOR(A) DE SERVIÇOS DE SEMEADURA SOB CONTRATO DE EMPREITADA",
+"cnae": "0161-0/03",
+"desc": "SERVIÇO DE PREPARAÇÃO DE TERRENO, CULTIVO E COLHEITA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PROFESSOR(A) PARTICULAR",
+"cnae": "8599-6/99",
+"desc": "OUTRAS ATIVIDADES DE ENSINO NÃO ESPECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PROMOTOR(A) DE EVENTOS",
+"cnae": "8230-0/01",
+"desc": "SERVIÇOS DE ORGANIZAÇÃO DE FEIRAS, CONGRESSOS, EXPOSIÇÕES E FESTAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PROMOTOR(A) DE TURISMO LOCAL",
+"cnae": "7990-2/00",
+"desc": "SERVIÇOS DE RESERVAS E OUTROS SERVIÇOS DE TURISMO NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PROMOTOR(A) DE VENDAS",
+"cnae": "7319-0/02",
+"desc": "PROMOÇÃO DE VENDAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE ALBERGUE NÃO ASSISTENCIAL",
+"cnae": "5590-6/01",
+"desc": "ALBERGUES, EXCETO ASSISTENCIAIS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE BAR E CONGÊNERES, COM ENTRETENIMENTO,",
+"cnae": "5611-2/05",
+"desc": "BARES E OUTROS ESTABELECIMENTOS ESPECIALIZADOS EM SERVIR BEBIDAS, COM ENTRETENIMENTO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE BAR E CONGÊNERES, SEM ENTRETENIMENTO,",
+"cnae": "5611-2/04",
+"desc": "BARES E OUTROS ESTABELECIMENTOS ESPECIALIZADOS EM SERVIR BEBIDAS, SEM ENTRETENIMENTO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE CAMPING",
+"cnae": "5590-6/02",
+"desc": "CAMPINGS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE CANTINAS",
+"cnae": "5620-1/03",
+"desc": "CANTINAS - SERVIÇOS DE ALIMENTAÇÃO PRIVATIVOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE CARRO DE SOM PARA FINS PUBLICITÁRIOS",
+"cnae": "7319-0/99",
+"desc": "OUTRAS ATIVIDADES DE PUBLICIDADE NÃO ESPECIFICADAS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE CASA DE CHÁ",
+"cnae": "5611-2/03",
+"desc": "LANCHONETES, CASAS DE CHÁ, DE SUCOS E SIMILARES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE CASA DE SUCOS",
+"cnae": "5611-2/03",
+"desc": "LANCHONETES, CASAS DE CHÁ, DE SUCOS E SIMILARES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE CASAS DE FESTAS E EVENTOS",
+"cnae": "8230-0/02",
+"desc": "CASAS DE FESTAS E EVENTOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE ESTACIONAMENTO DE VEÍCULOS",
+"cnae": "5223-1/00",
+"desc": "ESTACIONAMENTO DE VEÍCULOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE FLIPERAMA",
+"cnae": "9329-8/04",
+"desc": "EXPLORAÇÃO DE JOGOS ELETRÔNICOS RECREATIVOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE HOSPEDARIA",
+"cnae": "5590-6/99",
+"desc": "OUTROS ALOJAMENTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE LANCHONETE",
+"cnae": "5611-2/03",
+"desc": "LANCHONETES, CASAS DE CHÁ, DE SUCOS E SIMILARES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE PENSÃO",
+"cnae": "5590-6/03",
+"desc": "PENSÕES (ALOJAMENTO)",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE RESTAURANTE",
+"cnae": "5611-2/01",
+"desc": "RESTAURANTES E SIMILARES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE SALA DE ACESSO À INTERNET",
+"cnae": "8299-7/07",
+"desc": "SALAS DE ACESSO À INTERNET",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "PROPRIETÁRIO(A) DE SALÃO DE JOGOS DE SINUCA E BILHAR",
+"cnae": "9329-8/03",
+"desc": "EXPLORAÇÃO DE JOGOS DE SINUCA, BILHAR E SIMILARES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "QUEIJEIRO(A)/MANTEIGUEIRO(A)",
+"cnae": "1052-0/00",
+"desc": "FABRICAÇÃO DE LATICÍNIOS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "QUITANDEIRO(A)",
+"cnae": "4724-5/00",
+"desc": "COMÉRCIO VAREJISTA DE HORTIFRUTIGRANJEIROS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "QUITANDEIRO(A) AMBULANTE",
+"cnae": "5612-1/00",
+"desc": "SERVIÇOS AMBULANTES DE ALIMENTAÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "RECARREGADOR(A) DE CARTUCHOS PARA EQUIPAMENTOS DE INFORMÁTICA",
+"cnae": "4751-2/02",
+"desc": "RECARGA DE CARTUCHOS PARA EQUIPAMENTOS DE INFORMÁTICA",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "RECICLADOR(A) DE BORRACHA, MADEIRA, PAPEL E VIDRO",
+"cnae": "3839-4/99",
+"desc": "RECUPERAÇÃO DE MATERIAIS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "RECICLADOR (A) DE MATERIAIS METÁLICOS, EXCETO ALUMÍNIO",
+"cnae": "3831-9/99",
+"desc": "RECUPERAÇÃO DE MATERIAIS METÁLICOS, EXCETO ALUMÍNIO",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "RECICLADOR (A) DE MATERIAIS PLÁSTICOS",
+"cnae": "3832-7/00",
+"desc": "RECUPERAÇÃO DE MATERIAIS PLÁSTICOS",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "RECICLADOR (A) DE SUCATAS DE ALUMÍNIO",
+"cnae": "3831-9/01",
+"desc": "RECUPERAÇÃO DE SUCATAS DE ALUMÍNIO",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "REDEIRO(A)",
+"cnae": "1353-7/00",
+"desc": "FABRICAÇÃO DE ARTEFATOS DE CORDOARIA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "RELOJOEIRO(A)",
+"cnae": "9529-1/03",
+"desc": "REPARAÇÃO DE RELÓGIOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "RENDEIRO(A)",
+"cnae": "1359-6/00",
+"desc": "FABRICAÇÃO DE OUTROS PRODUTOS TÊXTEIS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE APARELHOS E EQUIPAMENTOS PARA DISTRIBUIÇÃO E CONTROLE DE ENERGIA ELÉTRICA",
+"cnae": "3313-9/99",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE MÁQUINAS, APARELHOS E MATERIAIS ELÉTRICOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR (A) DE ARTIGOS DE TAPEÇARIA",
+"cnae": "9529-1/05",
+"desc": "REPARAÇÃO DE ARTIGOS DO MOBILIÁRIO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE ARTIGOS E ACESSÓRIOS DO VESTUÁRIO",
+"cnae": "9529-1/99",
+"desc": "REPARAÇÃO E MANUTENÇÃO DE OUTROS OBJETOS E EQUIPAMENTOS PESSOAIS E DOMÉSTICOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE BALANÇAS INDUSTRIAIS E COMERCIAIS",
+"cnae": "3314-7/10",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE MÁQUINAS E EQUIPAMENTOS PARA USO GERAL NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE BATERIAS E ACUMULADORES ELÉTRICOS, EXCETO PARA VEÍCULOS,",
+"cnae": "3313-9/02",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE BATERIAS E ACUMULADORES ELÉTRICOS, EXCETO PARA VEÍCULOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE BICICLETA",
+"cnae": "9529-1/04",
+"desc": "REPARAÇÃO DE BICICLETAS, TRICICLOS E OUTROS VEÍCULOS NÃO MOTORIZADOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE BRINQUEDOS",
+"cnae": "9529-1/99",
+"desc": "REPARAÇÃO E MANUTENÇÃO DE OUTROS OBJETOS E EQUIPAMENTOS PESSOAIS E DOMÉSTICOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE CORDAS, VELAMES E LONAS",
+"cnae": "3319-8/00",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE EQUIPAMENTOS E PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE EMBARCAÇÕES PARA ESPORTE E LAZER",
+"cnae": "3317-1/02",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE EMBARCAÇÕES PARA ESPORTE E LAZER",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE EQUIPAMENTOS ESPORTIVOS",
+"cnae": "9529-1/99",
+"desc": "REPARAÇÃO E MANUTENÇÃO DE OUTROS OBJETOS E EQUIPAMENTOS PESSOAIS E DOMÉSTICOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE EQUIPAMENTOS HIDRÁULICOS E PNEUMÁTICOS, EXCETO VÁLVULAS,",
+"cnae": "3314-7/02",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE EQUIPAMENTOS HIDRÁULICOS E PNEUMÁTICOS, EXCETO VÁLVULAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE EQUIPAMENTOS MÉDICO-HOSPITALARES NÃO ELETRÔNICOS",
+"cnae": "3319-8/00",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE EQUIPAMENTOS E PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE EXTINTOR DE INCÊNDIO",
+"cnae": "3314-7/10",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE MÁQUINAS E EQUIPAMENTOS PARA USO GERAL NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE FILTROS INDUSTRIAIS",
+"cnae": "3314-7/10",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE MÁQUINAS E EQUIPAMENTOS PARA USO GERAL NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE GERADORES, TRANSFORMADORES E MOTORES ELÉTRICOS",
+"cnae": "3313-9/01",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE GERADORES, TRANSFORMADORES E MOTORES ELÉTRICOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE GUARDA CHUVA E SOMBRINHAS",
+"cnae": "9529-1/99",
+"desc": "REPARAÇÃO E MANUTENÇÃO DE OUTROS OBJETOS E EQUIPAMENTOS PESSOAIS E DOMÉSTICOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE INSTRUMENTOS MUSICAIS",
+"cnae": "9529-1/99",
+"desc": "REPARAÇÃO E MANUTENÇÃO DE OUTROS OBJETOS E EQUIPAMENTOS PESSOAIS E DOMÉSTICOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE MÁQUINAS DE ESCREVER, CALCULAR E DE OUTROS EQUIPAMENTOS NÃO ELETRÔNICOS PARA ESCRITÓRIO",
+"cnae": "3314-7/09",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE MÁQUINAS DE ESCREVER, CALCULAR E DE OUTROS EQUIPAMENTOS NÃO ELETRÔNICOS PARA ESCRITÓRIO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE MÁQUINAS E APARELHOS DE REFRIGERAÇÃO E VENTILAÇÃO PARA USO INDUSTRIAL E COMERCIAL",
+"cnae": "3314-7/07",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE MÁQUINAS E APARELHOS DE REFRIGERAÇÃO E VENTILAÇÃO PARA USO INDUSTRIAL E COMERCIAL",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE MÁQUINAS GRÁFICA",
+"cnae": "3314-7/99",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE OUTRAS MÁQUINAS E EQUIPAMENTOS PARA USOS INDUSTRIAIS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE MÁQUINAS E EQUIPAMENTOS PARA A INDÚSTRIA DA MADEIRA",
+"cnae": "3314-7/99",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE OUTRAS MÁQUINAS E EQUIPAMENTOS PARA USOS INDUSTRIAIS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE MÁQUINAS E EQUIPAMENTOS PARA A INDÚSTRIA TÊXTIL, DO VESTUÁRIO, DO COURO E CALÇADOS",
+"cnae": "3314-7/20",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE MÁQUINAS E EQUIPAMENTOS PARA A INDÚSTRIA TÊXTIL, DO VESTUÁRIO, DO COURO E CALÇADOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE MÁQUINAS E EQUIPAMENTOS PARA AGRICULTURA E PECUÁRIA",
+"cnae": "3314-7/11",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE MÁQUINAS E EQUIPAMENTOS PARA AGRICULTURA E PECUÁRIA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE MÁQUINAS E EQUIPAMENTOS PARA AS INDÚSTRIAS DE ALIMENTOS, BEBIDAS E FUMO",
+"cnae": "3314-7/19",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE MÁQUINAS E EQUIPAMENTOS PARA AS INDÚSTRIAS DE ALIMENTOS, BEBIDAS E FUMO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A)",
+"cnae": "3314-7/01",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE MÁQUINAS MOTRIZES NÃO ELÉTRICAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A)",
+"cnae": "3314-7/10",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE MÁQUINAS E EQUIPAMENTOS PARA USO GERAL NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE MÁQUINAS PARA ENCADERNAÇÃO",
+"cnae": "3314-7/99",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE OUTRAS MÁQUINAS E EQUIPAMENTOS PARA USOS INDUSTRIAIS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE MÁQUINAS, APARELHOS E EQUIPAMENTOS PARA INSTALAÇÕES TÉRMICAS",
+"cnae": "3314-7/06",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE MÁQUINAS, ES N EQUIPAMENTOS PARA INSTALAÇÕES TÉRMICAS",
+"iss": null,
+"icms": null,
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE MÓVEIS",
+"cnae": "9529-1/05",
+"desc": "REPARAÇÃO DE ARTIGOS DO MOBILIÁRIO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE PANELAS (PANELEIRO)",
+"cnae": "9529-1/99",
+"desc": "REPARAÇÃO E MANUTENÇÃO DE OUTROS OBJETOS E EQUIPAMENTOS PESSOAIS E DOMÉSTICOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE TANQUES, RESERVATÓRIOS METÁLICOS E CALDEIRAS, EXCETO PARA VEÍCULOS,",
+"cnae": "3311-2/00",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE TANQUES, RESERVATÓRIOS METÁLICOS E CALDEIRAS, EXCETO PARA VEÍCULOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE TOLDOS E PERSIANAS",
+"cnae": "9529-1/05",
+"desc": "REPARAÇÃO DE ARTIGOS DO MOBILIÁRIO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE TONÉIS, BARRIS E PALETES DE MADEIRA",
+"cnae": "3319-8/00",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE EQUIPAMENTOS E PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE TRATORES AGRÍCOLAS",
+"cnae": "3314-7/12",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE TRATORES AGRÍCOLAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REPARADOR(A) DE VEÍCULOS DE TRAÇÃO ANIMAL",
+"cnae": "3319-8/00",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE EQUIPAMENTOS E PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "RESTAURADOR(A) DE INSTRUMENTOS MUSICAIS HISTÓRICOS",
+"cnae": "3319-8/00",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE EQUIPAMENTOS E PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "RESTAURADOR(A)",
+"cnae": "3319-8/00",
+"desc": "MANUTENÇÃO E REPARAÇÃO DE EQUIPAMENTOS E PRODUTOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "RESTAURADOR(A) DE LIVROS",
+"cnae": "9529-1/99",
+"desc": "REPARAÇÃO E MANUTENÇÃO DE OUTROS OBJETOS E EQUIPAMENTOS PESSOAIS E DOMÉSTICOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "RESTAURADOR(A) DE OBRAS DE ARTE",
+"cnae": "9002-7/02",
+"desc": "RESTAURAÇÃO DE OBRAS DE ARTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "RETIFICADOR(A) DE MOTORES PARA VEÍCULOS AUTOMOTORES",
+"cnae": "2950-6/00",
+"desc": "RECONDICIONAMENTO E RECUPERAÇÃO DE MOTORES PARA VEÍCULOS AUTOMOTORES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "REVELADOR(A) FOTOGRÁFICO",
+"cnae": "7420-0/03",
+"desc": "LABORATÓRIOS FOTOGRÁFICOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "SALGADEIRO(A)",
+"cnae": "5620-1/04",
+"desc": "FORNECIMENTO DE ALIMENTOS PREPARADOS PREPONDERANTEMENTE PARA CONSUMO DOMICILIAR",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "SALINEIRO/EXTRATOR DE SAL MARINHO",
+"cnae": "0892-4/01",
+"desc": "EXTRAÇÃO DE SAL MARINHO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "SALSICHEIRO(A)/LINGUICEIRO(A)",
+"cnae": "1013-9/01",
+"desc": "FABRICAÇÃO DE PRODUTOS DE CARNE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "SAPATEIRO(A)",
+"cnae": "9529-1/01",
+"desc": "REPARAÇÃO DE CALÇADOS, DE BOLSAS E ARTIGOS DE VIAGEM",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "SELEIRO(A)",
+"cnae": "1529-7/00",
+"desc": "FABRICAÇÃO DE ARTEFATOS DE COURO NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "SERIGRAFISTA",
+"cnae": "1813-0/99",
+"desc": "IMPRESSÃO DE MATERIAL PARA OUTROS USOS",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "SERIGRAFISTA PUBLICITÁRIO",
+"cnae": "1813-0/01",
+"desc": "IMPRESSÃO DE MATERIAL PARA USO PUBLICITÁRIO",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "SERRALHEIRO(A), EXCETO PARA ESQUADRIAS, SOB ENCOMENDA OU NÃO,",
+"cnae": "2542-0/00",
+"desc": "FABRICAÇÃO DE ARTIGOS DE SERRALHERIA, EXCETO ESQUADRIAS",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "SINTEQUEIRO(A)",
+"cnae": "4330-4/05",
+"desc": "APLICAÇÃO DE REVESTIMENTOS E DE RESINAS EM INTERIORES E EXTERIORES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "SOLDADOR(A)/BRASADOR(A)",
+"cnae": "2539-0/01",
+"desc": "SERVIÇOS DE USINAGEM, TORNEARIA E SOLDA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "SORVETEIRO(A)",
+"cnae": "4729-6/99",
+"desc": "COMÉRCIO VAREJISTA DE PRODUTOS ALIMENTÍCIOS EM GERAL OU ESPECIALIZADO EM PRODUTOS ALIMENTÍCIOS NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "SORVETEIRO(A) AMBULANTE",
+"cnae": "5612-1/00",
+"desc": "SERVIÇOS AMBULANTES DE ALIMENTAÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "TANOEIRO(A)",
+"cnae": "1623-4/00",
+"desc": "FABRICAÇÃO DE ARTEFATOS DE TANOARIA E DE EMBALAGENS DE MADEIRA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "TAPECEIRO(A)",
+"cnae": "1352-9/00",
+"desc": "FABRICAÇÃO DE ARTEFATOS DE TAPEÇARIA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "TATUADOR(A)",
+"cnae": "9609-2/06",
+"desc": "SERVIÇOS DE TATUAGEM E COLOCAÇÃO DE PIERCING",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TAXISTA",
+"cnae": "4923-0/01",
+"desc": "SERVIÇO DE TÁXI",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TECELÃO(Ã)",
+"cnae": "1322-7/00",
+"desc": "TECELAGEM DE FIOS DE FIBRAS TÊXTEIS NATURAIS, EXCETO ALGODÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "TECELÃO(Ã) DE ALGODÃO",
+"cnae": "1321-9/00",
+"desc": "TECELAGEM DE FIOS DE ALGODÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "TÉCNICO(A) DE SONORIZAÇÃO E DE ILUMINAÇÃO",
+"cnae": "9001-9/06",
+"desc": "ATIVIDADES DE SONORIZAÇÃO E DE ILUMINAÇÃO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TÉCNICO(A) DE MANUTENÇÃO DE COMPUTADOR",
+"cnae": "9511-8/00",
+"desc": "REPARAÇÃO E MANUTENÇÃO DE COMPUTADORES E DE EQUIPAMENTOS PERIFÉRICOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TÉCNICO(A) DE MANUTENÇÃO DE ELETRODOMÉSTICOS",
+"cnae": "9521-5/00",
+"desc": "REPARAÇÃO E MANUTENÇÃO DE EQUIPAMENTOS ELETROELETRÔNICOS DE USO PESSOAL E DOMÉSTICO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TÉCNICO(A) DE MANUTENÇÃO DE TELEFONIA",
+"cnae": "9512-6/00",
+"desc": "REPARAÇÃO E MANUTENÇÃO DE EQUIPAMENTOS DE COMUNICAÇÃO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TELHADOR(A)",
+"cnae": "4399-1/99",
+"desc": "SERVIÇOS ESPECIALIZADOS PARA CONSTRUÇÃO NÃO ESPECIFICADOS ANTERIORMENTE",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TINTUREIRO(A)",
+"cnae": "9601-7/02",
+"desc": "TINTURARIAS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TORNEIRO(A) MECÂNICO",
+"cnae": "2539-0/01",
+"desc": "SERVIÇOS DE USINAGEM, TORNEARIA E SOLDA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TOSADOR(A) DE ANIMAIS DOMÉSTICOS",
+"cnae": "9609-2/08",
+"desc": "HIGIENE E EMBELEZAMENTO DE ANIMAIS DOMÉSTICOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TOSQUIADOR(A)",
+"cnae": "0162-8/02",
+"desc": "SERVIÇO DE TOSQUIAMENTO DE OVINOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TRANSPORTADOR(A) AQUAVIÁRIO PARA PASSEIOS TURÍSTICOS",
+"cnae": "5099-8/01",
+"desc": "TRANSPORTE AQUAVIÁRIO PARA PASSEIOS TURÍSTICOS",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TRANSPORTADOR(A) ESCOLAR",
+"cnae": "4924-8/00",
+"desc": "TRANSPORTE ESCOLAR",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TRANSPORTADOR(A) DE MUDANÇAS",
+"cnae": "4930-2/04",
+"desc": "TRANSPORTE RODOVIÁRIO DE MUDANÇAS",
+"iss": "S",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "TRANSPORTADOR(A) INTERMUNICIPAL COLETIVO DE PASSAGEIROS SOB FRETE EM REGIÃO METROPOLITANA",
+"cnae": "4929-9/02",
+"desc": "TRANSPORTE RODOVIÁRIO COLETIVO DE PASSAGEIROS, SOB REGIME DE FRETAMENTO, INTERMUNICIPAL, INTERESTADUAL E INTERNACIONAL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "TRANSPORTADOR(A) INTERMUNICIPAL E INTERESTADUAL DE TRAVESSIA POR NAVEGAÇÃO FLUVIAL",
+"cnae": "5091-2/02",
+"desc": "TRANSPORTE POR NAVEGAÇÃO DE TRAVESSIA, INTERMUNICIPAL, INTERESTADUAL E INTERNACIONAL",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "TRANSPORTADOR(A) MARÍTIMO DE CARGA",
+"cnae": "5011-4/01",
+"desc": "TRANSPORTE MARÍTIMO DE CABOTAGEM - CARGA",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "TRANSPORTADOR(A) MUNICIPAL DE CARGAS NÃO PERIGOSAS",
+"cnae": "4930-2/01",
+"desc": "TRANSPORTE RODOVIÁRIO DE CARGA, EXCETO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TRANSPORTADOR(A) MUNICIPAL COLETIVO DE PASSAGEIROS SOB FRETE",
+"cnae": "4929-9/01",
+"desc": "TRANSPORTE RODOVIÁRIO COLETIVO DE PASSAGEIROS SOB REGIME DE FRETAMENTO, MUNICIPAL",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TRANSPORTADOR(A) MUNICIPAL DE TRAVESSIA POR NAVEGAÇÃO",
+"cnae": "5091-2/01",
+"desc": "TRANSPORTE POR NAVEGAÇÃO DE TRAVESSIA, MUNICIPAL",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TRANSPORTADOR(A) MUNICIPAL HIDROVIÁRIO DE CARGAS",
+"cnae": "5021-1/01",
+"desc": "TRANSPORTE POR NAVEGAÇÃO INTERIOR DE CARGA, MUNICIPAL, EXCETO TRAVESSIA",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "TRICOTEIRO(A)",
+"cnae": "1422-3/00",
+"desc": "FABRICAÇÃO DE ARTIGOS DO VESTUÁRIO, PRODUZIDOS EM MALHARIAS E TRICOTAGENS, EXCETO MEIAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "VASSOUREIRO(A)",
+"cnae": "3291-4/00",
+"desc": "FABRICAÇÃO DE ESCOVAS, PINCÉIS E VASSOURAS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "VENDEDOR(A) AMBULANTE DE PRODUTOS ALIMENTÍCIOS",
+"cnae": "5612-1/00",
+"desc": "SERVIÇOS AMBULANTES DE ALIMENTAÇÃO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "VENDEDOR(A) DE AVES VIVAS, COELHOS E OUTROS PEQUENOS ANIMAIS PARA ALIMENTAÇÃO",
+"cnae": "4724-5/00",
+"desc": "COMÉRCIO VAREJISTA DE HORTIFRUTIGRANJEIROS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "VERDUREIRO",
+"cnae": "4724-5/00",
+"desc": "COMÉRCIO VAREJISTA DE HORTIFRUTIGRANJEIROS",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "VIDRACEIRO DE AUTOMÓVEIS",
+"cnae": "4520-0/01",
+"desc": "SERVIÇOS DE MANUTENÇÃO E REPARAÇÃO MECÂNICA DE VEÍCULOS AUTOMOTORES",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "VIDRACEIRO DE EDIFICAÇÕES",
+"cnae": "4330-4/99",
+"desc": "OUTRAS OBRAS DE ACABAMENTO DA CONSTRUÇÃO",
+"iss": "S",
+"icms": "N",
+"tabela": "A"
+},
+{
+"ocupacao": "VINAGREIRO",
+"cnae": "1099-6/01",
+"desc": "FABRICAÇÃO DE VINAGRES",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "VIVEIRISTA",
+"cnae": "0121-1/01",
+"desc": "HORTICULTURA, EXCETO MORANGO",
+"iss": "N",
+"icms": "S",
+"tabela": "A"
+},
+{
+"ocupacao": "TRANSPORTADOR AUTÔNOMO DE CARGA - MUNICIPAL",
+"cnae": "4930-2/01",
+"desc": "TRANSPORTE RODOVIÁRIO DE CARGA, EXCETO PRODUTOS PERIGOSOS E MUDANÇAS, MUNICIPAL",
+"iss": "S",
+"icms": "N",
+"tabela": "B"
+},
+{
+"ocupacao": "TRANSPORTADOR AUTÔNOMO DE CARGA INTERMUNICIPAL, INTERESTADUAL E INTERNACIONAL",
+"cnae": "4930-2/02",
+"desc": "TRANSPORTE RODOVIÁRIO DE CARGA, EXCETO PRODUTOS PERIGOSOS E MUDANÇAS, INTERMUNICIPAL, INTERESTADUAL E INTERNACIONAL",
+"iss": "N",
+"icms": "S",
+"tabela": "B"
+},
+{
+"ocupacao": "TRANSPORTADOR AUTÔNOMO DE CARGA - PRODUTOS PERIGOSOS",
+"cnae": "4930-2/03",
+"desc": "TRANSPORTE RODOVIÁRIO DE PRODUTOS PERIGOSOS",
+"iss": "S",
+"icms": "S",
+"tabela": "B"
+},
+{
+"ocupacao": "TRANSPORTADOR AUTÔNOMO DE CARGA - MUDANÇAS",
+"cnae": "4930-2/04",
+"desc": "TRANSPORTE RODOVIÁRIO DE MUDANÇAS",
+"iss": "S",
+"icms": "S",
+"tabela": "B"
+}
+]
+}

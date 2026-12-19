@@ -16,9 +16,9 @@ Como a cópia é organizada:
 import json
 import logging
 import os
+import re
 import shutil
 import sys
-import time
 from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
@@ -42,6 +42,20 @@ log = logging.getLogger("snapshot")
 SHARDS = 256
 GRANDE = 150_000
 ARQUIVOS_DE_OUTROS_ROBOS = ("noticias.json", "contadores_externos.json", "revisao.json")
+_PARTE_DA_EXPORTACAO = re.compile(r"^(s\d+\.json|manifest\.json|g/.*)$")
+
+
+def _e_da_exportacao(rel: str) -> bool:
+    """Arquivo que esta exportação gera de novo (e por isso pode ser trocado)."""
+    return bool(_PARTE_DA_EXPORTACAO.match(rel))
+
+
+def _ler_fora_da_exportacao(pasta: Path) -> dict[str, bytes]:
+    """Conteúdo de tudo que a pasta tem e a exportação NÃO recria (pacotes de outros scripts)."""
+    if not pasta.exists():
+        return {}
+    return {arq.relative_to(pasta).as_posix(): arq.read_bytes() for arq in pasta.rglob("*")
+            if arq.is_file() and not _e_da_exportacao(arq.relative_to(pasta).as_posix())}
 VERSAO = 1
 
 # listas guardadas completas (até o teto): caminho -> (bases com parâmetros fixos, teto de itens)
@@ -62,23 +76,22 @@ LISTAS = {
 }
 # respostas guardadas exatamente como o site pede
 FIXAS = [
-    "/saude", "/cortes", "/cartao-corporativo", "/emendas", "/coletas?limit=30", "/fontes/status", "/legislacao-resumo", "/fluxo-federativo", "/eleicoes/anos", "/contadores",
+    "/profissoes", "/empresas-tipos", "/saude", "/cortes", "/cartao-corporativo", "/emendas", "/coletas?limit=30", "/fontes/status", "/legislacao-resumo", "/fluxo-federativo", "/eleicoes/anos", "/contadores",
     "/mapa/estados", "/agora/eventos", "/partidos/composicao", "/assembleias", "/gastos/entes", "/orgaos",
-    "/dividas/estados", "/historico-estados", "/dividas/municipios", "/dividas/devedores?limit=20", "/indicadores-sociais/nomes", "/saneamento", "/saude/painel", "/ensino", "/sancoes", "/tcu-inabilitados", "/tcu-irregulares", "/justica", "/cpis", "/aeroportos", "/multas-ambientais", "/lista-suja", "/renuncia-fiscal", "/sancoes/contratos?limit=40", "/fidelidade?casa=camara", "/fidelidade?casa=senado", "/social", "/trabalho", "/ambiente", "/viagens", "/servidores", "/acidentes-rodovias", "/igc", "/iva", "/caged", "/ocorrencias?limit=200", "/diarios-oficiais/status", "/transito/malha", "/transito/agora", "/doadores", "/fundos", "/energia-tarifas", "/obras-gestao?escopo=pais", "/indicadores",
-    "/empresas-setores", "/fornecedores-cruzados?limit=60", "/economia",
+    "/dividas/estados", "/historico-estados", "/dividas/municipios", "/dividas/devedores?limit=20", "/indicadores-sociais/nomes", "/saneamento", "/saude/painel", "/saude/vacinacao", "/saude/minimo", "/votos-tribunais", "/ensino", "/sancoes", "/tcu-inabilitados", "/tcu-irregulares", "/justica", "/cpis", "/aeroportos", "/multas-ambientais", "/lista-suja", "/renuncia-fiscal", "/sancoes/contratos?limit=40", "/fidelidade?casa=camara", "/fidelidade?casa=senado", "/social", "/trabalho", "/ambiente", "/viagens", "/servidores", "/acidentes-rodovias", "/igc", "/iva", "/caged", "/ocorrencias?limit=200", "/diarios-oficiais/status", "/transito/malha", "/transito/agora", "/doadores", "/fundos", "/energia-tarifas", "/obras-gestao?escopo=pais", "/indicadores",
+    "/ambiente/bioma-municipios", "/ambiente/desmatamento-municipios", "/ambiente/animais", "/ambiente/agua", "/empresas-setores", "/fornecedores-cruzados?limit=60", "/economia",
     "/economia?nomes=divida_bruta_pib,divida_liquida_pib,juros_nominais_pib,endividamento_familias,inadimplencia_pf,inadimplencia_pj",
     "/economia?nomes=ipca_12m,selic,desemprego,dolar,pib_12m",
     "/economia?nomes=ibovespa,ipca_mes,ipca_12m,selic,salario_minimo,balanca_saldo,balanca_export,balanca_import,pib_var_anual,dolar,desemprego",
     "/recuperacao-judicial/resumo", "/recuperacao-judicial/resumo?tipo=falencia",
-    "/alertas-mapbiomas/territorio", "/alertas-mapbiomas", "/malha/status", "/caged/estoque", "/escandalos-fila", "/diarios-oficiais", "/seguranca", "/dividas/familias-estados", "/dividas/empresas", "/economia-empresas", "/resumo-contratos", "/escandalos", "/crimes-politicos", "/premios", "/robos", "/robos/auditoria", "/robos/congresso", "/robos/noticias", "/robos/saude", "/robos/economia", "/robos/eleicoes", "/robos/seguranca", "/robos/obras", "/robos/ambiente", "/robos/transparencia", "/robos/gemini", "/julgamentos", "/faccoes", "/transito",
+    "/alertas-mapbiomas/territorio", "/alertas-mapbiomas", "/malha/status", "/caged/estoque", "/escandalos-fila", "/diarios-oficiais", "/seguranca", "/dividas/familias-estados", "/dividas/empresas", "/economia-empresas", "/resumo-contratos", "/escandalos", "/crimes-politicos", "/premios", "/julgamentos", "/faccoes", "/transito",
 ]
+FIXAS += ["/concursos/cobertura"] + [f"/concursos?ato={a}" for a in ("convocacao", "nomeacao", "homologacao", "retificacao", "prorrogacao")]
+FIXAS += ["/concursos", "/cursos", "/eventos", "/eventos-patrocinios"] + [f"/eventos?uf={u}" for u in UFS] + [f"/eventos-patrocinios?uf={u}" for u in UFS]
 FIXAS += [f"/escandalos/{arq.stem}" for arq in sorted((Path(__file__).resolve().parents[1] / "app" / "dados" / "escandalos").glob("*.json"))]
-def _slug_policia(nome: str) -> str:
-    from app import policias
-    return policias.slug(nome)
-
-
-FIXAS += ["/policias"] + [f"/policias/{_slug_policia(arq.stem)}" for arq in sorted((Path(__file__).resolve().parents[1] / "app" / "dados" / "policias").glob("*.json"))
+FIXAS += ["/ensino/professores", "/ensino/redes"] + [f"/ensino/redes?uf={u}" for u in UFS]  # aba Ensino: salários e redes
+FIXAS += ["/catastrofes", "/catastrofes/rodovias"] + [f"/catastrofes/rodovias?ano={a}" for a in range(2021, date.today().year + 1)]  # aba Catástrofes e acidentes
+FIXAS += ["/policias"] + [f"/policias/{arq.stem}" for arq in sorted((Path(__file__).resolve().parents[1] / "app" / "dados" / "policias").glob("*.json"))
                           if not arq.name.startswith("aisp-")]
 # quantos detalhes (popouts) guardar por tipo
 TETO_DETALHE = {"votacoes": 1500, "proposicoes": 2500, "legislacao": 2500, "contratos": 1200, "obras": 1500,
@@ -123,11 +136,7 @@ class Exportador:
         if k in self.dados:
             return self.dados[k]
         self.consultas += 1
-        for tentativa in range(6):  # 429 da própria API (limite de consultas pesadas): espera e tenta de novo
-            r = self.cli.get(caminho, params={a: b for a, b in (params or {}).items() if b not in (None, "")})
-            if r.status_code != 429:
-                break
-            time.sleep(min(10 * (tentativa + 1), 60))
+        r = self.cli.get(caminho, params={a: b for a, b in (params or {}).items() if b not in (None, "")})
         if r.status_code == 200:
             valor = r.json()
         else:
@@ -205,8 +214,7 @@ class Exportador:
         docs += [c["cnpj_fornecedor"] for c in contratos if c.get("cnpj_fornecedor")]
         docs += [e["cnpj"] for e in listas["/empresas"][0]]
         docs += [d["cnpj"] for d in listas["/dividas/devedores"][0]]
-        docs = [d for d in dict.fromkeys(docs) if d and len(str(d)) == 14 and str(d).isdigit()]  # só CNPJ; 11 dígitos é CPF
-        for doc in docs[:TETO_DETALHE["fornecedores"]]:
+        for doc in list(dict.fromkeys(docs))[:TETO_DETALHE["fornecedores"]]:
             self.get(f"/fornecedores/{doc}")
             self.get(f"/empresas/{doc}")
 
@@ -317,14 +325,23 @@ class Exportador:
     # ---------- gravação ----------
     def gravar(self, pasta: Path):
         # arquivos de outros robôs (scripts/noticias_rapido.py) não podem sumir junto com a pasta
+        # só o que esta exportação recria (s<N>.json, g/, manifest.json) é trocado; pacotes e cópias feitos por outros
+        # scripts (p/, eleições, eventos, catástrofes...) são guardados e voltam, senão um commit apaga o que não é gerado aqui
         proprios = {a: (pasta / a).read_bytes() for a in ARQUIVOS_DE_OUTROS_ROBOS if (pasta / a).exists()}
+        guardados = _ler_fora_da_exportacao(pasta)
         if pasta.exists():
             shutil.rmtree(pasta)
         pasta.mkdir(parents=True)
-        for nome, conteudo in proprios.items():
-            (pasta / nome).write_bytes(conteudo)
+        for nome, conteudo in {**guardados, **proprios}.items():
+            destino = pasta / nome
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_bytes(conteudo)
         # textos e siglas padronizados também nos dados já gravados
-        tamanho = gravar_partes(pasta, {k: limpar(v) for k, v in self.dados.items()})
+        limpos = {k: limpar(v) for k, v in self.dados.items()}
+        tamanho = gravar_partes(pasta, limpos)
+        # pacotes por tela (dados/p/…) e resumos da tela inicial: ver scripts/pacotes_copia.py
+        from scripts.pacotes_copia import gravar_pacotes
+        pacotes = gravar_pacotes(pasta, limpos, FIXAS)
         with SessionLocal() as db:
             ultima = db.scalar(select(func.max(Parlamentar.id)))  # noqa: F841 (só garante que o banco responde)
             contagem = {"parlamentares": db.scalar(select(func.count()).select_from(Parlamentar)),
@@ -333,7 +350,7 @@ class Exportador:
                         "normas": db.scalar(select(func.count()).select_from(Norma))}
         manifest = {"versao": VERSAO, "gerado_em": datetime.now().astimezone().isoformat(timespec="minutes"),
                     "shards": SHARDS, "bases": self.bases, "totais": self.totais, "contagem": contagem,
-                    "consultas": len(self.dados), "bytes": tamanho}
+                    "consultas": len(self.dados), "bytes": tamanho, "pacotes": pacotes}
         (pasta / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1, default=_json), encoding="utf-8")
         return manifest
 

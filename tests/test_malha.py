@@ -225,5 +225,6 @@ def test_exportacao_da_copia_inclui_a_rota_do_mapbiomas_por_territorio_e_a_tela_
     raiz = Path(__file__).resolve().parents[1]
     assert '"/alertas-mapbiomas/territorio"' in (raiz / "scripts" / "exportar_snapshot.py").read_text(encoding="utf-8")
     site = (raiz / "site" / "index.html").read_text(encoding="utf-8")
-    assert 'apiGet("/alertas-mapbiomas/territorio")' in site and "não é a taxa" in site.lower() or "PRODES" in site   # a tela existe e o aviso vem da API
-    assert re.search(r"mbCarregar\(\$\(\"#mbT\"\)\)", site) and 'mbCarregar($("#mbT"),uf)' in site     # tela do Brasil e ficha do estado
+    # o bloco do MapBiomas saiu da tela (Meio ambiente, ficha do estado e Mata Atlântica); a Mata mostra só o PRODES
+    assert 'maCarregar($("#maT")' in site
+    assert "mbPainel" not in site and "mbCarregar" not in site

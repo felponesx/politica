@@ -44,6 +44,87 @@ def ambiente(db: Session = Depends(get_db)):
     return _ou_404(memo(("ambiente",), lambda: lacunas.ambiente(db)), "inpe-desmatamento")
 
 
+@router.get("/ambiente/bioma-municipios", tags=["Meio ambiente"])
+def ambiente_bioma_municipios():
+    """Bioma dominante de cada município (IBGE, por sobreposição de área), com o segundo bioma quando o município fica em divisa."""
+    d = memo(("bioma-municipios",), lambda: lacunas.bioma_municipios())
+    if not d:
+        raise HTTPException(404, "Sem dados. Rode python -m scripts.bioma_municipios.")
+    return d
+
+
+@router.get("/ambiente/desmatamento-municipios", tags=["Meio ambiente"])
+def ambiente_desmatamento_municipios():
+    """Desmatamento por corte raso (PRODES/INPE) de cada município, por ano, em km². Soma dos polígonos de cada bioma na malha municipal do IBGE."""
+    d = memo(("desmatamento-municipios",), lambda: lacunas.desmatamento_municipios())
+    if not d:
+        raise HTTPException(404, "Sem dados. Rode python -m scripts.desmatamento_municipios.")
+    return d
+
+
+@router.get("/ambiente/animais/fotos", tags=["Meio ambiente"])
+def ambiente_animais_fotos():
+    """Foto de cada espécie ameaçada que tem foto com licença aberta (CC0 ou CC BY), com autor, licença e link da observação."""
+    d = memo(("animais-fotos",), lambda: lacunas.animais_fotos())
+    if not d:
+        raise HTTPException(404, "Sem fotos. Rode python -m scripts.fauna_fotos.")
+    return d
+
+
+@router.get("/ambiente/animais", tags=["Meio ambiente"])
+def ambiente_animais():
+    """Espécies da fauna ameaçadas de extinção (lista oficial do MMA, 2026), com bioma, nome comum e estados quando a base de 2020 traz."""
+    d = memo(("animais-ameacados",), lambda: lacunas.animais_ameacados())
+    if not d:
+        raise HTTPException(404, "Sem dados. Rode python -m scripts.fauna_ameacada.")
+    return d
+
+
+@router.get("/ambiente/plantas/fotos", tags=["Meio ambiente"])
+def ambiente_plantas_fotos():
+    """Foto de cada planta ou fungo ameaçado que tem foto com licença aberta, com autor, licença e link da observação."""
+    d = memo(("plantas-fotos",), lambda: lacunas.plantas_fotos())
+    if not d:
+        raise HTTPException(404, "Sem fotos. Rode python -m scripts.flora_fotos.")
+    return d
+
+
+@router.get("/ambiente/plantas", tags=["Meio ambiente"])
+def ambiente_plantas():
+    """Plantas e fungos ameaçados de extinção (lista oficial de 2026 do MMA), com grupo, bioma e nome comum quando a base traz."""
+    d = memo(("plantas-ameacadas",), lambda: lacunas.plantas_ameacadas())
+    if not d:
+        raise HTTPException(404, "Sem dados. Rode python -m scripts.flora_ameacada.")
+    return d
+
+
+@router.get("/ambiente/especies-municipios", tags=["Meio ambiente"])
+def ambiente_especies_municipios():
+    """Quantas espécies ameaçadas (animais e plantas, por grupo) têm registro no GBIF em cada município. Com o aviso de que o GBIF reflete onde há mais observação."""
+    d = memo(("especies-municipios",), lambda: lacunas.especies_municipios())
+    if not d:
+        raise HTTPException(404, "Sem dados. Rode python -m scripts.especies_municipios coletar e agregar.")
+    return d
+
+
+@router.get("/ambiente/agua/municipios", tags=["Meio ambiente"])
+def ambiente_agua_municipios():
+    """Superfície de água por município (IBGE), em hectares, de 2016 a 2025 (MapBiomas Água)."""
+    d = memo(("agua-municipios",), lambda: lacunas.agua_municipios())
+    if not d:
+        raise HTTPException(404, "Sem dados. Rode python -m scripts.agua_municipios.")
+    return d
+
+
+@router.get("/ambiente/agua", tags=["Meio ambiente"])
+def ambiente_agua():
+    """Área de superfície de água por bioma, estado e região hidrográfica (MapBiomas Água, hectares)."""
+    d = memo(("agua-superficie",), lambda: lacunas.agua_superficie())
+    if not d:
+        raise HTTPException(404, "Sem dados. Rode python -m scripts.agua_superficie.")
+    return d
+
+
 @router.get("/viagens", tags=["Dinheiro público"])
 def viagens(db: Session = Depends(get_db)):
     """Viagens a serviço do governo federal: diárias e passagens por órgão e ano."""
