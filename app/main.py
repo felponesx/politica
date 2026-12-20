@@ -21,7 +21,8 @@ from app.routers import (populacao as populacao_rotas, dados, eleicoes, legislac
                          publicacoes as publicacoes_rotas, profissoes as profissoes_rotas, empresas_tipo as empresas_tipo_rotas,
                          catastrofes as catastrofes_rotas, painel_contas as painel_contas_rotas, painel_dados as painel_dados_rotas,
                          pesquisas as pesquisas_rotas, famosos as famosos_rotas, multas as multas_rotas,
-                         reforma_tributaria as reforma_tributaria_rotas, roubos as roubos_rotas)
+                         reforma_tributaria as reforma_tributaria_rotas, roubos as roubos_rotas,
+                         robos as robos_rotas, sugestoes as sugestoes_rotas)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -113,6 +114,8 @@ app.include_router(profissoes_rotas.router)
 app.include_router(empresas_tipo_rotas.router)
 app.include_router(catastrofes_rotas.router)
 app.include_router(populacao_rotas.router)
+app.include_router(sugestoes_rotas.router)
+app.include_router(robos_rotas.router)
 
 
 # Site (frontend) servido pelo próprio backend: abra http://localhost:8000 e as telas já usam a API.
