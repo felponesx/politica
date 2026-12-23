@@ -126,7 +126,7 @@ def montar(C, cache: Path, M, transf: dict, pix: dict, dca: dict, novos: dict) -
             idh_uf[cod_uf[str(x["TERCODIGO"]).zfill(2)[:2]]][a] = x["VALVALOR"]
         else:
             br_idh[a] = x["VALVALOR"]
-    K.add("idhm", "IDHM", G, "idx", "Índice de Desenvolvimento Humano Municipal: junta renda, educação e vida longa, de 0 a 1.", ["Atlas do Desenvolvimento Humano (IPEA/PNUD/FJP)", "http://www.ipeadata.gov.br/"], "2010",
+    K.add("idhm", "IDHM", G, "idx", "Índice de Desenvolvimento Humano Municipal: junta renda, educação e vida longa, de 0 a 1.", ["Atlas do Desenvolvimento Humano (IPEA/PNUD/FJP)", "https://www.ipeadata.gov.br/"], "2010",
           uf={u: v.get("2010") for u, v in idh_uf.items()}, br=br_idh.get("2010"), mun={i: v.get("2010") for i, v in idh.items()}, classe="historico", dec=3, serie=_serie_uf(idh_uf, 1, 3),
           limite="O último cálculo para todos os municípios é do Censo de 2010. Não serve como retrato de hoje.")
 

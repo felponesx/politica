@@ -97,7 +97,7 @@ function aplicarPrefs(){const p=prefs(),r=document.documentElement;const esc=p.t
 const semMov=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const iniciais=n=>{const w=n.trim().split(/\s+/);return(w[0][0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase()};
 
-/* confirmação dentro da página (o confirm() do navegador é bloqueado em páginas incorporadas) */
+/* confirmação dentro da página (a janela do navegador não abre em página incorporada) */
 function confirmar(texto,sim="Confirmar"){return new Promise(ok=>{const d=document.createElement("dialog");d.className="conf";d.innerHTML=`<p>${esc(texto)}</p><div class="cab-d"><button type="button" class="btn" value="nao">Cancelar</button><button type="button" class="btn pri" value="sim">${esc(sim)}</button></div>`;
  d.onclick=e=>{const b=e.target.closest("button");if(b){d.close(b.value)}else if(e.target===d)d.close("nao")};d.onclose=()=>{ok(d.returnValue==="sim");d.remove()};document.body.appendChild(d);d.showModal()})}
 

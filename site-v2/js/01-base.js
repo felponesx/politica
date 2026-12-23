@@ -54,9 +54,9 @@ const svgI=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
 function navVisivel(n){if(n[0]==="admin")return window.VL_ADMIN===true;return true}
 function navSubAdmin(){return [["resumo","inicio","Gestão (início)"],["posts","noticias","Notícias"],["banco","banco","Banco de dados"],["bots","bots","Bots"],["instagram","instagram","Instagram"],["atividade","atividade","Controle de atividade"]].filter(x=>x[0]==="resumo"||artVer(x[0])).map(([r,ic,t])=>`<a href="#/admin/${r}" data-k="admin-${r}" data-sub="#/admin/${r}">${svgI(ic)}<span>${t}</span></a>`).join("")}
 const NAVN=Object.fromEntries(NAV);let NAV_AB=null;
-function navItem(k){return`<a href="#/${k}" data-k="${k}"${k==="admin"?' class="nav-adm"':""}>${svgI(k)}<span>${NAVN[k]}</span></a>`}
+function navItem(k){return`<a href="#/${k}" data-k="${k}" title="${NAVN[k]}" aria-label="${NAVN[k]}"${k==="admin"?' class="nav-adm"':""}>${svgI(k)}<span>${NAVN[k]}</span></a>`}
 function navHTML(){const adm=navVisivel(["admin"])?navItem("admin")+`<div class="nav-sub">${navSubAdmin()}</div>`:"";
- return NAVG.map(([g,L])=>g?`<details data-g="${g}"${g==="Investigar"?" open":""}><summary>${g}</summary><div class="ng">${L.map(navItem).join("")}</div></details>`:`<div class="ng">${L.map(navItem).join("")}</div>`).join("")+adm}
+ return NAVG.map(([g,L])=>g?`<details data-g="${g}"${g==="Investigar"?" open":""}><summary title="${g}" data-c="${g.split(/[ ,]/)[0]}">${g}</summary><div class="ng">${L.map(navItem).join("")}</div></details>`:`<div class="ng">${L.map(navItem).join("")}</div>`).join("")+adm}
 /* abre no menu o grupo da tela atual */
 function navAbre(k){const g=(NAVG.find(([n,L])=>n&&L.includes(k))||[])[0];if(g)document.querySelectorAll(`.nav details[data-g="${g}"]`).forEach(d=>d.open=true)}
 function navAtualizar(){const on=(document.querySelector(".nav a.on")||{dataset:{}}).dataset.k;document.getElementById("nav").innerHTML=navHTML();document.getElementById("sheetNav").innerHTML=navHTML();if(on){navAbre(on);document.querySelectorAll(`.nav a[data-k="${on}"]`).forEach(a=>{a.classList.add("on");a.setAttribute("aria-current","page")})}const ba=document.getElementById("btnAdmin");if(ba)ba.hidden=!window.VL_ADMIN}

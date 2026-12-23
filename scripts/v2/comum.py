@@ -8,6 +8,8 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from .cpf import limpar
+
 from .auditar import Copia, cnpj_valido, contratos_unicos, descomprime, norm  # noqa: F401  (reexportados)
 
 UFS = ("AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO").split()
@@ -27,6 +29,7 @@ def salvar(saida: Path, nome: str, dado, gz: bool | None = None) -> int:
     f = saida / f"{nome}.json"
     f.parent.mkdir(parents=True, exist_ok=True)
     s = json.dumps(dado, ensure_ascii=False, separators=(",", ":"), sort_keys=False)
+    s, _ = limpar(s)                                    # CPF no nome de microempreendedor não é gravado
     if gz or (gz is None and len(s) > 60_000):
         s = json.dumps({"__gz": base64.b64encode(gzip.compress(s.encode("utf-8"), 9, mtime=0)).decode("ascii")})
     f.write_text(s, "utf-8")

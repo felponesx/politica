@@ -16,6 +16,8 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from .cpf import limpar_json
+
 RAIZ = Path(__file__).resolve().parents[2]
 GRANDE = 150_000
 LIMITE_ARQUIVOS, LIMITE_BYTES = 512, 256 * 1024 * 1024
@@ -34,6 +36,7 @@ def j(v) -> str:
 
 def grava(t: tuple[str, str, int]) -> int:
     arq, s, nivel = t
+    s, _ = limpar_json(s)                               # nenhum CPF sai na V2
     if len(s) > 4000:
         b = j({"__z": base64.b64encode(gzip.compress(s.encode("utf-8"), nivel, mtime=0)).decode("ascii")})
         if len(b) < len(s):

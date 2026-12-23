@@ -223,7 +223,7 @@ def main() -> None:
                     x["cnpj_cpf"] = None
                     cpf += 1
             out[k] = v
-    muda("Privacidade", "CPF de fornecedor pessoa física nas notas da cota", f"{cpf} notas com o número inteiro", "sem o número", "O nome de quem recebeu continua, como na fonte. O CPF não é necessário para a consulta e deixou de ser copiado.")
+    muda("Privacidade", "CPF de pessoa física em notas da cota e em nomes de microempreendedores", f"{cpf} notas e cerca de 3 mil nomes com o número inteiro", "sem o número", "O nome de quem recebeu continua, como na fonte. O nome empresarial do MEI às vezes traz o CPF do dono, e ele também foi retirado. O CPF não é necessário para a consulta e deixou de ser copiado.")
     muda("Cota parlamentar", "Sinal trocado no arquivo da Câmara", "valor líquido negativo em cerca de 75% das notas de 2023 a 2026", "valor da nota com o sinal do documento", "Os arquivos anuais que a Câmara publica em dezembro de 2026 trazem o valor líquido com o sinal invertido (menos nas passagens aéreas). O tamanho confere com documento menos glosa em 99,9% das notas. Devolução de bilhete continua negativa.")
     out["/v2/mudancas"] = mud
     saida.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), "utf-8")

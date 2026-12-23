@@ -84,7 +84,7 @@ ${e.nota?`<div class="ident-n">${e.nota}</div>`:""}</div></div>`}
 const PCOL=["#7DB2F0","#F69981","#8CDBB6","#F9CE75","#BC9AE9","#DDE1E7"];
 
 const pct=v=>v.toFixed(1).replace(".",",")+"%";
-const pct0=v=>v==null?"—":(v<10&&v>0?"0":"")+v.toFixed(1).replace(".",",")+"%";
+const pct0=v=>v==null?"—":v>0&&v<.05?"menos de 0,1%":v.toFixed(1).replace(".",",")+"%";
 function stack(vals,labels,cols,h=14){return`<div style="display:flex;height:${h}px;border-radius:4px;overflow:hidden">${vals.map((v,i)=>`<i title="${labels[i]} ${pct(v)}" style="width:${v}%;background:${cols[i]}"></i>`).join("")}</div>`}
 
 function misturaBranco(hex,t){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const m=c=>Math.round(c+(255-c)*t);return"#"+[m(r),m(g),m(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}

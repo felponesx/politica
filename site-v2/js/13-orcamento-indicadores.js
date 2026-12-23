@@ -669,6 +669,7 @@ async function artHome(b){let pubs=[];try{pubs=await artPubs()}catch(e){}
 
 /* ----- Bots: cada coleta automática do banco (fica em Administração › Bots) ----- */
 async function artBots(b){
+ if(API.snap){b.innerHTML=`<div class="ad-box"><h3>Bots de captura</h3><p class="mut small">Esta versão usa uma cópia pronta dos dados, sem robôs rodando por trás. A data e a situação de cada fonte estão em <a href="#/fontes">Fontes e qualidade</a>. O painel dos bots funciona quando o site está ligado ao servidor BRASIL+.</p></div>`;return}
  if(!API.on){b.innerHTML=`<div class="ad-box"><h3>Bots de captura</h3><p class="mut small">Aqui aparece, para cada coleta automática, se ela está funcionando, parada ou com erro. Fica disponível quando o banco estiver ligado ao servidor BRASIL+.</p></div>`;return}
  b.innerHTML=`<div class="ad-box"><h3>Situação das fontes</h3><p class="mut small">Mostra se a última coleta de cada fonte oficial funcionou e há quanto tempo. "Funcionando": deu certo nos últimos 30 dias. "Parado": deu certo, mas faz mais de 30 dias. "Com erro": a última tentativa falhou (o dado anterior continua no site; nada é inventado).</p></div>${rload()}`;
  try{

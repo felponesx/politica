@@ -16,6 +16,7 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from .auditar import contrato_a_conferir, norm as norm_auditoria
 from .comum import arred, cnpj_valido, contratos_unicos, descomprime, norm, salvar
 
 FATIAS = 32
@@ -144,6 +145,9 @@ def gerar(C, cache: Path, saida: Path, coleta: str) -> dict:
     invalidos = Counter()
     # contratos
     contratos = contratos_unicos(C)
+    # valor alto demais para a cidade: o contrato aparece na ficha com o aviso, mas não entra em soma, ranking nem concentração
+    pop = {(m["uf"], norm_auditoria(m["nome"])): m["populacao"] for m in C["/municipios"]["itens"] if m.get("populacao")}
+    suspeito = {c["id"] for c in contratos if contrato_a_conferir(c, pop)}
     for c in contratos:
         n = so_num(c.get("cnpj_fornecedor"))
         if not cnpj_valido(n):
@@ -252,7 +256,7 @@ def gerar(C, cache: Path, saida: Path, coleta: str) -> dict:
     # concentração: órgão com 10 contratos ou mais e 80% ou mais do valor em um fornecedor
     por_org = defaultdict(list)
     for c in contratos:
-        if c.get("cnpj_orgao") and c.get("valor") and cnpj_valido(so_num(c.get("cnpj_fornecedor"))):
+        if c["id"] not in suspeito and c.get("cnpj_orgao") and c.get("valor") and cnpj_valido(so_num(c.get("cnpj_fornecedor"))):
             por_org[so_num(c["cnpj_orgao"])].append(c)
     for o, l in por_org.items():
         t = sum(c["valor"] for c in l)
@@ -269,7 +273,7 @@ def gerar(C, cache: Path, saida: Path, coleta: str) -> dict:
     linhas, fat = [], defaultdict(dict)
     for r, e in sorted(E.items()):
         vig = [s for s in e.get("sancao", []) if not s[4] or s[4] >= hoje]
-        linhas.append([r, e["nome"], e["uf"], len(e.get("contrato", [])) or 0, arred(sum(c[6] or 0 for c in e.get("contrato", [])), 0) or 0, arred((e.get("cota") or [0, 0, 0])[2], 0) or 0,
+        linhas.append([r, e["nome"], e["uf"], len(e.get("contrato", [])) or 0, arred(sum(c[6] or 0 for c in e.get("contrato", []) if c[0] not in suspeito), 0) or 0, arred((e.get("cota") or [0, 0, 0])[2], 0) or 0,
                        len(vig), len(e.get("sancao", [])), sum(m[1] for m in e.get("multa", [])), arred(e.get("divida"), 0) or 0, 1 if e.get("rj") else 0, 1 if e.get("balanco") else 0,
                        arred(sum(c[3] or 0 for c in e.get("campanha", [])), 0) or 0])
         e.pop("prio")
@@ -280,6 +284,7 @@ def gerar(C, cache: Path, saida: Path, coleta: str) -> dict:
                                      "limites": [f"{fora_cota:,} fornecedores da cota com menos de R$ 100 mil no período e sem registro em outra base ficam fora do índice.".replace(",", "."),
                                                  f"{sum(invalidos.values())} contratos sem CNPJ válido de fornecedor (pessoa física, estrangeiro ou erro de digitação) não entram.",
                                                  "Contratos: amostra dos 5.234 contratos guardados do PNCP (3 mil de maior valor e 3 mil mais novos), não todos os contratos do país.",
+                                                 f"{len(suspeito)} contratos com valor a conferir aparecem na ficha da empresa, mas ficam fora das somas e dos rankings.",
                                                  "Dívida ativa: só as 300 maiores devedoras e as 300 empresas de maior capital."]}, gz=True)
     for i in range(FATIAS):
         n += salvar(saida, f"emp/{i}", fat[i], gz=True)
