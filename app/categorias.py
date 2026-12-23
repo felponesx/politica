@@ -29,6 +29,7 @@ CATEGORIAS = [
     {"id": "premios", "nome": "Prêmios"},
     {"id": "indicadores", "nome": "Indicadores"},
     {"id": "comparar", "nome": "Comparar"},
+    {"id": "robos", "nome": "Robôs e auditoria"},
     {"id": "relatorios", "nome": "Relatórios e Dados"},
 ]
 
@@ -68,6 +69,7 @@ MAPA = {
     "indicadores": """ibge-indicadores bcb-series bcb-financeiro anp-combustiveis aneel-tarifas anatel-banda-larga anac-aerodromos
         tomtom-transito osm-malha-capitais osm-malha-pbf ibge-malha-municipios ibge-malhas ibge-municipios malha-comparar
         indicador-arquivo""",
+    "robos": "gemini-verificar",
     "relatorios": "coletor-ingestao",
     "profissoes": "",
     "populacao": "",
