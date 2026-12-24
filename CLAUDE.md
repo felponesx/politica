@@ -951,7 +951,7 @@ Não rodados: Portal da Transparência (chave), PGFN, Defesa Civil.
 - Sem lucro informado, IRPJ e CSLL ficam "informe o lucro" (valor nulo, total marcado incompleto), nunca zero. `pula` (retorno de `ctCalcular`): o real só entra na escolha automática e na comparação quando há lucro informado ou quando é obrigatório (faturamento acima de R$ 78 mi/ano); CPF e CPF com CNPJ também saem da escolha automática acima do limite do Simples (R$ 4,8 mi/ano), com aviso de que a atividade deixa de ser prática como pessoa física.
 - Não calculado: compensação de prejuízo fiscal (só avisa o limite de 30%), regimes especiais, lucro real trimestral × anual, créditos por tipo de despesa (a conta usa "compras" inteiras como crédito).
 
-## V2 do site (23/12/2026) — versão separada, o original não muda
+## V2 do site (23/12/2026) — versão separada, REJEITADA pelo Felipe (ficou estranha e sem a originalidade); só os dados corrigidos dela seguem na V3
 - Pedido do Felipe: refazer o site num artefato à parte para avaliar antes de levar ao original. Código em `site-v2/`, programas em `scripts/v2/`, testes em `tests/test_v2_dados.py` e `scripts/v2/telas/*.js`. `site/` e o artefato original
   ("Dados BRASIL+") NÃO são tocados por nada disso. Artefato da V2: "BRASIL+ V2" (`https://claude.ai/artifact/D2YXGb4q3icxph1FG18wnY`, slug `6164d56f-b117-41e9-8f0b-d1fa756074e1`; próximas versões grandes: V3 em outro artefato).
 - Leia antes de mexer: `site-v2/docs/ARQUITETURA.md` (pastas, caminho do dado, comandos), `BRASIL_MAIS_ROADMAP.md` (o que está pronto, parcial ou depende de chave), `AUDITORIA_DADOS.md` e `FONTES_E_METODOLOGIAS.md` (os dois últimos são
@@ -961,3 +961,16 @@ Não rodados: Portal da Transparência (chave), PGFN, Defesa Civil.
 - Regras próprias: CPF nunca entra (`scripts/v2/cpf.py`; o original ainda tem CPF em nomes de MEI e em notas da cota); contrato com valor impossível para a cidade aparece com "valor a conferir" e fica fora de somas e rankings;
   toda mudança de número entra em `conferencia.json` (`mudancas`); presidente, governador e prefeito mostram "o que aconteceu no período", nunca "o que ele causou".
 - **Defeito a corrigir no original antes de coletar a cota de novo:** os arquivos da Câmara de dez/2026 trazem `vlrLiquido` com o sinal trocado em ~75% das notas; `app/collectors/camara.py` (linhas 140–158) gravaria negativos. A regra certa está em `valor_cota` (`scripts/v2/gerar_empresas.py`).
+
+## V3 do site (24/12/2026) — a que vale para avaliar; o original e a V2 não mudam
+- Pedido do Felipe: "minimalismo e simplicidade, mas muito bem explicado; bater o olho e entender"; as categorias do menu ficam **como no original**. Por isso a V3 parte do original (mesma cara, mesmo menu, mesmas telas), sem nenhuma tela nova da V2,
+  sobre os dados corrigidos. Artefato "BRASIL+ V3": `https://claude.ai/artifact/R6UompJxjHWVATfv2cAbGP`, slug `c31f2ed9-a308-42d5-833d-159ad88b42bc` (323 arquivos, 112 MB). Se ele aprovar, a V3 vira a base para levar ao original.
+- Código em `site-v3/` (o original separado em `js/` e `css/`; `20-capa.js` = Início, `21-clareza.js` = frase de cada tela e "ler mais"; `css/v3.css` = o que muda no visual). Montar: `python3 -m scripts.v3.montar_v3 <pasta montada da V2> <saida> [--so-pagina]`
+  (a pasta da V2 vem de `scripts/v2/montar_v2.py`; a página final é UM `index.html` com tudo dentro). Mudança só de tela: `--so-pagina` e suba só o `index.html` (`publish_files` com `slug` e `base_version`).
+- Regras de clareza (seguir em toda tela nova): (1) uma frase no topo com a resposta principal em palavras comuns, calculada dos dados na hora (`FRASE` em `21-clareza.js`); sem dado, sem frase; (2) no máximo 3 ou 4 números em destaque, com nome do dia a dia
+  ("Já gastou", "Voltou de cada R$ 1 pago"), nunca o termo técnico sozinho; (3) nota longa fica em 2 linhas com "ler mais", menos presunção de inocência e "não indica irregularidade", que ficam sempre inteiras; (4) nada repetido na mesma tela.
+- `scripts/v3/dados_v3.py` conserta os dados ao montar (cada conserto está explicado no topo do arquivo): CPF de fornecedor pessoa física sai; respostas de erro que escondiam as boas saem; composição dos partidos recontada (513 deputados, 81 senadores);
+  bancada de cada estado só com quem está no cargo; acidentes por estado da PRF (`site-v3/dados/rodovias.json`, de `scripts/v3/rodovias.py`). O original ainda tem esses defeitos, mais: "inscrições abertas" e "próximos shows" calculados na data da coleta (a V3 usa a data de hoje),
+  eleições abrindo no 1º turno, botão Eleições da ficha do estado sem conteúdo.
+- Falta: lista de obras de GO, DF, SC, RS, PR, MS e MT (o ObrasGov recusa o acesso daqui; a tela diz que não foi coletada).
+- Testes: `tests/test_v3_dados.py` e `node scripts/v3/telas/uso.js <endereço da V3> [endereço do original]` (27 conferências: menu igual ao original, eleições, filtros, buscas, celular).

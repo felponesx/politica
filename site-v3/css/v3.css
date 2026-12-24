@@ -1,0 +1,53 @@
+/* V3: só o que as telas do original não tinham. Nada aqui troca cor, cartão ou letra do visual original. */
+.nota{font-size:13px;color:var(--ink2);max-width:90ch;margin:12px 0 0;line-height:1.55}
+.nota.av{border-left:3px solid #F5A524;padding:2px 0 2px 12px}
+.indisp{border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--ink2);font-size:13.5px}
+.vazio-p{color:var(--muted);font-size:13.5px;margin:0}
+.tb td .dt-conf{display:table;margin:4px 0 0 auto}
+.dolar-pill[hidden],.dolar-pill:empty{display:none}
+html[data-theme=dark] .dolar-pill b,html[data-theme=dark] .dolar-pill em,html[data-theme=dark] .dolar-pill .up{color:#5FCF95}
+dialog.conf{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:22px;max-width:380px}
+dialog.conf::backdrop{background:rgba(10,16,26,.45)}dialog.conf p{margin:0 0 18px}dialog.conf .cab-d{display:flex;gap:10px;justify-content:flex-end}
+/* capa */
+.meter2 .m-oq{margin:2px 0 0;font-size:13px;color:var(--ink2)}
+.m-note{margin:-6px 0 0}
+.frase{font-size:16px;line-height:1.5;color:var(--ink);margin:0 0 12px;max-width:100ch}.frase b{color:var(--navy);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* ---- bater o olho e entender ---- */
+.fr-tela{min-height:0;margin:0 0 16px;opacity:0;transition:opacity .25s}.fr-tela.on{opacity:1}
+#view .ph{margin-bottom:12px}
+.lm{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.lm-b{border:0;background:none;padding:2px 0 0;margin:0;font:inherit;font-size:13px;font-weight:500;color:var(--blue,#2F6FED);cursor:pointer;display:block;min-height:28px}
+.lm-b:hover{text-decoration:underline}
+.dv-topo .frase{margin:0 0 6px}.dv-topo{margin-bottom:4px}
+@media (min-width:1000px){
+ #view .kpis:has(>.kpi:nth-child(7)):not(.kpis-3){grid-template-columns:repeat(4,1fr)}
+ #view .fl-lista:not(.fl-uma):has(>.fl-l:nth-child(8)){display:block;columns:2 340px;column-gap:28px}#view .fl-lista>.fl-l{break-inside:avoid}
+ #view .hb,#view .pb{max-width:680px}
+ #view .ph p{max-width:100ch}
+ #view .ens-kpi3 .kpi{aspect-ratio:auto;min-height:0;padding:16px}
+}
+@media (max-width:760px){
+ #view .kpi>span:first-child{min-height:0}
+ /* rótulo, número e observação alinhados entre os cartões da mesma linha, sem buraco no meio */
+ #view .kpis:not(.kpis3)>.kpi{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:2px;align-content:start;justify-content:normal;justify-items:start}
+}
+#view table td{overflow-wrap:normal}#view table td.n,#view table td.num,#view table td.r{white-space:nowrap}
+/* o seletor ao lado do título numa linha só */
+#view .hd:has(#lcM,#saM){flex-wrap:wrap;gap:8px 16px;align-items:flex-start}#view .hd:has(#lcM,#saM)>div:first-child{flex:1 1 380px;min-width:0}
+#view .hd .filters .pill{flex-direction:row;align-items:center;gap:8px}#view .hd .filters .pill .pill-v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(300px,56vw)}
+/* cartões dos casos: só os números que existem, lado a lado */
+#view .esc-card .esc-facts{display:flex;flex-wrap:wrap;gap:6px}#view .esc-card .esc-facts>div{flex:1 1 86px;padding:8px 10px;min-width:0}#view .esc-card .esc-facts b{white-space:nowrap}
+.prf-filtros .pill-w{align-self:stretch}.prf-filtros .pill{height:100%}
+#view .esc-card .esc-facts:has(>div:nth-child(4))>div{flex-basis:40%}
+.prm-4{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.como-ler details>summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}.como-ler details>summary::-webkit-details-marker{display:none}
+.como-ler details>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s;margin-right:4px}.como-ler details[open]>summary::after{transform:rotate(-135deg)}
+.como-ler details[open]>summary{margin-bottom:10px}
+#prmBox>.panel:first-child .filters{margin:0}
+@media (max-width:760px){#view #prq{flex:1 1 100%!important}}
+/* ficha do estado: eleições */
+.uel-g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.uel h3{margin:0 0 8px;font-size:15px}.uel h3 small{font-weight:400;color:var(--ink2);font-size:12.5px;margin-left:4px}
+.uel-l{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line2);color:inherit;text-decoration:none;min-height:44px}.uel-l:first-of-type{border-top:0}.uel-l:hover b{color:var(--blue)}
+.uel-n{min-width:0}.uel-n b{font-weight:600}.uel-l .bar{grid-column:1;max-width:none;width:100%}.uel-v{grid-column:2;grid-row:1/span 2;font-variant-numeric:tabular-nums}
+.hier-h{margin-top:18px}
